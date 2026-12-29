@@ -23,7 +23,8 @@ async function local(page) {
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (!url.href.startsWith(base)) return route.abort();
-    const file = path.resolve(root, url.pathname.slice(new URL(base).pathname.length) || 'index.html');
+    const relative = url.pathname.slice(new URL(base).pathname.length);
+    const file = path.resolve(root, relative + (!relative || relative.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root + path.sep)) return route.abort();
     try {
       const body = await readFile(file);

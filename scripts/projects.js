@@ -10,13 +10,16 @@
     toki: {
       experiment: t('同一个现场任务，分别用手机和 Toki 交代。哪种方式更快拿到可用的第一稿？',
         'Give the same field assignment by phone and by Toki. Which gets you to a usable draft sooner?'),
-      intro: t('拍一张现场照片，按住说出变化。Toki 把照片和口述放进同一条记录，电脑上的 AI 拿到上下文，你来做关键决定。',
-        'Snap a photo and describe what changed. Toki keeps the photo and your words together so the AI at your desk has the context and you make the call.'),
-      decision: t('在现场，主持人手里可能还拿着话筒。我们把拍照、说话和发送前的预览留在手上，转写和模型连接交给 Mac。',
-        'An event host may already have a mic in one hand. The device handles capture and preview. The Mac does the transcription and connects to the model.'),
+      intro: t('影展还有十分钟开场，导演晚到二十分钟。主持人一手拿话筒，一手拿着旧流程单，怎么让电脑上的 AI 赶紧改一稿？',
+        'Ten minutes to showtime. The director is twenty minutes late. The host has a mic in one hand and an outdated program in the other. How can the AI at the desk help?'),
+      pain: t('传照片、找对话、再讲一遍背景，每换一个应用都在消耗开场前的时间。',
+        'Moving a photo between apps, finding a thread and repeating the context all cost time before the show.'),
+      decision: t('拍下流程单，按住说变化，松开核对再发送。Mac 本地转写，把照片和口述放在同一条记录里。屏幕可以接收回答卡片，人来决定先放短片还是先看展。',
+        'Snap the program, hold to talk and review before sending. The Mac transcribes locally and keeps both inputs together. A card on the device lets the host review the options.'),
       proof: t('原型机已试过拍照、录音、朗读和待答提醒。真实提问出现时，Toki 显示 1，电脑上回答后回到 0。影展是交互设想，机身图为概念设计。',
         'The prototypes captured photos and audio, played speech and showed a real pending question. The count went from 1 to 0 after a reply on the Mac. The festival and enclosure are concepts.'),
       links: [
+        [t('硬件与语音技术', 'Hardware & speech'), pages + 'toki-site/engineering.html?lang=' + lang],
         [t('产品主页', 'Product site'), pages + 'toki-site/?lang=' + lang],
         [t('演示源码', 'Demo source'), org + 'toki-site'],
         [t('实测记录', 'Test log'), org + 'toki-site/blob/main/TESTS.md'],
@@ -25,10 +28,12 @@
     gateway: {
       experiment: t('用同一组请求对比两套路由，同时看花费、首字延迟和失败次数。更便宜的路线会让人等多久？',
         'Replay one set of requests on two routes. How much first-token latency and how many failures come with the cheaper bill?'),
-      intro: t('开发工具越接越多，切换供应商、核对用量就成了重复劳动。用 CLI 启动一个自托管网关，在网页里配路由、看请求、给每个人设预算。',
-        'As more tools start calling models, provider settings and bills scatter. Start one self-hosted gateway from the CLI. Route traffic, inspect calls and set per-user budgets on the web.'),
-      decision: t('同一模型先按接口协议匹配，再看配置的优先级。同一优先级下，用输入和输出单价之和排序。失败后可沿备用线路重试，路由记录保留每次尝试。',
-        'For a given model the endpoint and provider protocols must match. Priority takes precedence, with the sum of input and output rates breaking ties. A route trace records retries.'),
+      intro: t('代码助手突然超时，服务商 B 还能用。要让编辑器、脚本和聊天工具都恢复，难道得逐个改地址？',
+        'A provider times out while another still works. Should everyone have to reconfigure their editor, scripts and chat apps?'),
+      pain: t('每个工具单独接模型，故障时切换慢，事后很难把重试、用量和账单对上。',
+        'Scattered settings slow down a failover and make it hard to match retries to usage and cost.'),
+      decision: t('用 CLI 启动自托管网关，工具共用一个地址。先检查预算，按模型、协议与优先级选路。同级按输入和输出单价之和排序，超时可切到备用线路，管理台能回看每次尝试。',
+        'Run one self-hosted endpoint from the CLI. Check budgets and match model and protocol, then rank by priority. The sum of input and output rates breaks ties. A dashboard traces retries and failover.'),
       proof: t('CLI 已发布到 npm。后端用 TypeScript、Hono 和 SQLite，管理台用 React。可以对照公开的路由测试和请求记录检查选择过程。',
         'The CLI is published on npm. TypeScript, Hono and SQLite power the gateway, with React for the dashboard. The routing tests and request traces make the selection inspectable.'),
       links: [
@@ -40,10 +45,12 @@
     pebble: {
       experiment: t('把手机通知和桌面小屏交替用两周。从提问到任务恢复能快多少？第二周还会主动用它吗？',
         'Alternate phone notifications and the desk display. How fast do tasks resume, and do people still reach for Pebble in week two?'),
-      intro: t('去冲杯咖啡，回来才发现月报早就停在一个问题上。Pebble 想把等你判断的那一题放到桌角，答完就能继续手头的事。',
-        'You get back from making coffee and find your sales report stalled on one question. Pebble puts that decision on a small desk display so you can answer it and move on.'),
-      decision: t('面板默认只读。开启发送后，单个问题也要核对原文与选项才发回原会话。多题表单和权限审批留在电脑上。',
-        'The companion is read-only by default. When sending is enabled, you check a single question and its options before replying. Forms and permission requests stay on the computer.'),
+      intro: t('去冲杯咖啡，回来才发现 AI 早就停在「退款算不算进月报？」这一句上。',
+        'Back from making coffee, you find your report stalled on one question. Should refunds be deducted from sales?'),
+      pain: t('终端里一条追问很容易错过，一直盯着进度又做不了别的事。',
+        'One question is easy to miss in a terminal. Watching every step takes your attention away from other work.'),
+      decision: t('Mac 面板筛出尚未回答的问题，桌角小屏只在需要人时提醒。默认只读。开启回答后还要核对原题和选项，多题表单和权限审批留在电脑上。',
+        'A Mac companion filters for pending questions and signals the desk display. It starts read-only. Optional replies recheck the exact question and choices. Forms and approvals stay on the computer.'),
       proof: t('Mac 面板已读取真实项目，并借 Toki 验证了待答提醒。触屏效果图为概念设计，回答流程通过模拟测试，Pebble 整机触控和回传仍待上板。',
         'The Mac companion has read live projects and triggered an alert on Toki. The render is conceptual. Replies have been simulated. Touch and reply on a complete Pebble still need a hardware test.'),
       links: [
@@ -55,10 +62,12 @@
     workbench: {
       experiment: t('在有扬声器回声的房间里交替回复两台 Mac，记录要重说几次、有没有串到另一条会话。',
         'Reply to two Macs in a room with speaker echo. Count repeats and any replies that reach the wrong thread.'),
-      intro: t('两台 Mac 同时跑任务，手上还在装外壳。把 Android 平板横放，选中一个会话，听它读完问题，再说一句话接着做。这是基于 T3 Code 的非官方工作台模式。',
-        'Two Macs are running tasks and your hands are busy with an enclosure. Dock an Android tablet, pick a thread and talk back after the prompt. This is an independent, unofficial mode for T3 Code.'),
-      decision: t('连续对话绑定主机和会话。另一台电脑的动态留在侧栏，不会抢走当前回答。切换会话、锁屏或断线会取消收音，审批必须回到原对话。',
-        'A voice turn is bound to one computer and thread. Other alerts stay in the sidebar. Switching threads, locking the screen or losing the connection ends listening. Approvals stay in the original thread.'),
+      intro: t('双手正在装配零件。书房的 Mac 在问页面布局，工作室的 Mac 在问导出格式。此时说「选第二个」，该回给谁？',
+        'Your hands are busy assembling a part. One Mac asks about a layout, another about an export format. Which one should hear “Option two”?'),
+      pain: t('如果用最新消息决定回答对象，一条刚到的通知就可能让「横屏双列」变成「导出 STEP」。',
+        'Routing by the newest notification could turn a request for two columns into an instruction to export a STEP file.'),
+      decision: t('在 T3 Code 的非官方平板工作台上，选定主机和会话，听完再说。新消息只更新侧栏。切换、锁屏和断线会取消收音，审批回原会话处理。',
+        'In this independent T3 Code tablet interface, pick a host and thread. Other alerts stay in the sidebar. Switching, locking or disconnecting cancels listening. Approvals stay in the original session.'),
       proof: t('在 vivo Pad 上验证了双机在线、前台常亮和示例任务的朗读。连续对话版做过 26 个模拟交互场景，平板远场收音和真实会话往返仍待实测。',
         'A vivo Pad showed both Macs online, stayed awake in the foreground and read a sample task aloud. The new voice loop has 26 simulated scenarios. Far-field speech and a live round trip still need testing.'),
       links: [
@@ -67,17 +76,19 @@
       ],
     },
     solis: {
-      experiment: t('不看说明书，第一次用的人能在十秒内指出哪个口在供电、哪个口在用电吗？',
-        'Can someone new to the device identify the input and output ports in ten seconds without a manual?'),
-      intro: t('输入 100 W，输出 83 W，电池就以 17 W 充电吗？Solis 在一张能量流图上同时显示三路 USB 和电池的实时功率。轻触端口，还能回看每次充放电的时长、峰值功率和累计电量。',
-        'With 100 W coming in and 83 W going out, is the battery charging at 17 W? Solis maps live readings from all three USB ports and the battery on one screen. Tap a port to review the duration, peak power and energy transferred for each session.'),
-      decision: t('基于狼兵电子 PD300W 模块，我们开发了非官方 Solis 固件，并设计了 3D 打印外壳。480 × 320 触屏上的端口顺序与机身接口一致，顺着手边的线就能找到对应读数。',
-        'We built custom firmware and a 3D-printed enclosure for the LBDZ PD300W module. The 480 × 320 touchscreen mirrors the physical port layout so you can match each cable to its reading at a glance. Solis is an independent project.'),
-      proof: t('实拍展示橙白外壳和早期界面。Solis v0.3.0 已发布，仪表盘示例取自 LVGL 模拟器。该版本做过离线回归，尚未验证满载表现。',
-        'The photo shows the orange and white case with an earlier UI. Solis v0.3.0 is released. These screens come from its LVGL simulator. Offline regression tests are complete but full-load testing is pending.'),
+      experiment: t('让第一次用的人遇到一次模拟降速。只看数字和看到事件解释时，谁能更快找到值得检查的那一路？',
+        'Give first-time users a simulated slowdown. Does a timeline with an explanation help them find the port to inspect faster than wattage alone?'),
+      intro: t('笔记本、手机、相机都插在桌上。十分钟后要出门，笔记本充电却慢了。是新设备插进来的那一刻开始的吗？',
+        'Your laptop, phone and camera are plugged in. You leave in ten minutes and the laptop is charging slowly. Did the drop start when the camera was connected?'),
+      pain: t('一个总瓦数看不出各口在做什么。等功率恢复，刚才那次降速的线索也容易消失。',
+        'A single wattage hides what each port is doing. When power recovers, the clue to a slowdown can disappear.'),
+      decision: t('为狼兵电子 PD300W 开发非官方 Solis 固件。屏上端口和机身插口一一对应，流向、每轮用电和停充前的读数可以分开查。切到桌充模式，只记录端口。',
+        'Solis is independent firmware for the LBDZ PD300W. The screen mirrors the physical ports, separates power flow from energy history and preserves interruption readings. Desk mode logs ports only.'),
+      proof: t('Solis v0.3.0 已发布，经过离线回归，满载仍待实测。AI 桌充是概念演示，ESP32-C3 为选配，目前用于蓝牙连接。联网分析尚未接入固件。',
+        'Solis v0.3.0 passed offline regression tests. Full-load tests remain pending. The optional ESP32-C3 currently supports Bluetooth. The AI desk features are concepts, with no Wi-Fi analysis in the release.'),
       links: [
         [t('完整仪表盘', 'Full dashboard'), 'https://jasonbroker.github.io/LBDZ-300w/feature/'],
-        [t('外壳与装配', 'Printable case'), 'https://jasonbroker.github.io/LBDZ-300w/#case'],
+        [t('桌充模式', 'Desk mode guide'), 'https://jasonbroker.github.io/LBDZ-300w/firmware.html#pack'],
         [t('固件源码', 'Firmware source'), personal + 'solis-300w'],
       ],
     },
@@ -201,7 +212,7 @@
       ['trip', 'meter-trip', t('停充', 'Alert'), t('功率突然归零，刚才发生了什么？', 'Why did the power drop to zero?'), t('这是另一个模拟现场。仪表盘保留了停充前的功率变化，并指出异常涉及 C1 和 C2。', 'A separate simulated event shows the power history before the stop and identifies C1 and C2 as the affected ports.')],
     ];
     const screen = screens.find(s => s[0] === key);
-    return `<div class="meter"><img src="assets/lab/${screen[1]}.png" alt="Solis · ${screen[2]}" width="480" height="320"></div>
+    return `<div class="meter"><img src="assets/lab/${screen[1]}.png" alt="PD300W · ${screen[2]}" width="480" height="320"></div>
       <div class="meter-notes">${choiceRow(...screens.map(s => action(s[0], s[2], s === screen)))}
       ${result(answer(screen[3], screen[4]))}</div>`;
   }
@@ -211,6 +222,19 @@
   const content = $('#project-content');
   const cards = $$('.card[data-open]');
   const closeButton = $('#close-project');
+  const breadcrumb = $('.dialog-index');
+  const summary = document.createElement('span');
+  const toOverview = document.createElement('a');
+  toOverview.dataset.jump = '';
+  toOverview.className = 'to-overview';
+  toOverview.hidden = true;
+  breadcrumb.append(summary,toOverview);
+  function updateTrail() {
+    const awayFromTitle = dialog.scrollTop > 95;
+    summary.hidden = awayFromTitle;
+    toOverview.hidden = !awayFromTitle;
+  }
+  dialog.addEventListener('scroll',updateTrail,{passive:true});
   const command = 'npx @tokenparty/tokenparty';
   let activeId;
   let opener;
@@ -359,13 +383,24 @@
     const name = card.querySelector('h3').textContent;
     const evidence = card.nextElementSibling.querySelector('span').textContent;
     activeId = id;
-    $('.dialog-index').textContent = `${number} / 05　·　${category}　·　${evidence}`;
+    summary.textContent = `${number} / 05　·　${category}　·　${evidence}`;
+    toOverview.href = '#' + id;
+    toOverview.innerHTML = icon('down') + name;
+    toOverview.setAttribute('aria-label',name + t(' · 回到项目介绍',' · Back to overview'));
     content.innerHTML = `
       <div class="project-heading">
-        <h2 id="project-title">${name}</h2>
+        <h2 id="project-title" tabindex="-1">${name}</h2>
         ${id === 'toki' ? '<button id="toggle-film" class="button solid" aria-controls="toki-film-panel"></button>' : ''}
       </div>
-      <p class="project-intro">${data.intro}</p>
+      <div class="project-intro">
+        <p><strong>${t('为什么做','Why we built it')}</strong>${data.intro}</p>
+        <p><strong>${t('痛点','The friction')}</strong>${data.pain}</p>
+        <div class="shortcuts">
+          <a href="#${id}-architecture" data-jump>${t('看架构图','Architecture')}${icon('down')}</a>
+          ${id === 'solis' ? `<a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
+          ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a><a href="#lab">${t('像素工坊','Pixel studio')}${icon('gamepad')}</a>` : ''}
+        </div>
+      </div>
       <section class="demo" data-name="${id}" aria-label="${t('互动示例', 'Interactive example')}">
         <div class="demo-head"><span>${icon('gamepad')}${t('本地模拟', 'Local simulation')}</span>
           <button data-action="initial" class="reset-demo">${icon('reset')}${t('重置','Reset')}</button>
@@ -374,32 +409,52 @@
       </section>
       ${id === 'gateway' ? `<div class="command"><code>${command}</code><button data-copy>${icon('copy')}${t('复制命令','Copy')}</button></div>` : ''}
       <div class="notes">
-        <section><h3>${t('设计取舍', 'Design choice')}</h3><p>${data.decision}</p></section>
+        <section><h3>${t('怎么解决', 'How it works')}</h3><p>${data.decision}</p></section>
         <section><h3>${t('验证到哪了', 'What we tested')}</h3><p>${data.proof}</p></section>
       </div>
+      ${projectArchitecture.render(id)}
+      ${id === 'solis' ? deskCharger.shell() : ''}
       <p class="experiment"><b>${t('下一次想试', 'Next experiment')}</b>${data.experiment}</p>
       <div class="resources">${data.links.map(([title, url], i) => `<a class="${i ? 'text-link' : 'button solid'}" href="${url}" target="_blank" rel="noopener">${title}${icon('external')}</a>`).join('')}</div>`;
     drawDemo();
     if (id === 'toki') film = createFilm();
+    if (id === 'solis') deskCharger.draw($('.desk-lab'));
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     document.title = name + ' · TokenParty';
   }
 
   const pageTitle = document.title;
-  function route() {
+  function route(keepFocus = false) {
     const hash = location.hash.slice(1);
-    const id = hash === 'toki-film' ? 'toki' : hash;
+    const sequence = /^([a-z0-9]+)-trace-([a-z]+)$/.exec(hash);
+    const architecture = sequence || hash.endsWith('-architecture');
+    const desk = hash === 'pd300w-desk';
+    const project = sequence?.[1] || (architecture ? hash.slice(0, -'-architecture'.length) : hash);
+    const id = hash === 'toki-film' ? 'toki' : (desk || project === 'pd300w') ? 'solis' : project;
     if (Object.hasOwn(projectData, id)) {
       if (id !== activeId) openProject(id);
       film?.show(hash === 'toki-film');
+      projectArchitecture.show($('.blueprint'),id,sequence?.[2]);
+      if (architecture || desk) {
+        const target = desk ? $('.desk-lab') : $('.blueprint');
+        if (!keepFocus) target.focus({preventScroll:true});
+        dialog.scrollTop += target.getBoundingClientRect().top - $('.dialog-bar').getBoundingClientRect().bottom - 15;
+      } else {
+        dialog.scrollTop = 0;
+      }
+      updateTrail();
     } else if (dialog.open) {
       film?.stop();
       film = undefined;
       dialog.close();
       document.title = pageTitle;
       activeId = undefined;
-      opener?.focus({preventScroll: true});
+      if (hash === 'lab') {
+        $('#lab').scrollIntoView();
+        $('#lab-title').setAttribute('tabindex','-1');
+        $('#lab-title').focus({preventScroll:true});
+      } else opener?.focus({preventScroll: true});
       opener = undefined;
     }
     updateLanguageLink();
@@ -438,10 +493,26 @@
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeProject();
     }
+    const jump = event.target.closest('[data-jump]');
+    if (jump && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      history.replaceState(history.state, '', jump.hash);
+      route();
+      if (jump === toOverview) $('#project-title').focus({preventScroll:true});
+      return;
+    }
     const button = event.target.closest('button');
+    if (button?.hasAttribute('data-view')) {
+      const view = button.dataset.view;
+      history.replaceState(history.state, '', '#' + activeId + (view === 'diagram' ? '-architecture' : '-trace-' + view));
+      route(true);
+    }
+    if (button?.hasAttribute('data-step')) projectTraces.select(activeId,button);
+    if (button?.hasAttribute('data-node')) projectArchitecture.select(activeId,button);
+    if (button?.matches('[data-case], [data-desk]')) deskCharger.draw($('.desk-lab'),button);
     if (button?.dataset.action) drawDemo(button.dataset.action);
     if (button?.hasAttribute('data-copy')) copy(command, t('启动命令已复制', 'Command copied'));
   });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => route());
   route();
 })();

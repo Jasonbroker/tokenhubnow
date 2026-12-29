@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-section="projects">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f8f5">
-  <meta name="description" content="周正昌 Jason Zhou 的 TokenParty 作品集。试玩 Toki 随身助手、T3 Pebble、TokenParty 模型网关、平板工作台和 Solis 300W，给 Toki 画一张能带走的像素表情。">
-  <title>TokenParty · 把 AI 玩到屏幕之外 | 周正昌 Jason Zhou</title>
+  <meta name="description" content="周正昌 Jason Zhou 的 TokenParty 作品集。试玩 Toki 随身助手、T3 Pebble、TokenParty 模型网关、平板工作台和 PD300W 超级充电器，给 Toki 画一张能带走的像素表情。" data-content-en="Explore Jason Zhou’s AI tools and hardware projects, read Zhou’s AI Takes and view his engineering résumé.">
+  <title data-en="TokenParty · Taking AI off-screen | Jason Zhou">TokenParty · 把 AI 玩到屏幕之外 | 周正昌 Jason Zhou</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://jasonbroker.github.io/tokenhubnow/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://jasonbroker.github.io/tokenhubnow/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://jasonbroker.github.io/tokenhubnow/?lang=zh">
   <link rel="alternate" hreflang="en" href="https://jasonbroker.github.io/tokenhubnow/?lang=en">
-  <meta property="og:title" content="TokenParty · 把 AI 玩到屏幕之外">
-  <meta property="og:description" content="五个可以动手玩的软硬件项目，一个能带走作品的像素工坊。Made by Jason Zhou.">
+  <meta property="og:title" content="TokenParty · AI software &amp; hardware by Jason Zhou 周正昌">
+  <meta property="og:description" content="试玩五个 AI 软硬件项目，跟着一条请求读懂系统架构。Try five interactive demos and trace what happens inside each system.">
   <meta property="og:url" content="https://jasonbroker.github.io/tokenhubnow/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jasonbroker.github.io/tokenhubnow/assets/share.png">
@@ -21,10 +21,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/display-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="scripts/display.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="play.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="architecture.css">
   <link rel="stylesheet" href="print.css" media="print">
   <script src="scripts/site.js" defer fetchpriority="high"></script>
+  <script src="scripts/traces.js" defer></script>
+  <script src="scripts/architecture.js" defer></script>
+  <script src="scripts/charger.js" defer></script>
   <script src="scripts/projects.js" defer fetchpriority="high"></script>
   <script src="scripts/pixels.js" defer></script>
 </head>
@@ -33,6 +39,8 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.8A9 9 0 0 1 9.2 3.5a9 9 0 1 0 11.3 11.3Z"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.2a1.3 1.3 0 0 1 2-1.1l13 7.8a1.3 1.3 0 0 1 0 2.2L8 20.9a1.3 1.3 0 0 1-2-1.1Z"/></symbol>
     <symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.2 6.4c.6 3.4-2.6 4.1-4.2 2.2L15.7 16H8.3L6 18.6C4.4 20.5 1.2 19.8 1.8 16.4L3 10q1-5 5-5Z"/><path d="M5.5 10.5h5m-2.5-2.5v5m7-1h.1m2.4-3h.1" stroke-width="2"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
@@ -53,15 +61,24 @@
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="TokenParty 首页" data-aria="TokenParty home"><img src="assets/icon.svg" width="38" height="34" alt="">TokenParty</a>
-      <a class="on-paper maker" href="https://github.com/Jasonbroker">周正昌 Jason Zhou　/　@Jasonbroker</a>
+      <a class="on-paper maker" data-en="Jason Zhou　/　@Jasonbroker" href="https://github.com/Jasonbroker">周正昌 Jason Zhou　/　@Jasonbroker</a>
       <nav id="nav" aria-label="主导航" data-aria="Main navigation">
-        <a href="#projects" data-en="Projects">作品集</a>
-        <a href="#lab" data-en="Pixel studio" class="with-js">像素工坊</a>
-        <a href="#about" data-en="About us">关于我们</a>
+        <a href="#projects" data-en="Projects" data-tab="projects" aria-current="page">作品集</a>
+        <a href="ai/" data-en="Zhou’s AI Takes" data-tab="ai">AI 周暴</a>
+        <a href="about/" data-en="About us" data-tab="about">关于我们</a>
       </nav>
       <div class="tools">
         <a href="?lang=en" class="language with-js" id="language" lang="en" aria-label="EN · Switch to English"><svg class="icon"><use href="#globe"/></svg><span>EN</span></a>
-        <a class="github" href="https://github.com/tokenpartyhub" target="_blank" rel="noopener" aria-label="TokenParty GitHub"><svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon"><use href="#external"/></svg></a>
+        <label class="theme-picker with-js">
+          <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>
+          <select id="theme" aria-label="外观" data-aria="Appearance">
+            <option value="system" data-en="Use system theme">跟随系统</option>
+            <option value="light" data-en="Light">浅色</option>
+            <option value="dark" data-en="Dark">深色</option>
+          </select>
+        </label>
+        <a class="github" href="https://github.com/tokenpartyhub" target="_blank" rel="noopener" aria-label="TokenParty GitHub"><svg class="icon"><use href="#github"/></svg></a>
+        <a class="resume-cta" href="resume/"><span data-en="Résumé">简历</span><svg class="icon"><use href="#arrow"/></svg></a>
         <button class="mobile-menu icon-button" aria-controls="nav" aria-label="菜单" data-aria="Menu" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
       </div>
     </div>
@@ -102,7 +119,6 @@
           <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
           <button data-filter="hardware" aria-pressed="false" data-en="AI hardware">AI 硬件</button>
           <button data-filter="software" aria-pressed="false" data-en="AI software">AI 软件</button>
-          <button data-filter="mods" aria-pressed="false" data-en="Mods">硬件改造</button>
         </div>
       </div>
       <span class="sr" id="filter-count" role="status"></span>
@@ -111,7 +127,7 @@
           <a class="card" data-open="toki" href="https://tokenpartyhub.github.io/toki-site/?lang=zh">
             <div class="photo toki"><img src="assets/thumbs/toki.webp" data-original="assets/projects/toki.jpg" width="1152" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Toki 外观概念图" data-alt="Toki design concept"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
             <div class="card-title"><h3 data-en="Toki">Toki 托奇</h3><svg class="icon"><use href="#external"/></svg></div>
-            <p data-en="Take a photo, say what needs doing and hand it to the AI back at your desk.">拍张照，说句话，把现场的事交给电脑上的 AI。</p>
+            <p data-en="Plans changed on site? Send a photo and a voice note to the AI at your desk in one step.">现场临时变了，不用回电脑前。拍张照，说一句，交给项目里的 AI。</p>
           </a>
           <div class="evidence"><i></i><span data-en="Working prototype">实机原型</span><b>/</b> ESP32-S3 · MCP</div>
           <noscript><a id="toki-film" class="text-link" href="assets/films/toki-zh.mp4">播放 52 秒概念短片</a></noscript>
@@ -120,7 +136,7 @@
           <a class="card" data-open="gateway" href="https://github.com/tokenpartyhub/TokenParty">
             <div class="photo gateway"><div class="browser"><div class="window"><i></i><i></i><i></i></div><img src="assets/thumbs/gateway.webp" data-original="assets/projects/gateway.png" width="1152" height="648" loading="lazy" decoding="async" fetchpriority="low" alt="TokenParty 网关用量界面，示例数据" data-alt="TokenParty usage dashboard with sample figures"></div><span class="tag" data-en="AI software">AI 软件</span></div>
             <div class="card-title"><h3 data-en="TokenParty Gateway">TokenParty 网关</h3><svg class="icon"><use href="#external"/></svg></div>
-            <p data-en="Route requests across providers and see what each one costs.">接入多家模型，查清每笔请求的去向和花费。</p>
+            <p data-en="One endpoint for multiple models. Trace a failed request, its retries and the bill.">一次模型请求为什么重试、花了多少钱？多家服务共用一个入口，每笔都有记录。</p>
           </a>
           <div class="evidence"><i></i><span data-en="Open source on npm">开源发布</span><b>/</b> CLI · Web · TypeScript</div>
         </article>
@@ -136,17 +152,17 @@
           <a class="card" data-open="workbench" href="https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/workbench.md">
             <div class="photo workbench"><div class="tablet"><img src="assets/thumbs/workbench.webp" data-original="assets/projects/workbench.png" width="1152" height="720" loading="lazy" decoding="async" fetchpriority="low" alt="平板工作台在 vivo Pad 上的演示任务" data-alt="A demo task on a vivo Pad in Workbench mode"></div><span class="tag" data-en="AI software">AI 软件</span></div>
             <div class="card-title"><h3 data-en="Tablet Workbench">平板工作台</h3><svg class="icon"><use href="#external"/></svg></div>
-            <p data-en="Turn a spare tablet into a voice console for tasks across two Macs.">把闲置平板变成两台 Mac 的常亮看板，腾不出手也能接着聊。</p>
+            <p data-en="Two Macs need an answer. Pick a thread on a spare tablet and keep your reply tied to it.">两台 Mac 同时提问，用平板选定会话。一句「选第二个」也能对上原题。</p>
           </a>
           <div class="evidence"><i class="prototype"></i><span data-en="Independent Android build">非官方开发版</span><b>/</b> Android · React Native</div>
         </article>
-        <article class="project" data-category="mods">
+        <article class="project" data-category="hardware">
           <a class="card" data-open="solis" href="https://jasonbroker.github.io/LBDZ-300w/">
-            <div class="photo solis"><img src="assets/thumbs/solis.webp" data-original="assets/projects/solis.webp" width="1152" height="864" loading="lazy" decoding="async" fetchpriority="low" alt="改造后的狼兵电子 PD300W 充电模块工作台实拍" data-alt="The modified LBDZ PD300W on a workbench"><span class="tag" data-en="Hardware mod">硬件改造</span></div>
-            <div class="card-title"><h3>Solis 300W</h3><svg class="icon"><use href="#external"/></svg></div>
-            <p data-en="A touchscreen dashboard for power banks that maps power flow across three USB ports in real time.">为移动电源打造触控仪表盘，实时呈现三路快充的能量流向。</p>
+            <div class="photo solis"><img src="assets/thumbs/solis.webp" data-original="assets/projects/solis.webp" width="1152" height="864" loading="lazy" decoding="async" fetchpriority="low" alt="PD300W 超级充电器工作台实拍" data-alt="The PD300W Super Charger on a workbench"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
+            <div class="card-title"><h3 data-en="PD300W Super Charger">PD300W 超级充电器</h3><svg class="icon"><use href="#external"/></svg></div>
+            <p data-en="Three devices plugged in. Which one slowed down? Trace each port’s power and replay the moment charging stopped.">三台设备同时充，哪一路慢了？看清每个端口的功率变化，回放停充前的那一刻。</p>
           </a>
-          <div class="evidence"><i></i><span data-en="Unofficial firmware">非官方固件</span><b>/</b> LVGL · 3D <span data-en="printing">打印</span></div>
+          <div class="evidence"><i></i><span data-en="Solis firmware released">Solis 固件已发布</span><b>/</b><span data-en="AI features in design">AI 桌充构想</span></div>
         </article>
       </div>
     </section>
@@ -155,7 +171,7 @@
       <div class="wrap">
         <div class="lab-heading">
           <div>
-            <p class="eyebrow"><svg class="icon"><use href="#gamepad"/></svg><span data-en="PIXEL STUDIO">像素工坊</span></p>
+            <p class="eyebrow"><svg class="icon"><use href="#gamepad"/></svg><span data-en="TOKI / PIXEL STUDIO">Toki / 像素工坊</span></p>
             <h2 id="lab-title" data-en="Give Toki a face.">给 Toki 画个表情。</h2>
           </div>
           <p data-en="Draw on the grid to change Toki’s face. Take home a PNG or a 24-byte bitmap for your own hardware.">点亮格子，Toki 就会换上你的表情。带走一张 PNG，或把 24 字节的点阵装进自己的小屏幕。</p>
@@ -212,9 +228,9 @@
         <p data-en="Two questions keep coming up at our workbench. Why does a photo have to travel through so many apps to reach an AI project? And why did an agent spend my entire coffee break waiting for a reply? That’s where Toki and Pebble started.">在工作台前，一张照片就能说清的事，为什么要来回切好几个应用？去冲杯咖啡，怎么回来才知道 AI 一直在等我？Toki 和 Pebble 就是从这些小麻烦里长出来的。</p>
         <p data-en="I work across interfaces, model routing, firmware and enclosures. I like to show what runs on real hardware, what’s still a sketch, and what I want to test next. If you have a project or a question, let’s talk.">从界面、模型路由到固件和外壳，我喜欢把整个过程走一遍。这里既有跑在真机上的东西，也有等着验证的想法。欢迎来聊产品、工程，或者一起做点新东西。</p>
         <div class="actions">
-          <a class="button solid" href="https://github.com/Jasonbroker" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>Jasonbroker<svg class="icon"><use href="#external"/></svg></a>
-          <a class="button ghost" id="download-folio" href="output/pdf/TokenParty-zh.pdf" download><svg class="icon"><use href="#download"/></svg><span data-en="One-page PDF">一页作品集</span></a>
-          <a class="text-link" href="https://github.com/Jasonbroker/tokenhubnow/issues/new" target="_blank" rel="noopener"><span data-en="Start a public conversation">在 GitHub 公开交流</span><svg class="icon"><use href="#external"/></svg></a>
+          <a class="button solid" href="about/"><span data-en="Meet the team">查看团队详情</span><svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button ghost" href="resume/"><span data-en="Jason’s résumé">周正昌的简历</span><svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="text-link" id="download-folio" href="output/pdf/TokenParty-zh.pdf" data-href-en="output/pdf/TokenParty-en.pdf" download><svg class="icon"><use href="#download"/></svg><span data-en="One-page portfolio">一页作品集</span></a>
         </div>
       </div>
     </section>

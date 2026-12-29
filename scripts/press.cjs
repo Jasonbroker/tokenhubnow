@@ -1,6 +1,6 @@
 'use strict';
 
-// The social card and both A4 handouts reuse the real page, projects and links.
+// Render the public handouts and project résumés with live, language-specific links.
 const {launch, base, local, root} = require('../tests/browser.cjs');
 const {mkdir,writeFile} = require('node:fs/promises');
 const path = require('node:path');
@@ -31,12 +31,13 @@ async function previews(page) {
 async function publishAssets() {
   const browser = await launch('chromium');
   try {
-    const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce'});
+    const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce',locale:'zh-CN',colorScheme:'light'});
     await local(page);
     await mkdir(file('output/pdf'),{recursive:true});
     for (const locale of ['zh','en']) {
       // The rendering document must be a distinct URL or Chrome turns the
       // clickable project URLs into unresolved PDF-internal destinations.
+      await page.emulateMedia({media:'screen'});
       await page.goto(base + '?print=1&lang=' + locale);
       await page.evaluate(async () => {
         for (const img of document.images) {
@@ -86,8 +87,12 @@ async function publishAssets() {
           await img.decode();
         }
         await document.fonts.ready;
-      },base + (locale === 'en' ? '?lang=en' : ''));
+      },base + '?lang=' + locale);
       await page.pdf({path:file(`output/pdf/TokenParty-${locale}.pdf`),format:'A4',preferCSSPageSize:true,printBackground:true,tagged:true});
+      await page.goto(base + 'resume/?print=1&lang=' + locale);
+      await page.locator('.cv:visible').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await page.pdf({path:file(`output/pdf/Jason-Zhou-Resume-${locale}.pdf`),format:locale === 'en' ? 'Letter' : 'A4',printBackground:true,tagged:true});
     }
   } finally {
     await browser.close();

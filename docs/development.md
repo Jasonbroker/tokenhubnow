@@ -2,39 +2,65 @@
 
 [返回作品集](https://jasonbroker.github.io/tokenhubnow/) · [项目介绍](../README.md)
 
-GitHub Pages 从 `main` 根目录发布。页面由 HTML、CSS 和原生 JavaScript 组成，运行时不需要 Node.js、外部字体服务、API 密钥或后端。
+GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 JavaScript。发布前将 Markdown 构建成 HTML，与源文件一同提交。依赖只用于本地构建、测试、导出。
 
-- [主页](../index.html)包含项目列表、语义化链接、分享信息与两种语言的静态文案。默认中文，英语链接保留 `?lang=en`。
-- [站点导航](../scripts/site.js)负责语言、分类、移动端菜单和复制反馈。
-- [项目试玩](../scripts/projects.js)通过五个固定的英文片段标识符打开详情，支持浏览器前进、后退和深链接。改名时请同步 PDF 与 README 链接。
-- [Toki 短片](https://jasonbroker.github.io/tokenhubnow/#toki-film)可直接分享。访客按播放键后才加载对应语言的视频，支持 MP4 和 WebM 的设备在加载失败时会尝试另一种格式。字幕、海报和视频都在本站。退出播放或关闭详情会停止音视频并释放网络请求。
-- [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时，通过当前标签页的 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
-- [打印样式](../print.css)与[导出脚本](../scripts/press.cjs)复用首页内容。更改发布域名时，要同时更新分享信息、[测试基址](../tests/browser.cjs)、二维码和印刷文件。
+## 页面与导航
 
-## 本地预览
+- [主页](../index.html)提供可直接访问的产品与源码链接。脚本加载后，点击卡片能在当前页打开试玩。顶栏一级入口依次是作品、作者的 AI 观点、团队与个人。像素工坊从 Toki 和首页下方进入。
+- [首屏设置](../scripts/display.js)读取浏览器首选语言。中文变体使用简体中文，其他语言使用英语。显式的 `?lang=zh` 与 `?lang=en` 优先，[跨页导航](../scripts/site.js)保留选择。主题跟随系统，手动选浅色或深色时保存到本机，选回系统会清除覆盖。
+- [项目故事和试玩](../scripts/projects.js)保留 `#toki`、`#gateway`、`#pebble`、`#workbench`、`#solis` 五个分享入口。PD300W 也接受 `#pd300w`。卡片用浏览器历史记录管理弹窗。弹窗内部切换架构视图时替换当前地址，关闭后回到项目列表。
+- [组件图](../scripts/architecture.js)由三个节点和一条附加路径组成，说明模块分工和回程或观测路径。[消息时序](../scripts/traces.js)使用参与方、发送方和接收方下标绘图。每条消息绑定说明，所有场景附验证范围及来源。分享地址如 `#gateway-architecture`、`#gateway-trace-budget`。更改标识时检查公开简历、PDF、README 和旧链接。
+- [PD300W 桌充原型](../scripts/charger.js)使用预设数值。`#pd300w-desk` 是联网构想，不采集设备信息。实机、仿真、设计和未来验证在文案中分别标注。
+- [Toki 短片](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-film)在用户按播放键后加载。支持 MP4 与 WebM 的设备遇到失败会尝试另一种格式。字幕、海报和视频都在本站。离开短片释放媒体请求。硬件与语音细节维护在 [Toki 网站仓库](https://github.com/tokenpartyhub/toki-site/blob/main/engineering.html)。
+- [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时通过 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
 
-从项目根目录启动任意静态 HTTP 服务。例如用 Python 运行 `python3 -m http.server 8080 --bind 127.0.0.1`，然后打开 [本地首页](http://127.0.0.1:8080/)。用本地 HTTP 预览可避免浏览器对文件地址的字体和剪贴板限制。
+## 在本地维护内容
 
-## 浏览器回归
-
-在有 Node.js 22 或更高版本的环境中运行。依赖只供本地测试和导出使用。
+使用 Node.js 22 或更高版本。安装依赖后，修改 [中英文简历](../content/resume/) 或 [页面模板](../scripts/content.cjs)，然后构建并检查产物。
 
 ```sh
 npm ci
+npm run build
+npm run check:content
+```
+
+可用本地静态文件预览工具查看首页、`/about/`、`/resume/` 和 `/ai/`，并检查带语言参数的地址。自动化测试直接拦截静态文件请求，无需另启服务。
+
+### AI 周暴的发布约定
+
+观点由周正昌提供。先交流原始材料、他的判断与反例，再整理出保留语气的中英文稿。本人确认可公开后才把文件放进仓库。仓库是公开的，不要把访谈笔记、候选选题或未确认的草稿提交进来。
+
+1. 在 `content/essays/` 下添加相同编号和短名的 `01-example.zh.md` 与 `01-example.en.md`。下方仅展示格式。两份日期和关联项目要一致，分类、标题、导语和正文可本地化。
+2. 首行最后一项可写 `toki`、`gateway`、`pebble`、`workbench` 或 `solis`。与项目无关时写 `-`。标题与单行导语、导语与正文之间各空一行。
+3. 在 [发布清单](../content/essays/published.json) 中按展示顺序添加 `"01-example"`。渲染后地址为 `/ai/example/`。清单为空时页面只介绍栏目。
+4. 运行 `npm run build` 和 `npm test`。构建会拒绝未收录的 Markdown、缺失的译文、无效日期、重名地址和遗留的文章页面。下架时同时删除源文件、清单条目和已生成的子目录，再重建索引。公开仓库历史仍可查阅。
+
+```md
+<!-- 2026-12-30 | 分类 | - -->
+# 标题
+
+用一行写导语。
+
+正文从这里开始。
+```
+
+## 浏览器回归
+
+```sh
 npx playwright install chromium webkit firefox
 npm test
 BROWSER=webkit npm test
 BROWSER=firefox npm test
 ```
 
-测试默认使用本地文件拦截请求，保持与线上相同的子目录。设置 `LIVE=1` 可在已发布的网页复测。设置 `CHROME_BINARY` 可使用本机 Chrome。设置 `TEST_CC=1` 还会用 `cc` 与 `c++` 编译并运行点阵导出检查。
+默认使用本地文件并保留线上部署子目录。设置 `LIVE=1` 可复测发布页面。设置 `CHROME_BINARY` 可使用本机 Chrome。设置 `TEST_CC=1` 会用 `cc` 和 `c++` 编译并运行点阵导出检查。
 
-[测试用例](../tests/site.test.cjs)覆盖五个项目的选择和重置、筛选、历史记录、触屏、键盘绘制、分享回读、文件下载、中英文布局、axe 自动检查和无脚本浏览。自动检查不能代替读屏器、实际设备或真实用户试用。
+[站点用例](../tests/site.test.cjs)覆盖五个试玩、时序与组件图、深链接、触控、键盘绘制、分享回读、文件下载、中英文布局、系统主题、视频回退和 axe 检查。[内容用例](../tests/content.test.cjs)在临时目录中检验双语文章流程。自动检查不能代替实际读屏器和真机使用。
 
-## 分享资源
+## 申请材料与预览素材
 
 ```sh
 npm run press
 ```
 
-脚本从卡片的 `data-original` 指定的原始素材和首屏设备图生成 [网页预览图](../assets/thumbs/)、[分享卡](../assets/share.png) 和 [两份 A4 文件](../output/pdf/)。网页按需加载压缩预览，打印使用原图制版。导出后检查两种语言各一页，点开五个链接并核对二维码。原始设备截图保留采集时的界面语言。
+[导出脚本](../scripts/press.cjs)从原始设备图片和网页生成 [网页预览图](../assets/thumbs/)、[分享卡](../assets/share.png) 和 [四份 PDF](../output/pdf/)。英文简历为 US Letter，中文简历和两份单页作品集为 A4。复核每份只有一页，可选中文字和打开链接，两张作品集二维码分别携带正确的语言参数。原始设备截图保留采集时的界面语言。更改部署地址时同步更新分享信息、[测试基址](../tests/browser.cjs)、二维码与导出物。

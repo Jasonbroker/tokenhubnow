@@ -1,0 +1,145 @@
+/* Project stories, annotated architecture and the PD300W concept bench. */
+.project-intro {font-size:16px;margin:17px 0 19px}
+.project-intro p+p {margin-top:7px}
+.project-intro strong {color:var(--ink);font-size:14px;margin-right:12px}
+.shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;margin-top:9px}
+.shortcuts a {display:inline-flex;align-items:center;gap:6px;min-height:34px;font-size:14px;font-weight:720;color:var(--action)}
+.shortcuts .icon {width:15px;height:15px}
+.shortcuts a:hover {text-decoration:underline;text-underline-offset:4px}
+.blueprint,.desk-lab {margin-top:32px;scroll-margin-top:12px;outline-offset:5px}
+.blueprint:focus,.desk-lab:focus {outline:none}
+.blueprint-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.blueprint-title h3,.desk-lab h3 {font-size:18px;line-height:1.4;letter-spacing:-.025em}
+.blueprint-title small {font-size:13px;font-weight:600;color:var(--quiet)}
+.blueprint figure {border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
+.blueprint figcaption {padding:20px 24px 6px;font-weight:720;font-size:16px;line-height:1.55}
+.pipeline {padding:21px 24px 19px;display:grid;align-items:stretch;grid-template-columns:1fr .42fr 1fr .42fr 1fr;background:radial-gradient(var(--dot) .8px,transparent 1px) 50% 50%/15px 15px}
+.pipeline button,.branch {display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border:1px solid var(--dot);border-radius:12px;background:var(--surface);text-align:center;transition:background .15s,border-color .15s}
+.pipeline button {padding:16px 7px;flex-direction:column}
+.pipeline .icon {width:23px;height:23px;margin-bottom:3px}
+.pipeline strong {font-size:15px;line-height:1.36;overflow-wrap:anywhere}
+.pipeline small {font-size:12px;color:var(--secondary);line-height:1.4;font-weight:560;overflow-wrap:anywhere}
+.blueprint button:hover {border-color:var(--action)}
+.blueprint button[aria-pressed=true] {border-color:var(--ink);color:var(--paper);background:var(--ink)}
+.blueprint button[aria-pressed=true] small {color:var(--paper)}
+.blueprint button[aria-pressed=true] .icon {color:var(--accent)}
+.wire {position:relative;display:flex;align-items:center;justify-content:center}
+.wire:before {content:"";height:1.5px;background:var(--quiet);width:100%}
+.wire:after {content:"";position:absolute;width:7px;height:7px;right:2px;border:solid var(--quiet);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.wire span {position:absolute;bottom:calc(50% + 7px);font:600 12px/1 var(--mono);color:var(--secondary);padding:4px 2px;background:var(--paper)}
+.branch {position:relative;margin:0 24px;width:calc(100% - 48px);padding:11px 12px;gap:9px;font-size:14px;font-weight:660;line-height:1.6}
+.branch:before {content:"";position:absolute;bottom:100%;height:19px;border-left:1.5px solid var(--quiet)}
+.branch.trial,.branch.trial:before {border-style:dashed}
+.branch.trial:before {border-width:0 0 0 1.5px}
+.branch .icon {width:16px;height:16px}
+.inspect {padding:17px 24px 20px;font-size:15px;line-height:1.8;text-wrap:pretty;color:var(--secondary)}
+.desk-lab {border-top:1px solid var(--line);padding-top:29px}
+.desk-lab .eyebrow {color:var(--action);font-size:12px;letter-spacing:.035em}
+.desk-lab h3 {font-size:24px;margin:14px 0 8px}
+.desk-lab>p:not(.eyebrow),.outcome p {font-size:15px;color:var(--secondary);line-height:1.75;text-wrap:pretty}
+.use-cases,.desk-controls {display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.use-cases button,.desk-controls button {font-size:14px;font-weight:680;line-height:1.26;padding:9px 17px;border:1px solid var(--dot);border-radius:30px;min-height:42px}
+.desk-controls button {font-size:13px;padding-inline:13px}
+.desk-lab button:hover {border-color:var(--ink)}
+.desk-lab button[aria-pressed=true],.desk-lab button:not([aria-pressed]) {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.desk-sim {display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center;margin-top:18px}
+.instrument {border:5px solid #101514;background:linear-gradient(135deg,#192d28,#121e1c);color:white;border-radius:16px;min-width:0;min-height:247px;padding:18px 19px 21px;font-variant-numeric:tabular-nums}
+.instrument-top {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #fff2;color:#a1d4c2;font:550 12px/1.3 var(--mono)}
+.socket {display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;margin-top:17px}
+.socket>span {color:#a1d4c2;font:550 12px var(--mono)}
+.socket b {font-size:14px}
+.socket strong {font:600 14px/1.5 var(--mono)}
+.gauge {height:5px;grid-column:1/-1;background:#34433e;border-radius:3px;overflow:hidden}
+.gauge i {height:100%;display:block;background:#76e3b7;border-radius:3px}
+.socket:nth-child(3) .gauge i {background:#77c7ff}
+.socket:nth-child(4) .gauge i {background:#ffad65}
+.outcome strong {font-size:18px;line-height:1.47;letter-spacing:-.02em}
+.outcome p {margin-top:8px}
+.signal-count {display:grid;justify-items:center;align-content:center;gap:12px;min-height:165px;font-size:15px}
+.signal-count b {color:#80efbf;font:650 72px/1 var(--mono);letter-spacing:-.07em}
+@media(max-width:760px){
+  .project-intro {font-size:15px}
+  .pipeline {padding:19px 16px;grid-template-columns:1fr .45fr 1fr .45fr 1fr}
+  .pipeline button {padding:15px 5px}
+  .pipeline strong {font-size:14px}
+  .wire span {font-size:11px}
+  .blueprint figcaption {padding:17px 16px 6px}
+  .branch {margin-inline:16px;width:calc(100% - 32px)}
+  .inspect {padding:16px 17px}
+  .desk-sim {grid-template-columns:1fr;gap:17px}
+  .instrument {padding-inline:25px}
+}
+@media(max-width:560px){
+  .shortcuts {gap:0 15px}
+  .shortcuts a {font-size:13px}
+  .blueprint-title {margin-bottom:10px}
+  .blueprint-title h3 {font-size:17px}
+  .pipeline {grid-template-columns:1fr;grid-template-rows:auto 36px auto 36px auto;padding-top:10px}
+  .pipeline button {display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;text-align:left;justify-items:start;gap:4px 12px;padding:12px 16px}
+  .pipeline .icon {grid-row:1/-1;margin:0}
+  .wire {flex-direction:column}
+  .wire span {bottom:auto;left:calc(50% + 10px)}
+  .wire:before {width:1.5px;height:100%}
+  .wire:after {bottom:2px;right:auto;transform:rotate(135deg)}
+  .branch {font-size:13px;text-align:left}
+  /* Stacked cards no longer place the middle component above this path. */
+  .branch:before {display:none}
+  .inspect {font-size:14px;line-height:1.7}
+  .desk-lab h3 {font-size:21px}
+  .use-cases {gap:6px}
+  .use-cases button {font-size:13px;padding:8px 11px}
+  .instrument {padding-inline:15px}
+  .socket {gap:7px}
+  .socket strong {font-size:13px}
+}
+@media(max-width:360px){
+  .use-cases button {padding:7px 9px;font-size:12px}
+  .socket strong {font-size:12px}
+  .instrument {padding-inline:12px}
+}
+
+/* Each actor has a fixed-width lane, with messages drawn between lane centers.
+   The labels have room on either side of a line without shrinking on phones. */
+.view-choices {display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:0 0 13px}
+.view-choices button {border-bottom:2px solid transparent;color:var(--secondary);font-size:14px;font-weight:640;min-height:36px}
+.view-choices button[aria-pressed=true] {background:none;color:var(--ink);border-color:var(--accent)}
+.view-choices button:hover {color:var(--action)}
+.sequence-status {padding:1px 24px 17px;color:var(--secondary);font-size:13px;line-height:1.55}
+.timing {position:relative;margin-inline:18px;isolation:isolate;--heading:45px}
+.actors,.lifelines,.timing button {display:grid;grid-template-columns:repeat(var(--lanes),minmax(0,1fr))}
+.actors {height:var(--heading);align-items:stretch}
+.actors b {margin:0 5%;border:1px solid var(--dot);background:var(--surface);border-radius:10px;font-size:14px;line-height:1.15;display:grid;place-items:center;text-align:center;padding:4px}
+.lifelines {position:absolute;inset:var(--heading) 0 0;z-index:-1}
+.lifelines i {justify-self:center;height:100%;border-left:1px dashed var(--dot)}
+.timing button {width:100%;min-height:49px;padding:6px 0 9px;border-radius:8px;font-size:13px;line-height:1.4;text-align:center}
+.timing button:hover {background:color-mix(in srgb,var(--soft) 68%,transparent)}
+.timing button[aria-pressed=true] {background:color-mix(in srgb,var(--highlight) 55%,transparent);color:var(--action)}
+.message {align-self:center;display:block}
+.message span {font-weight:680;display:inline-block;text-wrap:pretty;padding:0 4px;background:var(--paper)}
+[aria-pressed=true] .message span {background:none}
+.message i {display:block;height:1.5px;position:relative;background:currentColor;margin:6px calc(50% / var(--span)) 0}
+.message.return i {transform:rotate(180deg)}
+.message i:before,.message i:after {content:"";position:absolute;top:50%;background:currentColor;transform:translateY(-50%)}
+.message i:before {width:5px;height:5px;border-radius:50%;left:-2px}
+.message i:after {height:10px;width:9px;right:-1px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.step-detail {margin:16px 24px 0;padding-top:16px;border-top:1px solid var(--line)}
+.step-detail b {font:650 13px/1.5 var(--mono);color:var(--action)}
+.step-detail p {margin-top:6px;color:var(--secondary);font-size:15px;line-height:1.7}
+.source-link {display:inline-flex;align-items:center;gap:5px;margin:5px 24px 13px;min-height:36px;font-size:14px;font-weight:670}
+.source-link:hover {color:var(--action)}
+.source-link .icon {width:14px;height:14px}
+@media(max-width:555px){
+  .sequence-status {padding:0 16px 16px}
+  .view-choices {gap:4px 15px}
+  .view-choices button {font-size:13px}
+  .timing {margin-inline:7px}
+  .actors b {font-size:12px;padding:3px;overflow-wrap:anywhere;margin:0 3px}
+  .timing button {font-size:12px}
+  .step-detail,.source-link {margin-inline:16px}
+  .step-detail p {font-size:14px}
+}
+
+.to-overview {display:inline-flex;align-items:center;gap:9px;min-height:40px;color:var(--ink);font-size:15px;font-weight:730;line-height:1.35}
+.to-overview:hover {color:var(--action)}
+.to-overview .icon {width:16px;height:16px;transform:rotate(180deg)}
+@media(max-width:420px){.to-overview{font-size:14px}}

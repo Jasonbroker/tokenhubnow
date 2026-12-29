@@ -14,7 +14,7 @@ after(async () => {await browser?.close()});
 
 const names = ['toki','gateway','pebble','workbench','solis'];
 async function pageFor(t, suffix = '', options = {}) {
-  const page = await browser.newPage({reducedMotion:'reduce',...options});
+  const page = await browser.newPage({locale:'zh-CN',colorScheme:'light',reducedMotion:'reduce',...options});
   page.setDefaultTimeout(process.env.LIVE ? 15000 : 6000);
   if (process.env.LIVE) page.setDefaultNavigationTimeout(45000);
   const errors = [];
@@ -56,7 +56,7 @@ test('filter counts, dialog deep links, accessible Escape and browser navigation
   const page = await pageFor(t);
   const visible = page.locator('.project:visible');
   for (const [filter, expected] of [
-    ['hardware', ['toki','pebble']], ['software',['gateway','workbench']], ['mods',['solis']], ['all', names],
+    ['hardware', ['toki','pebble','solis']], ['software',['gateway','workbench']], ['all', names],
   ]) {
     await page.click(`[data-filter="${filter}"]`);
     assert.deepEqual(await visible.locator('.card').evaluateAll(els => els.map(a=>a.dataset.open)), expected);
@@ -201,8 +201,12 @@ test('a broken video source falls back, with a download and retry if both fail',
 test('mobile navigation, touch input, switch language and open a project directly', async t => {
   const page = await pageFor(t, '', {viewport:{width:375,height:750},hasTouch:true});
   await page.tap('.mobile-menu');
-  await page.tap('nav [href="#lab"]');
+  await page.tap('nav [href="#projects"]');
   await page.waitForSelector('nav',{state:'hidden'});
+  await page.tap('.card[data-open="toki"]');
+  await page.tap('.shortcuts [href="#lab"]');
+  await page.waitForSelector('dialog',{state:'hidden'});
+  assert.equal(new URL(page.url()).hash,'#lab');
   await page.tap('#clear-pixels');
   await page.locator('[role=gridcell]').first().tap();
   assert.equal(await page.locator('[aria-selected=true]').count(),1);
@@ -353,4 +357,221 @@ test('project links and PDF remain available without scripts', async t => {
   assert.ok(links.every(href=>href.startsWith('https://') || href.endsWith('.md')));
   assert.ok(await page.locator('#download-folio').isVisible());
   assert.ok(await page.locator('#lab').isHidden());
+});
+
+test('language follows the main system preference, with explicit bilingual share URLs', async t => {
+  for (const [locale,lang] of [['zh-TW','zh-CN'],['en-US','en'],['fr-CA','en']]) {
+    const page = await pageFor(t,'',{locale});
+    assert.equal(await page.getAttribute('html','lang'),lang);
+    assert.equal(await page.locator('#nav a').count(),3);
+    assert.equal(await page.locator('nav [href="#lab"]').count(),0);
+    assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'projects');
+    await page.click('#nav [data-tab=ai]');
+    await page.waitForSelector('.notes-index:visible');
+    assert.equal(await page.getAttribute('html','lang'),lang);
+    assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'ai');
+    assert.ok(!new URL(page.url()).searchParams.has('lang'));
+    await page.click('#language');
+    const manual = lang === 'en' ? 'zh' : 'en';
+    await page.waitForFunction(v => document.documentElement.lang.startsWith(v),manual);
+    await page.click('#nav a[data-tab=about]');
+    await page.waitForSelector('.about-page:visible');
+    assert.equal(new URL(page.url()).searchParams.get('lang'), manual);
+    await page.click('.team-hero:visible [href="#team"]');
+    assert.equal(new URL(page.url()).hash,'#team');
+    await page.click('.identity:visible ~ .actions a.solid');
+    await page.waitForSelector('.cv:visible');
+    assert.equal(page.url(),base+'resume/?lang='+manual);
+    assert.equal(await page.locator('.cv:visible').count(),1);
+    assert.equal(await page.locator('.cv:visible h3').count(),5);
+    assert.equal(await page.locator('a.resume-download:visible').getAttribute('href'),'../output/pdf/Jason-Zhou-Resume-'+manual+'.pdf');
+    assert.equal(await page.locator('.cv:visible a[href="https://github.com/Jasonbroker"]').count(),1);
+    assert.equal(await page.locator('.cv:visible a[href^="mailto:"], .cv:visible a[href^="tel:"]').count(),0);
+    await page.click('#nav a[data-tab=projects]');
+    await page.waitForSelector('.gallery');
+    assert.equal(page.url(),base+'?lang='+manual+'#projects');
+  }
+});
+
+test('theme follows system changes, explicit preference persists, and System restores it', async t => {
+  const page = await pageFor(t,'about/',{locale:'en-US',colorScheme:'dark'});
+  const palette = () => page.getAttribute('html','data-theme');
+  assert.equal(await palette(),'dark');
+  assert.equal(await page.inputValue('#theme'),'system');
+  await page.emulateMedia({colorScheme:'light'});
+  await page.waitForSelector('html[data-theme=light]');
+  await page.selectOption('#theme','dark');
+  assert.equal(await palette(),'dark');
+  await page.click('.resume-cta');
+  await page.waitForSelector('.cv:visible');
+  assert.equal(await palette(),'dark');
+  assert.equal(await page.inputValue('#theme'),'dark');
+  await page.selectOption('#theme','system');
+  assert.equal(await palette(),'light');
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForSelector('html[data-theme=dark]');
+  await page.selectOption('#theme','light');
+  await page.reload();
+  assert.equal(await palette(),'light');
+  assert.equal(await page.inputValue('#theme'),'light');
+});
+
+test('project stories, component diagrams and both trace paths are navigable and shareable', async t => {
+  const page = await pageFor(t,'?lang=en#projects',{viewport:{width:375,height:740},colorScheme:'dark'});
+  for (const name of names) {
+    await page.click('.card[data-open="'+name+'"]');
+    assert.match(await page.innerText('.project-intro'),/Why we built it/);
+    assert.match(await page.innerText('.project-intro'),/The friction/);
+    assert.match(await page.innerText('.notes'),/How it works/);
+    await page.click('.shortcuts [data-jump]');
+    assert.equal(new URL(page.url()).hash,'#'+name+'-architecture');
+    assert.equal(await page.locator('.components:visible [data-node]').count(),4);
+    const details = new Set();
+    for (const node of await page.locator('.components [data-node]').all()) {
+      await node.click();
+      assert.equal(await page.locator('[data-node][aria-pressed=true]').count(),1);
+      details.add(await page.innerText('.inspect'));
+    }
+    assert.equal(details.size,4);
+    const views = page.locator('.view-choices [data-view]:not([data-view=diagram])');
+    assert.equal(await views.count(),2);
+    for(const view of await views.all()) {
+      const type = await view.getAttribute('data-view');
+      await view.click();
+      const href = '#'+name+'-trace-'+type;
+      assert.equal(new URL(page.url()).hash, href);
+      assert.equal(new URL(await page.getAttribute('#language','href')).hash,href);
+      assert.ok(await page.isHidden('.components'));
+      const rows = await page.locator('.sequence [data-step]').all();
+      assert.ok(rows.length >= 3);
+      for (const [i,row] of rows.entries()) {
+        await row.click();
+        assert.equal(await row.getAttribute('aria-pressed'),'true');
+        assert.ok((await page.innerText('.step-detail b')).startsWith((i+1)+' / '+rows.length));
+        assert.ok((await page.innerText('.step-detail p')).length > 30);
+      }
+      assert.ok((await page.getAttribute('.source-link','href')).startsWith('https://'));
+      assert.ok(await page.locator('dialog').evaluate(el=>el.scrollWidth <= el.clientWidth + 1));
+    }
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('dialog',{state:'hidden'});
+    assert.equal(new URL(page.url()).hash,'#projects');
+  }
+  await page.goto(base+'?lang=en#gateway-trace-budget');
+  assert.equal(await page.locator('.blueprint').getAttribute('data-view'),'budget');
+  assert.equal(await page.locator('.actors b').count(),4);
+  assert.ok(await page.locator('#gateway-architecture').evaluate(el=>el.getBoundingClientRect().top>=0));
+  await page.reload();
+  await page.waitForSelector('.timing');
+  assert.match(await page.innerText('.sequence'),/Local 429/);
+  await page.click('[data-view=diagram]');
+  assert.equal(new URL(page.url()).hash,'#gateway-architecture');
+  await page.click('#close-project');
+  await page.waitForSelector('dialog',{state:'hidden'});
+});
+
+test('a phone visitor opening an engineering link can return to the start of the right project', async t => {
+  const page = await pageFor(t, '?lang=en#gateway-trace-budget', {viewport:{width:320,height:640},hasTouch:true});
+  for (const [link,project] of [['gateway-trace-budget','gateway'],['toki-architecture','toki'],['pd300w-desk','solis']]) {
+    await page.goto(base+'?lang=en#'+link);
+    await page.waitForSelector('.to-overview:visible');
+    await page.tap('.to-overview');
+    assert.equal(new URL(page.url()).hash,'#'+project);
+    assert.equal(await page.locator('dialog').evaluate(el=>el.scrollTop), 0);
+    assert.ok(await page.locator('#project-title').evaluate(el=>el === document.activeElement));
+    assert.ok(await page.locator('.to-overview').isHidden());
+    assert.equal(await page.locator('.demo').getAttribute('data-name'),project);
+  }
+});
+
+test('desk mode compares power, estimates energy and expires stale indicators with no device calls', async t => {
+  const page = await pageFor(t,'?lang=zh#pd300w-desk',{viewport:{width:320,height:740},colorScheme:'dark'});
+  const calls = [];
+  page.on('request',r=>{if (['fetch','xhr','eventsource','websocket'].includes(r.resourceType())) calls.push(r.url());});
+  await page.waitForSelector('.desk-lab');
+  assert.equal(await page.innerText('#project-title'),'PD300W 超级充电器');
+  const meter = () => page.innerText('.instrument');
+  const pick = key => page.click('[data-desk="'+key+'"]');
+  const mode = key => page.click('[data-case="'+key+'"]');
+  assert.match(await meter(),/42 W/);
+  await pick('camera');
+  assert.match(await meter(),/65 W/);
+  await pick('camera');
+  assert.match(await meter(),/18 W/);
+  await mode('pack');
+  assert.match(await meter(),/16\.0 \/ 20 Wh/);
+  await pick('5');
+  assert.match(await meter(),/14\.0 \/ 20 Wh/);
+  await pick('20');
+  assert.match(await page.innerText('.outcome'),/三台都能达到目标/);
+  await mode('focus');
+  assert.match(await meter(),/专注到/);
+  await pick('open');
+  assert.match(await meter(),/01/);
+  await pick('offline');
+  assert.match(await meter(),/连接已过期/);
+  assert.doesNotMatch(await meter(),/01/);
+  assert.match(await meter(),/42 W/);
+  assert.deepEqual(calls,[]);
+  await page.goto(base+'?lang=zh#pd300w');
+  assert.equal(await page.innerText('#project-title'),'PD300W 超级充电器');
+  await page.goto(base+'?lang=zh#solis');
+  assert.equal(await page.innerText('#project-title'),'PD300W 超级充电器');
+});
+
+test('secondary pages fit both languages and keep the right content visible', async t => {
+  const page = await pageFor(t);
+  const widths = [320,375,390,480,555,600,700,760,761,800,900,1000,1121,1290,1600];
+  for (const lang of ['zh','en']) {
+    for (const route of ['ai/','about/','resume/']) {
+      await page.goto(base+route+'?lang='+lang);
+      await page.waitForSelector('[data-locale='+lang+']:visible');
+      assert.equal(await page.locator('main h1:visible').count(),1);
+      const visible = await page.locator('main [data-locale]:visible').evaluateAll(nodes=>nodes.map(el=>el.dataset.locale));
+      assert.deepEqual([...new Set(visible)],[lang]);
+      const duplicates = await page.locator('[id]').evaluateAll(nodes=>nodes.map(el=>el.id).filter((id,i,ids)=>ids.indexOf(id)!==i));
+      assert.deepEqual(duplicates,[]);
+      if (route === 'about/') {
+        await page.click('.team-hero:visible a[href="#team"]');
+        assert.ok(await page.locator('#team').isVisible());
+        await page.waitForFunction(()=>{
+          const top=document.querySelector('#team').getBoundingClientRect().top;
+          const offset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          return Math.abs(top-offset)<3;
+        });
+      }
+      assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),route==='ai/'?'ai':'about');
+      await page.evaluate(()=>document.fonts.ready);
+      for (const width of widths) {
+        await page.setViewportSize({width,height:800});
+        const overflow = await page.evaluate(async()=>{
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))));
+          return [document.documentElement, ...document.querySelectorAll('.bar,.tools,.team-block,.cv,.identity,.resume-bar,.deck,.empty-notes,.writing-hero')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className || el.tagName);
+        });
+        assert.deepEqual(overflow,[],route+lang+' '+width);
+      }
+    }
+  }
+});
+
+test('dark mode, secondary pages and diagrams pass automated accessibility checks', async t => {
+  const page = await pageFor(t,'',{colorScheme:'dark'});
+  for(const lang of ['zh','en']) {
+    for(const route of ['ai/','about/','resume/','']) {
+      const target = base + route +'?lang='+lang;
+      await page.goto(target);
+      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+      for(const suffix of route ? [''] : ['',...names.map(name=>'#'+name),'#gateway-trace-budget','#toki-trace-timeout','#pd300w-desk','#toki-film']){
+        if(suffix) {
+          await page.goto(target+suffix);
+          await page.waitForSelector('dialog[open]');
+        }
+        const issues = await page.evaluate(async()=>{
+          const report = await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}});
+          return report.violations.map(v=>[v.id,...v.nodes.slice(0,3).map(n=>n.target.join(' '))]);
+        });
+        assert.deepEqual(issues,[],target+suffix);
+      }
+    }
+  }
 });

@@ -4,7 +4,7 @@
 html:has(dialog[open]) {overflow:visible}
 #lab,#about,#status,dialog,dialog::backdrop,.skip,.annotation,.intro .actions,.section-bar,.foot,.tools,nav,.tag,.intro .eyebrow {display:none!important}
 .on-paper {display:block}
-.bar {height:23mm}
+.masthead .bar {height:23mm;display:flex;justify-content:space-between}
 .maker {font-weight:650;font-size:14px}
 .hero-inner {min-height:0;grid-template-columns:62% 38%;height:70mm;padding:0}
 .intro {padding-bottom:5px}

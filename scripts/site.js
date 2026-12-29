@@ -1,32 +1,39 @@
 'use strict';
 
-// Chinese is the shareable default. The query string keeps the recipient's
-// choice even on a first visit, without storing a preference on their device.
 const site = (() => {
-  const english = new URLSearchParams(location.search).get('lang') === 'en';
+  const english = displaySettings.language === 'en';
   const t = (zh, en) => english ? en : zh;
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const language = $('#language');
   const alternate = new URL(location.href);
+  alternate.searchParams.set('lang',english ? 'zh' : 'en');
   if (english) {
-    document.documentElement.lang = 'en';
-    document.title = 'TokenParty · Taking AI off-screen | Jason Zhou';
-    $('meta[name="description"]').content = 'Five hands-on projects from Jason Zhou, spanning pocket AI, a self-hosted model gateway, hardware mods and an interactive pixel studio.';
     $$('[data-en]').forEach(el => el.textContent = el.dataset.en);
     $$('[data-aria]').forEach(el => el.setAttribute('aria-label', el.dataset.aria));
     $$('[data-alt]').forEach(el => el.alt = el.dataset.alt);
+    $$('[data-href-en]').forEach(el => el.href = el.dataset.hrefEn);
+    $$('[data-content-en]').forEach(el => el.content = el.dataset.contentEn);
     language.lang = 'zh-CN';
     language.setAttribute('aria-label', '中 · 切换至中文');
     language.querySelector('span').textContent = '中';
-    $('#download-folio').href = 'output/pdf/TokenParty-en.pdf';
-    $('#qr').src = 'assets/qr-en.svg';
-    $$('.qr').forEach(a => a.href += '?lang=en');
-    alternate.searchParams.delete('lang');
-  } else {
-    alternate.searchParams.set('lang', 'en');
+    if ($('#qr')) $('#qr').src = 'assets/qr-en.svg';
   }
+  displaySettings.bind($('#theme'));
+  // Preserve explicit language choices on internal pages, including links
+  // rendered from Markdown. Leave downloads and same-document anchors alone.
+  const root = new URL(document.documentElement.dataset.root || './', location.href);
+  if (displaySettings.explicit) {
+    for (const link of $$('a[href]')) {
+      if (link === language || link.getAttribute('href').startsWith('#')) continue;
+      const url = new URL(link.href);
+      if (!url.href.startsWith(root.href) || !url.pathname.endsWith('/') || url.searchParams.has('lang')) continue;
+      url.searchParams.set('lang',displaySettings.language);
+      link.href = url.href;
+    }
+  }
+  $$('.qr').forEach(link => link.href = root.href + '?lang=' + displaySettings.language);
   function updateLanguageLink() {
     alternate.hash = location.hash;
     language.href = alternate.href;

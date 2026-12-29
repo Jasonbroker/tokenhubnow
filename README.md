@@ -2,23 +2,29 @@
 
 # TokenParty · 把 AI 玩到屏幕之外
 
-**[打开互动作品集](https://jasonbroker.github.io/tokenhubnow/)　/　[English](https://jasonbroker.github.io/tokenhubnow/?lang=en)　/　[一页作品集 PDF](output/pdf/TokenParty-zh.pdf)　/　[One-page PDF](output/pdf/TokenParty-en.pdf)**
+**[中文作品集](https://jasonbroker.github.io/tokenhubnow/?lang=zh)　/　[Interactive portfolio](https://jasonbroker.github.io/tokenhubnow/?lang=en)　/　[项目简历](https://jasonbroker.github.io/tokenhubnow/resume/?lang=zh)　/　[Résumé](https://jasonbroker.github.io/tokenhubnow/resume/?lang=en)**
 
-我是 [周正昌 Jason Zhou](https://github.com/Jasonbroker)。在 [TokenParty](https://github.com/tokenpartyhub)，我们做开发工具，也做能握在手里、摆在桌上的设备。这里还收录了我的 Android 工作台实验和为移动电源设计的触控仪表盘。
+我是 [周正昌 Jason Zhou](https://github.com/Jasonbroker)。在 [TokenParty](https://github.com/tokenpartyhub)，我们关心 AI 开始干活以后，人怎么跟它配合。问题藏在另一台电脑里怎么办？现场说的「这个位置」到底指哪儿？模型调用失败了，换个供应商管用吗？
 
-可以先按一下首页的橙色按钮。你是影展负责人，距开场还有十分钟，导演要晚到。选好开场，看新的流程单、主持词和场务通知怎么一起变。
+这里也有我的两件个人实验，分别把平板变成多机工作台，把桌面充电器变成看得懂的电力仪表。每件作品都有一个可以动手试的场景、一张组件图和两条能逐步查看的消息时序。
 
-## 五件可以上手的作品
+Try the [film festival demo](https://jasonbroker.github.io/tokenhubnow/?lang=en#toki) or [follow two kinds of HTTP 429](https://jasonbroker.github.io/tokenhubnow/?lang=en#gateway-trace-budget) through the gateway. Each project links to test notes or source code. The demos run locally with sample data.
 
-| 作品 | 试一次 | 进展与资料 |
+## 从一个问题开始
+
+| 作品 | 遇到的问题与解决办法 | 从架构追到实测 |
 | --- | --- | --- |
-| [Toki 托奇](https://jasonbroker.github.io/tokenhubnow/#toki) · AI 硬件 | 给现场照片配上一句话，替影展换个开场。 | 原型验证了拍摄、录音、朗读与待答提醒。[实测记录](https://github.com/tokenpartyhub/toki-site/blob/main/TESTS.md) · [概念短片《准时开场》](https://jasonbroker.github.io/tokenhubnow/#toki-film) · [English film](https://jasonbroker.github.io/tokenhubnow/?lang=en#toki-film) |
-| [TokenParty 网关](https://jasonbroker.github.io/tokenhubnow/#gateway) · AI 软件 | 让首选供应商超时，看同一次请求怎么走备用线路。 | 自托管 CLI、Web 管理台与用量记录。[源码与路由测试](https://github.com/tokenpartyhub/TokenParty) · [发布记录](https://github.com/tokenpartyhub/TokenParty/blob/main/CHANGELOG.md) |
-| [T3 Pebble](https://jasonbroker.github.io/tokenhubnow/#pebble) · AI 硬件 | 替月报决定退款怎么算，核对后再回答。 | Mac 面板已读真实项目，整机触控和回传待验证。[开源项目](https://github.com/tokenpartyhub/t3-pebble) · [外壳 CAD](https://github.com/tokenpartyhub/t3-pebble/blob/main/case/pebble.py) |
-| [平板工作台](https://jasonbroker.github.io/tokenhubnow/#workbench) · AI 软件 | 两台 Mac 都发来问题，说「选第二个」会回给谁？ | 基于 T3 Code 的非官方 Android 实验。双机在线与示例朗读已在平板上验证。[设计与实机截图](docs/workbench.md) |
-| [Solis 300W](https://jasonbroker.github.io/tokenhubnow/#solis) · 硬件改造 | 输入 100 W，输出 83 W，电池就以 17 W 充电吗？在能量流图上核对实际读数。 | 基于狼兵电子 PD300W 的非官方固件，支持分端口用电记录和停充排查。[触控仪表盘](https://jasonbroker.github.io/LBDZ-300w/feature/) · [外壳](https://jasonbroker.github.io/LBDZ-300w/#case) · [固件](https://github.com/Jasonbroker/solis-300w) |
+| [Toki 托奇](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki) · AI 硬件 | 影展开场临时换人，电脑前的助手看不到现场。把一张照片和一句话合进同一条记录，供助手读取。 | [概念短片](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-film) · [采集时序](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-trace-capture) · [硬件、语音与实测](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh) |
+| [TokenParty 网关](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway) · AI 软件 | 模型调用返回 429，该换线路还是查预算？把调用前的预算检查和供应商的失败重试分开记录。 | [上游限流](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-failover) · [本地拦截](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-budget) · [源码与测试](https://github.com/tokenpartyhub/TokenParty) |
+| [T3 Pebble](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble) · AI 硬件 | 人以为 AI 还在跑，AI 却在等人。桌面小屏用匿名计数提醒，完整面板另走独立通道。 | [匿名提醒](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-alert) · [过期问题](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-stale) · [硬件进度](https://github.com/tokenpartyhub/t3-pebble) |
+| [平板工作台](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench) · AI 软件 | 两台 Mac 都在等回答。说完「选第二个」又切换会话，迟到的语音结果会被丢弃。 | [组件图](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench-architecture) · [切换时序](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench-trace-switch) · [实机截图与测试范围](docs/workbench.md) |
+| [PD300W 超级充电器](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis) · AI 硬件探索 | 一边充一边用，电池实际充进多少？分别展示端口流向和电池端读数，再按时间回看停充事件。 | [读数来源](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis-trace-flow) · [AI 桌充构想](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pd300w-desk) · [Solis 固件](https://github.com/Jasonbroker/solis-300w) |
 
-本站试玩用预设场景，不调用付费模型、不启用麦克风，也不连接访客的电脑。演示里的任务、时间和价格都是例子。项目详情区分了实机观测、软件测试与下一步想做的实验。
+本站试玩使用预设数据，不调用付费模型、启用麦克风或连接设备。项目页分别标明实机观测、软件模拟和待验证的设计。工作台及 Pebble 是围绕 T3 Code 的非官方项目。PD300W 硬件来自狼兵电子，Solis 为非官方固件，联网桌充是交互原型。
+
+[AI 周暴](https://jasonbroker.github.io/tokenhubnow/ai/?lang=zh)收录本人参与讨论、确认过的观点。[关于我们](https://jasonbroker.github.io/tokenhubnow/about/?lang=zh)介绍团队和项目分工。
+
+**单页资料**　[作品集](output/pdf/TokenParty-zh.pdf) · [Portfolio](output/pdf/TokenParty-en.pdf) · [项目简历](output/pdf/Jason-Zhou-Resume-zh.pdf) · [Résumé](output/pdf/Jason-Zhou-Resume-en.pdf)
 
 ## [给 Toki 画一张脸](https://jasonbroker.github.io/tokenhubnow/#lab)
 
@@ -36,4 +42,4 @@ for (unsigned y = 0; y < TOKI_HEIGHT; ++y)
         if (toki_pixel(x, y)) draw_pixel(x, y, TOKI_COLOR_RGB565);
 ```
 
-[分享你的想法](https://github.com/Jasonbroker/tokenhubnow/issues/new) · [素材与致谢](docs/credits.md) · [开发与验证](docs/development.md)
+[作品集需求池](https://github.com/Jasonbroker/tokenhubnow/issues/1) · [素材与致谢](docs/credits.md) · [开发与验证](docs/development.md)
