@@ -363,7 +363,7 @@ test('language follows the main system preference, with explicit bilingual share
   for (const [locale,lang] of [['zh-TW','zh-CN'],['en-US','en'],['fr-CA','en']]) {
     const page = await pageFor(t,'',{locale});
     assert.equal(await page.getAttribute('html','lang'),lang);
-    assert.equal(await page.locator('#nav a').count(),3);
+    assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','inside','ai','about']);
     assert.equal(await page.locator('nav [href="#lab"]').count(),0);
     assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'projects');
     await page.click('#nav [data-tab=ai]');
@@ -527,7 +527,7 @@ test('secondary pages fit both languages and keep the right content visible', as
   const page = await pageFor(t);
   const widths = [320,375,390,480,555,600,700,760,761,800,900,1000,1121,1290,1600];
   for (const lang of ['zh','en']) {
-    for (const route of ['ai/','about/','resume/']) {
+    for (const route of ['ai/','about/','resume/','inside/']) {
       await page.goto(base+route+'?lang='+lang);
       await page.waitForSelector('[data-locale='+lang+']:visible');
       assert.equal(await page.locator('main h1:visible').count(),1);
@@ -544,7 +544,7 @@ test('secondary pages fit both languages and keep the right content visible', as
           return Math.abs(top-offset)<3;
         });
       }
-      assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),route==='ai/'?'ai':'about');
+      assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),route==='resume/'?'about':route.slice(0,-1));
       await page.evaluate(()=>document.fonts.ready);
       for (const width of widths) {
         await page.setViewportSize({width,height:800});
@@ -561,9 +561,13 @@ test('secondary pages fit both languages and keep the right content visible', as
 test('dark mode, secondary pages and diagrams pass automated accessibility checks', async t => {
   const page = await pageFor(t,'',{colorScheme:'dark'});
   for(const lang of ['zh','en']) {
-    for(const route of ['ai/','about/','resume/','']) {
+    for(const route of ['ai/','about/','resume/','inside/','']) {
       const target = base + route +'?lang='+lang;
       await page.goto(target);
+      if (route==='inside/') {
+        await page.click('.trace-lab:visible [data-stage="2"]');
+        await page.click('.mcp-blueprint:visible summary');
+      }
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       for(const suffix of route ? [''] : ['',...names.map(name=>'#'+name),'#gateway-trace-budget','#toki-trace-timeout','#pd300w-desk','#toki-film']){
         if(suffix) {
@@ -576,6 +580,93 @@ test('dark mode, secondary pages and diagrams pass automated accessibility check
         });
         assert.deepEqual(issues,[],target+suffix);
       }
+    }
+  }
+});
+
+test('Inside AI traces an ID, separates tool errors from an empty trace and downloads the verified kit', async t=>{
+  const page=await pageFor(t,'?lang=zh',{viewport:{width:1060,height:800}});
+  await page.click('#nav a[data-tab="inside"]');
+  await page.waitForSelector('.trace-lab:visible');
+  const panel=page.locator('.walk-panel:visible');
+  const stage=async i=>page.click('.trace-lab:visible [data-stage="'+i+'"]');
+  const sample=async id=>page.click('.trace-lab:visible [data-scenario="'+id+'"]');
+  const rows=JSON.parse(await fs.readFile(path.join(__dirname,'../tools/gateway-429/traces.json'),'utf8'));
+  assert.match(await panel.innerText(),/先约定/);
+  for(const id of ['r-09','r-10','missing']){
+    await sample(id);
+    for (const step of [0,1,2,3]){
+      await stage(step);
+      const active=await page.locator('.trace-lab:visible [data-stage][aria-pressed=true]').getAttribute('data-stage');
+      assert.equal(active,String(step));
+      assert.equal(await panel.getAttribute('data-panel'),id+'-'+step);
+      assert.equal(await panel.count(),1);
+      assert.equal(new URL(page.url()).hash,new URL(await page.getAttribute('#language','href')).hash);
+      assert.ok(await panel.locator('code').isVisible());
+      if (step===2){
+        const shown=await panel.locator('code').textContent();
+        if(id==='missing'){
+          assert.match(shown,/tool_calls = 0/);
+          assert.doesNotMatch(shown,/structuredContent/);
+          assert.equal(await page.locator('[data-architecture]:visible').count(),0);
+        } else {
+          const result=JSON.parse(shown.split('structuredContent\n')[1]);
+          assert.deepEqual(result,{request_id:id,...rows[id]});
+          assert.ok((await page.locator('[data-architecture]:visible').getAttribute('href')).endsWith(id==='r-09'?'#gateway-trace-failover':'#gateway-trace-budget'));
+        }
+      }
+    }
+  }
+  await sample('r-10');
+  await stage(1);
+  await panel.locator('[data-next]').click();
+  assert.equal(await panel.getAttribute('data-panel'),'r-10-2');
+  await page.click('#language');
+  await page.waitForSelector('[lang=en] [data-panel="r-10-2"]:visible');
+  assert.match(await panel.innerText(),/Monthly budget exceeded/);
+  await page.reload();
+  assert.equal(await panel.getAttribute('data-panel'),'r-10-2');
+  await page.click('.mcp-blueprint:visible summary');
+  const excerpt=await page.locator('.mcp-blueprint:visible pre code').textContent();
+  const server=await fs.readFile(path.join(__dirname,'../tools/gateway-429/server.py'),'utf8');
+  assert.ok(server.includes(excerpt));
+  const kit=page.locator('.inside-kit:visible [download]');
+  const archive=await fs.readFile(path.join(__dirname,'../output/kits/inside-ai-429.zip'));
+  if (process.env.LIVE) {
+    const [download]=await Promise.all([page.waitForEvent('download'),kit.click()]);
+    assert.equal(download.suggestedFilename(),'inside-ai-429.zip');
+    assert.deepEqual(await fs.readFile(await download.path()),archive);
+  } else {
+    // Native downloads can bypass page.route() in Chromium and WebKit.
+    // Exercise the exact link through the fixture instead of hitting production.
+    const bytes=await kit.evaluate(async el=>{
+      const result=await fetch(el.href);
+      if (!result.ok || !result.headers.get('content-type').includes('application/zip')) throw new Error('Invalid ZIP response');
+      return Array.from(new Uint8Array(await result.arrayBuffer()));
+    });
+    assert.deepEqual(Buffer.from(bytes),archive);
+  }
+});
+
+test('Inside AI code, navigation and architecture fit narrow screens in both languages',async t=>{
+  const page=await pageFor(t,'inside/?lang=en#trace-r-09-mcp',{viewport:{width:320,height:720},colorScheme:'dark'});
+  for (const lang of ['en','zh']){
+    await page.goto(base+'inside/?lang='+lang+'#trace-r-09-mcp');
+    await page.click('.mcp-blueprint:visible summary');
+    for(const width of [320,360,375,408,480,540,571,670,760,761,778,820,940,961,991,1050,1121,1200,1560]){
+      await page.setViewportSize({width,height:760});
+      const issues=await page.evaluate(async()=>{
+        await document.fonts.ready;
+        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))));
+        const nodes=document.querySelectorAll('.bar, .snippet, .kit-route, .walk-copy, .mcp-blueprint, .review-steps, .topic-rows, .trace-lab');
+        const errors=[document.documentElement,...nodes].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className);
+        const nav=document.getElementById('nav').getBoundingClientRect();
+        const logo=document.querySelector('header .brand').getBoundingClientRect();
+        const tools=document.querySelector('header .tools').getBoundingClientRect();
+        if (nav.width && (nav.left < logo.right+9 || nav.right+9 > tools.left)) errors.push('nav overlap');
+        return errors;
+      });
+      assert.deepEqual(issues,[],lang+' '+width);
     }
   }
 });

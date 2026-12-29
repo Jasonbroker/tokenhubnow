@@ -38,6 +38,7 @@
         'The CLI is published on npm. TypeScript, Hono and SQLite power the gateway, with React for the dashboard. The routing tests and request traces make the selection inspectable.'),
       links: [
         [t('查看源码', 'Source code'), org + 'TokenParty'],
+        [t('破壳实验室 · 排查 429', 'Inside AI · Trace a 429'), 'inside/?lang='+lang+'#trace-r-09-prompt'],
         [t('路由测试', 'Routing tests'), org + 'TokenParty/tree/main/packages/proxy/test'],
         [t('版本记录', 'Changelog'), org + 'TokenParty/blob/main/CHANGELOG.md'],
       ],

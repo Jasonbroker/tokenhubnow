@@ -19,7 +19,8 @@ function fixture(t) {
     fs.writeFileSync(loc(file),text);
   };
   const read = file => fs.readFileSync(loc(file),'utf8');
-  for (const name of ['index.html','scripts/content.cjs','content/resume/zh.md','content/resume/en.md']) {
+  for (const name of ['index.html','scripts/content.cjs','scripts/inside-page.cjs','tools/gateway-429/server.py',
+    'tools/gateway-429/traces.json','content/resume/zh.md','content/resume/en.md']) {
     write(name,fs.readFileSync(path.join(real,name),'utf8'));
   }
   const manifest = ids => write('content/essays/published.json',JSON.stringify(ids));
@@ -31,6 +32,7 @@ function fixture(t) {
     });
   }
   manifest([]);
+  write('content/inside/published.json','[]');
   return {read,write,run,sample,manifest,loc};
 }
 
@@ -42,6 +44,29 @@ test('the empty publication list has no articles, and raw drafts cannot slip int
   f.sample('zh');
   assert.match(f.run().stderr,/Unlisted Markdown/);
   assert.equal(fs.existsSync(f.loc('ai/render-test/index.html')),false);
+});
+
+test('a technical series has its own index, source links and byline, independent of opinions',t=>{
+  const f = fixture(t);
+  const pages=['01-source','02-flow'];
+  f.write('content/inside/published.json',JSON.stringify(pages));
+  for (const name of pages) {
+    for (const language of ['zh','en']) {
+      f.write('content/inside/'+name+'.'+language+'.md',
+        '<!-- 2001-02-03 | Example | - -->\n# '+language+' '+name+'\n\nTest fixture\n\n```js\nconst n = 0;\n```\n');
+    }
+  }
+  assert.equal(f.run().status,0);
+  assert.match(f.read('inside/index.html'),/href="source\/"/);
+  const detail=f.read('inside/source/index.html');
+  assert.match(detail,/href="\.\.\/flow\/"/);
+  assert.match(detail,/content\/inside\/01-source.en.md/);
+  assert.match(detail,/class="language-js"/);
+  assert.match(detail,/data-tab="inside" aria-current="page"/);
+  assert.doesNotMatch(detail,/观点纯手搓/);
+  assert.doesNotMatch(f.read('ai/index.html'),/01-source|class="entry"/);
+  f.write('content/inside/03-never-publish.zh.md','Unlisted');
+  assert.match(f.run().stderr,/Unlisted Markdown/);
 });
 
 test('only a listed, matching bilingual pair is rendered with escaped HTML and optional project links', t => {

@@ -22,6 +22,12 @@ Try the [film festival demo](https://jasonbroker.github.io/tokenhubnow/?lang=en#
 
 本站试玩使用预设数据，不调用付费模型、启用麦克风或连接设备。项目页分别标明实机观测、软件模拟和待验证的设计。工作台及 Pebble 是围绕 T3 Code 的非官方项目。PD300W 硬件来自狼兵电子，Solis 为非官方固件，联网桌充是交互原型。
 
+## [破壳实验室 · Inside AI](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh)
+
+**从里面啄开，长出自己的工具。** 从一条日志里的 429 开始，看 Prompt 怎么规定边界，Agent 什么时候要追问，MCP 怎样取回记录。最后把排查方法做成能复用的 Skill。
+
+[跟一次查询](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#trace-r-09-mcp) · [Trace a request in English](https://jasonbroker.github.io/tokenhubnow/inside/?lang=en#trace-r-10-mcp) · [下载实验包](https://jasonbroker.github.io/tokenhubnow/output/kits/inside-ai-429.zip) · [源码与运行说明](tools/gateway-429/)
+
 [AI 周暴](https://jasonbroker.github.io/tokenhubnow/ai/?lang=zh)收录本人参与讨论、确认过的观点。[关于我们](https://jasonbroker.github.io/tokenhubnow/about/?lang=zh)介绍团队和项目分工。
 
 **单页资料**　[作品集](output/pdf/TokenParty-zh.pdf) · [Portfolio](output/pdf/TokenParty-en.pdf) · [项目简历](output/pdf/Jason-Zhou-Resume-zh.pdf) · [Résumé](output/pdf/Jason-Zhou-Resume-en.pdf)

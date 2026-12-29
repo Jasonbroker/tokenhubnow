@@ -1,0 +1,17 @@
+{
+  "r-09": {
+    "spent": 9, "cap": 10,
+    "attempts": [{"provider": "A", "status": 429}, {"provider": "B", "status": 200}],
+    "final_status": 200, "error": null
+  },
+  "r-10": {
+    "spent": 10, "cap": 10,
+    "attempts": [],
+    "final_status": 429, "error": "Monthly budget exceeded"
+  },
+  "r-11": {
+    "spent": 11, "cap": 10,
+    "attempts": [],
+    "final_status": 429, "error": "Monthly budget exceeded"
+  }
+}

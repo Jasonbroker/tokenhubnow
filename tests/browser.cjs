@@ -18,7 +18,7 @@ async function local(page) {
     '.html':'text/html;charset=utf-8', '.js':'text/javascript;charset=utf-8',
     '.css':'text/css;charset=utf-8', '.woff2':'font/woff2', '.svg':'image/svg+xml',
     '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.pdf':'application/pdf',
-    '.mp4':'video/mp4', '.webm':'video/webm', '.vtt':'text/vtt;charset=utf-8',
+    '.mp4':'video/mp4', '.webm':'video/webm', '.vtt':'text/vtt;charset=utf-8', '.zip':'application/zip',
   };
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());

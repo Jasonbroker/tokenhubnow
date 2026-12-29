@@ -2,7 +2,7 @@
 :root {--surface:#fff;--soft:#eeefe9;--action:#a53a10;--dot:#c9cbc3;--highlight:#ffdfcb}
 html:lang(en) [data-locale="zh"], html:lang(zh) [data-locale="en"] {display:none!important}
 .masthead .bar {display:grid;grid-template-columns:1fr auto 1fr}
-.masthead .brand {justify-self:start}
+.masthead .brand {justify-self:start;flex:none;white-space:nowrap}
 .masthead .tools {justify-self:end;gap:12px}
 .masthead .resume-cta {white-space:nowrap}
 .masthead .language {font-size:14px;min-height:40px}
@@ -23,11 +23,23 @@ html:lang(en) [data-locale="zh"], html:lang(zh) [data-locale="en"] {display:none
   .masthead .tools {gap:6px}
   #nav {gap:23px}
 }
+@media (min-width:961px) and (max-width:1020px) {
+  #nav {gap:18px}
+  .masthead .brand {font-size:24px}
+  .masthead .bar {gap:14px}
+}
 @media(max-width:960px) {
   .masthead .github {display:none}
   .masthead .bar {gap:12px}
   #nav {gap:16px;font-size:14px}
   .resume-cta {padding-inline:12px;font-size:13px}
+}
+@media (min-width:761px) and (max-width:830px) {
+  .masthead .brand {font-size:21px}
+  .masthead .brand img {width:29px}
+  .masthead .tools {gap:4px}
+  .masthead .resume-cta .icon {display:none}
+  #nav {gap:14px}
 }
 @media(max-width:760px) {
   #nav {gap:0}

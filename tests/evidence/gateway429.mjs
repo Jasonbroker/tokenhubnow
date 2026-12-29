@@ -2,7 +2,7 @@
 // Only fetch is simulated. The real Hono routes, budget query and SQLite migrations run.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -13,6 +13,7 @@ const built = file => import(pathToFileURL(resolve(which, file)).href);
 const {createServer} = await built('server.js');
 const {initDb} = await built('store/db.js');
 const {_setConfigForTest} = await built('config.js');
+const fixtures = JSON.parse(readFileSync(new URL('../../tools/gateway-429/traces.json',import.meta.url),'utf8'));
 
 for (const [secondCost, expectedStatus, attempts] of [[3,200,['a','b']], [4,429,[]], [5,429,[]]]) {
   test(`monthly spend ${6+secondCost}/10 → HTTP ${expectedStatus}, ${attempts.length} upstream calls`, async t => {
@@ -60,6 +61,12 @@ for (const [secondCost, expectedStatus, attempts] of [[3,200,['a','b']], [4,429,
     const body = await reply.json();
     assert.equal(reply.status,expectedStatus);
     assert.deepEqual(received,attempts);
+    const keyId = 'r-'+String(6+secondCost).padStart(2,'0');
+    assert.deepEqual(fixtures[keyId],{
+      spent:6+secondCost,cap:10,final_status:reply.status,
+      attempts:received.map(id=>({provider:id.toUpperCase(),status:id==='a'?429:200})),
+      error:body.error??null,
+    });
     if (expectedStatus===429) assert.equal(body.error,'Monthly budget exceeded');
     else assert.equal(body.id,'from-b');
   });

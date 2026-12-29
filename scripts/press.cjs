@@ -28,11 +28,35 @@ async function previews(page) {
   }
 }
 
+async function insideCard(page) {
+  await page.goto(base + 'inside/?lang=zh');
+  await page.locator('.hatch-drawing img:visible').evaluate(img=>img.decode());
+  await page.addStyleTag({content:`
+    .wrap {width:1060px}
+    .masthead {border:0}
+    .bar {height:120px}
+    .brand {font-size:32px}
+    .brand img {width:44px}
+    .masthead .tools,nav,.hatch-intro .actions,.hatch-story,main>[id],footer {display:none}
+    .hatch-intro {height:480px;padding:0 0 60px;gap:4%}
+    .hatch-intro h1 {font-size:94px;margin:26px 0}
+    .hatch-intro .hatch-line {font-size:31px}
+    .hatch-intro .eyebrow {font-size:19px}
+    .hatch-intro .eyebrow::after {content:" / JASON ZHOU"}
+    .hatch-drawing img {width:102%;max-width:none}
+  `});
+  await page.locator('.hatch-intro:visible .eyebrow').evaluate(el=>el.lastChild.nodeValue=' INSIDE AI');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:file('assets/inside-share.png')});
+}
+
 async function publishAssets() {
   const browser = await launch('chromium');
   try {
     const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce',locale:'zh-CN',colorScheme:'light'});
     await local(page);
+    await insideCard(page);
+    if (process.argv.includes('--inside-only')) return;
     await mkdir(file('output/pdf'),{recursive:true});
     for (const locale of ['zh','en']) {
       // The rendering document must be a distinct URL or Chrome turns the

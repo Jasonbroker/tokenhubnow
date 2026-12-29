@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340" fill="none">
+  <title>Inside AI · Hatching a tool</title>
+  <g transform="translate(5 4) scale(9)">
+    <path d="M13 33h4v-1h15v1h4v1h-4v1H17v-1h-4Z" fill="#92846b" opacity=".24"/>
+    <!-- A small, symmetrical chick with a single loose feather. -->
+    <path d="M18 12h2v-1h2V9h2v1h1V8h2v3h2v1h2v1h2v2h1v2h1v6h-1v3H14v-3h-1v-6h1v-2h1v-2h3Z" fill="#22221f"/>
+    <path d="M18 13h2v-1h3v-1h1v1h2V9h-1v4h5v1h2v2h1v2h1v5h-2v2H16v-2h-2v-5h1v-2h1v-2h2Z" fill="#ffbe3e"/>
+    <path d="M18 14h2v-1h9v1h2v2h1v4h-2v2h-2v1h-9v-1h-3v-2h-1v-3h1v-2h2Z" fill="#ffdc73"/>
+    <path d="M19 14h3v1h-3v1h-2v-1h2Z" fill="#ffefac"/>
+    <path d="M18 17h2v3h-2zm10 0h2v3h-2z" fill="#26231e"/>
+    <path d="M16 21h3v1h-3zm13 0h3v1h-3z" fill="#fc8956"/>
+    <path d="M22 19h4v1h1v1h-2v1h-2v-1h-2v-1h1Z" fill="#ec5918"/>
+    <path d="M23 21h2v1h-2Z" fill="#c94710"/>
+    <!-- Lower shell. The orange cursor on the shell belongs to the lab. -->
+    <path d="M12 22h3v1h2v1h2v1h1v-1h1v-1h2v-1h2v1h2v1h1v1h1v-1h2v-1h2v-1h3v5h-1v2h-1v2h-2v1h-2v1H18v-1h-2v-1h-2v-2h-1v-2h-1Z" fill="#22221f"/>
+    <path d="M13 23h1v1h3v1h2v1h2v-1h1v-1h1v-1h2v1h1v1h1v1h3v-1h2v-1h2v-1h1v4h-1v2h-1v1h-2v1h-2v1H19v-1h-2v-1h-2v-1h-1v-2h-1Z" fill="#fffdf1"/>
+    <path d="M31 29h1v-2h1v-2h2v2h-1v2h-1v1h-2v1h-2v1H19v-1h8v-1h4Z" fill="#e3dfcf"/>
+    <path d="M20 27h1v1h1v1h-1v1h-1v-1h1v-1h-1Zm3 2h4v1h-4Z" fill="#ef5e22"/>
+    <!-- Top cap floats away from the crack. -->
+    <g transform="rotate(-16 19 7) translate(-1 -1)">
+      <path d="M11 8h1V6h2V5h2V4h3V3h6v1h2v1h2v1h2v2h-3v1h-3V8h-2V7h-2v1h-2v2h-3V9h-2v1h-3Z" fill="#22221f"/>
+      <path d="M12 8h1V7h2V6h2V5h3V4h5v1h1v1h2v1h-1v1h-1V7h-2V6h-4v1h-2v2h-1V8h-3v1h-2Z" fill="#fffdf1"/>
+      <path d="M15 7h3v1h-3Zm4-2h2v1h-2Z" fill="#e3dfcf"/>
+    </g>
+    <g fill="#fa591e">
+      <path d="M6 13h1v2h2v1H7v2H6v-2H4v-1h2Zm33-7h1v2h2v1h-2v2h-1V9h-2V8h2Z"/>
+      <path d="M4 25h1v1H4Zm36-6h1v1h-1ZM31 4h1v2h-1Zm2 2h1v1h-1Zm1-1h1v1h-1Z"/>
+    </g>
+    <path d="M9 24h2v2h-1v1H8v-1h1zM37 28h2v-1h1v2h-1v1h-2Z" fill="#f0b838"/>
+  </g>
+  <g stroke="#fa591e" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="square">
+    <path d="m352 123-14 11 14 11m34-22 14 11-14 11m-13-29-8 35"/>
+    <path d="m63 47-11 1v11l-8 6 8 4 4 11 10-2m15-34 10-2 4 11 9 3-6 8 1 10-10 2"/>
+  </g>
+</svg>

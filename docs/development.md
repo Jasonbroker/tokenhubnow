@@ -6,7 +6,7 @@ GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 J
 
 ## 页面与导航
 
-- [主页](../index.html)提供可直接访问的产品与源码链接。脚本加载后，点击卡片能在当前页打开试玩。顶栏一级入口依次是作品、作者的 AI 观点、团队与个人。像素工坊从 Toki 和首页下方进入。
+- [主页](../index.html)提供可直接访问的产品与源码链接。脚本加载后，点击卡片能在当前页打开试玩。顶栏一级入口依次是作品集、破壳实验室、AI 周暴、关于我们。像素工坊从 Toki 和首页下方进入。
 - [首屏设置](../scripts/display.js)读取浏览器首选语言。中文变体使用简体中文，其他语言使用英语。显式的 `?lang=zh` 与 `?lang=en` 优先，[跨页导航](../scripts/site.js)保留选择。主题跟随系统，手动选浅色或深色时保存到本机，选回系统会清除覆盖。
 - [项目故事和试玩](../scripts/projects.js)保留 `#toki`、`#gateway`、`#pebble`、`#workbench`、`#solis` 五个分享入口。PD300W 也接受 `#pd300w`。卡片用浏览器历史记录管理弹窗。弹窗内部切换架构视图时替换当前地址，关闭后回到项目列表。
 - [组件图](../scripts/architecture.js)由三个节点和一条附加路径组成，说明模块分工和回程或观测路径。[消息时序](../scripts/traces.js)使用参与方、发送方和接收方下标绘图。每条消息绑定说明，所有场景附验证范围及来源。分享地址如 `#gateway-architecture`、`#gateway-trace-budget`。更改标识时检查公开简历、PDF、README 和旧链接。
@@ -24,7 +24,15 @@ npm run build
 npm run check:content
 ```
 
-可用本地静态文件预览工具查看首页、`/about/`、`/resume/` 和 `/ai/`，并检查带语言参数的地址。自动化测试直接拦截静态文件请求，无需另启服务。
+可用本地静态文件预览工具查看首页、`/inside/`、`/about/`、`/resume/` 和 `/ai/`，并检查带语言参数的地址。自动化测试直接拦截静态文件请求，无需另启服务。
+
+### 破壳实验室如何连载
+
+每篇拆解可围绕一条能追踪的请求。给出所读的公开代码版本、文件和函数，画清请求和返回怎样走，展示一个正常例子和一个失败例子。标清哪些行为可以复现，哪些属于推测。闭源实现没有公开证据时，保留为问题。工具可以链接到自己的源码目录、下载包或一个可复现实验。
+
+使用下方同样的 Markdown 格式，文件放在 `content/inside/`，编号和短名写进[独立发布清单](../content/inside/published.json)。例如 `01-example.zh.md` 和 `01-example.en.md` 对应 `"01-example"`。分类可以写系列名称，正文可用带语言标记的代码块。构建后出现在 `/inside/example/`，不会进入 AI 周暴。
+
+[429 互动示例](../scripts/inside-page.cjs)读取[样例数据与 Python 源码](../tools/gateway-429/)。修改后执行 `python3 scripts/kit.py`、`python3 scripts/kit.py --check` 和 `npm run build`。使用[运行说明](../tools/gateway-429/README.md)中的命令复查 stdio 客户端和服务端。修改样例数据时，按[网关复现实验](gateway.md)核对实际路由。仅更新栏目分享图可执行 `node scripts/press.cjs --inside-only`。
 
 ### AI 周暴的发布约定
 
@@ -52,6 +60,8 @@ npm test
 BROWSER=webkit npm test
 BROWSER=firefox npm test
 ```
+
+`npm run verify` 依次运行内容检查、单元测试和三种浏览器用例。`npm run verify:live` 检查公开部署，其中模拟视频源离线的故障注入测试仅在本地执行。
 
 默认使用本地文件并保留线上部署子目录。设置 `LIVE=1` 可复测发布页面。设置 `CHROME_BINARY` 可使用本机 Chrome。设置 `TEST_CC=1` 会用 `cc` 和 `c++` 编译并运行点阵导出检查。
 

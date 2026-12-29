@@ -2,6 +2,8 @@
 
 [上游限流](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-failover) · [预算用尽](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-budget) · [English](#english)
 
+在[破壳实验室](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#trace-r-10-mcp)可以把这些测试结果作为 MCP 样例，看看助手应当查什么。下方测试同时核对[实验包的数据](../tools/gateway-429/traces.json)和真实网关的响应。
+
 网关能不能再发一次请求，取决于谁先返回 429。把供应商固定为 A 和 B，模型、凭证和协议都保持一致，只改一笔入账费用。下表是用真实网关代码和模拟供应商跑出来的结果，金额是测试值。
 
 | 当月已入账 / 上限 | A 收到请求 | B 收到请求 | 客户端结果 |

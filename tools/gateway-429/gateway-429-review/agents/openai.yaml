@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gateway 429 Review"
+  short_description: "Trace a 429 before retrying an AI request"
+  default_prompt: "Use $gateway-429-review to check which layer returned 429 and whether this request already succeeded."
