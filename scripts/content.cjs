@@ -104,7 +104,7 @@ function readEssay(file) {
   const [,date,topic,project,title,lead,body] = match;
   const day = new Date(date + 'T00:00:00Z');
   if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10) !== date) throw new Error('Invalid date: ' + file);
-  return {date,topic:escape(topic),project,title,lead,file,body:md.render(body)};
+  return {date,topic:escape(topic),project,title,lead,file,body};
 }
 // An explicit publication list prevents drafting a file from publishing an essay.
 function readCollection(source,route) {
@@ -188,13 +188,7 @@ page('ai','ai',aiNames.map(name=>name+' · TokenParty'),aiDescriptions,(lang,t,p
   ${entries(posts,lang)}
 </section>`);
 
-const insidePage = require('./inside-page.cjs');
-page('inside','inside',labNames.map(name=>name+' · TokenParty'),[
-  '从代码里拆解 Prompt、Agent 和 MCP，用一次 429 排查把读懂的做法做成可复用的 Skill。',
-  'Follow an AI request from prompt to tool call. Inspect working code, run a local MCP example and take home a reusable skill.',
-],insidePage({icon,marker,escape,repo,entries,labs,labNames}));
-
-function articlePages(route,names,posts) {
+function articlePages(route,names,posts,render) {
   posts.forEach((post,index) => {
     const next = posts[(index+1)%posts.length];
     page(route+'/'+post.slug,route,languages.map((l,i)=>post[l].title+' · '+names[i]),[post.zh.lead,post.en.lead],(lang,t,prefix)=>{
@@ -210,7 +204,7 @@ function articlePages(route,names,posts) {
       </header>
       <div class="prose">
         <p class="opening">${escape(article.lead)}</p>
-        ${article.body}
+        ${render(article.body,lang,article.title)}
       </div>
       ${key === '-' ? '' : `<a class="try-it" href="${prefix}#${key}">
         <img loading="lazy" alt="" width="140" height="92" src="${prefix}assets/thumbs/${key}.webp">
@@ -226,8 +220,7 @@ function articlePages(route,names,posts) {
     });
   });
 }
-articlePages('ai',aiNames,posts);
-articlePages('inside',labNames,labs);
+articlePages('ai',aiNames,posts,body=>md.render(body));
 
 const team = [
   ['Toki + T3 Pebble','随身设备与桌面终端','Pocket and desk devices',
@@ -312,4 +305,18 @@ page('resume','about',['周正昌 · 项目简历','Jason Zhou | Engineering Ré
   </article>
 </section>`);
 
-console.log(`${check ? 'Checked':'Rendered'} ${outputFiles.length} bilingual pages: ${outputFiles.join(' ')}`);
+async function buildLab() {
+  const {renderTechnical} = await import('./technical-markdown.mjs');
+  const insidePage = require('./inside-page.cjs');
+  const protocol = read('tools/gateway-429/protocol.md');
+  page('inside','inside',labNames.map(name=>name+' · TokenParty'),[
+    '从代码里拆解 Prompt、Agent 和 MCP，用一次 429 排查把读懂的做法做成可复用的 Skill。',
+    'Follow an AI request from prompt to tool call. Inspect working code, run a local MCP example and take home a reusable skill.',
+  ],insidePage({icon,marker,escape,repo,entries,labs,labNames,renderTechnical,protocol}));
+  articlePages('inside',labNames,labs,renderTechnical);
+  console.log(`${check ? 'Checked':'Rendered'} ${outputFiles.length} bilingual pages: ${outputFiles.join(' ')}`);
+}
+buildLab().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

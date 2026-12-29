@@ -19,7 +19,9 @@ function fixture(t) {
     fs.writeFileSync(loc(file),text);
   };
   const read = file => fs.readFileSync(loc(file),'utf8');
+  fs.symlinkSync(path.join(real,'node_modules'),loc('node_modules'),'junction');
   for (const name of ['index.html','scripts/content.cjs','scripts/inside-page.cjs','tools/gateway-429/server.py',
+    'scripts/technical-markdown.mjs','tools/gateway-429/protocol.md',
     'tools/gateway-429/traces.json','content/resume/zh.md','content/resume/en.md']) {
     write(name,fs.readFileSync(path.join(real,name),'utf8'));
   }
@@ -67,6 +69,34 @@ test('a technical series has its own index, source links and byline, independent
   assert.doesNotMatch(f.read('ai/index.html'),/01-source|class="entry"/);
   f.write('content/inside/03-never-publish.zh.md','Unlisted');
   assert.match(f.run().stderr,/Unlisted Markdown/);
+});
+
+test('technical Markdown renders self-contained diagrams and keeps the source copyable', t=>{
+  const f=fixture(t);
+  f.write('content/inside/published.json','["01-diagram"]');
+  for (const lang of ['zh','en']) {
+    f.write('content/inside/01-diagram.'+lang+'.md', [
+      '<!-- 2001-02-03 | Lab | - -->','# Test with diagram','','Sample','',
+      '```mermaid','flowchart LR','%% A & B','A[Request] --> B[Gateway]','```','',
+      '```python','if x < 3:','    print("ok")','```',
+    ].join('\n'));
+  }
+  assert.equal(f.run().status,0);
+  assert.equal(f.run('--check').status,0);
+  const html=f.read('inside/diagram/index.html');
+  assert.match(html,/alt="A &amp; B"/);
+  assert.match(html,/if x &lt; 3:\n    print/);
+  assert.match(html,/data-copy-code/);
+  assert.match(html,/class="language-mermaid"/);
+  const svgFrom = page=>Buffer.from(page.match(/src="data:image\/svg\+xml;base64,([^"]+)"/)[1],'base64').toString();
+  const flow=svgFrom(html);
+  const sequence=svgFrom(f.read('inside/index.html'));
+  assert.match(flow,/Gateway/);
+  assert.match(sequence,/notifications\/initialized/);
+  for(const svg of [flow,sequence]) {
+    assert.match(svg,/prefers-color-scheme: dark/);
+    assert.doesNotMatch(svg,/@import|https:\/\/fonts\.|<script|<foreignObject/);
+  }
 });
 
 test('only a listed, matching bilingual pair is rendered with escaped HTML and optional project links', t => {

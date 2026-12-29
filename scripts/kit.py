@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 source = root / "tools" / "gateway-429"
 target = root / "output" / "kits" / "inside-ai-429.zip"
 names = (
-    "README.md", "requirements.txt", "replay.py", "server.py", "traces.json",
+    "README.md", "requirements.txt", "replay.py", "server.py", "traces.json", "protocol.md",
     "gateway-429-review/SKILL.md", "gateway-429-review/agents/openai.yaml",
 )
 parser = ArgumentParser()

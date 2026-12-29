@@ -158,3 +158,29 @@
   .handmade {margin-left:0;margin-top:9px}
   .writing-hero .deck {display:flex;align-items:flex-start;flex-direction:column}
 }
+
+/* Build-time code and Mermaid diagrams in Inside AI. */
+.prose img {max-width:100%;height:auto}
+.prose :not(pre)>code {font:0.87em/1.45 var(--mono);background:var(--soft);border-radius:4px;padding:.16em .3em}
+.prose table {display:block;overflow:auto;border-spacing:0;max-width:100%;text-align:left;font-size:.92em}
+.prose th,.prose td {border-bottom:1px solid var(--line);padding:.6em 1em .6em 0;vertical-align:top}
+.prose th {font-weight:700}
+.source-code {margin:1.2em 0;border-radius:13px;color:#f1f1ed;background:#202320;border:1px solid #40433c;overflow:hidden}
+.source-code>div {display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d6d8cf;min-height:42px;padding:4px 14px 4px 19px;font:14px/1.5 var(--mono);border-bottom:1px solid #44483f;overflow-wrap:anywhere}
+.source-code button {font:650 14px var(--body);border-radius:5px;padding:7px;white-space:nowrap}
+.source-code button:hover {background:#3c403a}
+.source-code pre {margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;color:#ffe0a5;font:14px/1.75 var(--mono)}
+.source-code code {font:inherit}
+.source-diagram {min-width:0;margin:1.4em 0;border:1px solid var(--line);background:var(--surface);border-radius:13px}
+.diagram-frame {overflow:auto;padding:4px 0;border-radius:12px}
+.diagram-frame:focus-visible,.source-diagram summary:focus-visible {outline-offset:-4px}
+.diagram-frame img {display:block;margin:auto;max-width:max(100%,var(--diagram-size));height:auto}
+.source-diagram summary {cursor:pointer;padding:13px 15px;line-height:1.55;font-size:14px;color:var(--action);font-weight:650}
+.source-diagram details {border-top:1px solid var(--line)}
+.source-diagram .source-code {margin:0;border-radius:0 0 12px 12px}
+@media print {
+  .source-diagram details,.source-code button {display:none}
+  .source-diagram {break-inside:avoid}
+  .diagram-frame img {max-width:100%}
+  .source-code,.source-code>div,.source-code pre {color:#151615;background:white;border-color:#ddd}
+}

@@ -119,14 +119,14 @@
 
 .hatch-story + .hatch-story {margin-top:8px}
 .inside-kit {row-gap:32px}
-.mcp-blueprint {grid-column:1/-1;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
-.mcp-blueprint summary {cursor:pointer;list-style:none;display:flex;align-items:center;padding:16px 20px;gap:12px;font-weight:680;line-height:1.55}
-.mcp-blueprint summary::-webkit-details-marker {display:none}
-.mcp-blueprint summary .icon {flex:none;width:20px;height:20px}
-.mcp-blueprint summary .icon:last-child {margin-left:auto}
-.mcp-blueprint[open] summary .icon:last-child {transform:rotate(180deg)}
-.mcp-blueprint summary:hover {color:var(--action)}
-.mcp-blueprint summary:focus-visible {outline-offset:-5px}
+.kit-fold {grid-column:1/-1;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.kit-fold > summary {cursor:pointer;list-style:none;display:flex;align-items:center;padding:16px 20px;gap:12px;font-weight:680;line-height:1.55}
+.kit-fold > summary::-webkit-details-marker {display:none}
+.kit-fold > summary .icon {flex:none;width:20px;height:20px}
+.kit-fold > summary .icon:last-child {margin-left:auto}
+.kit-fold[open] > summary .icon:last-child {transform:rotate(180deg)}
+.kit-fold > summary:hover {color:var(--action)}
+.kit-fold > summary:focus-visible {outline-offset:-5px}
 .kit-detail {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:4%;border-top:1px solid var(--line);padding:clamp(18px,2.1vw,32px)}
 .kit-detail figcaption {font-weight:740;font-size:19px;line-height:1.45}
 .kit-detail figure p {font-size:15px;color:var(--secondary);line-height:1.75;margin-top:14px}
@@ -141,8 +141,8 @@
   .kit-route span {padding-inline:17px}
 }
 @media(max-width:760px) {
-  .mcp-blueprint {margin-top:19px}
-  .mcp-blueprint summary {font-size:15px;padding-inline:16px}
+  .kit-fold {margin-top:19px}
+  .kit-fold > summary {font-size:15px;padding-inline:16px}
 }
 @media(max-width:570px) {
   .kit-route {grid-template-columns:1fr;gap:7px}
@@ -152,4 +152,26 @@
   .kit-route i:last-of-type:after {content:"↑"}
   .kit-detail {padding:15px}
   .kit-detail .snippet {min-width:0}
+}
+
+.mcp-wire {scroll-margin-top:22px}
+.kit-fold + .kit-fold {margin-top:-18px}
+.wire-notes h3 {margin:15px 0;font-size:clamp(22px,2vw,29px);letter-spacing:-.032em;line-height:1.36}
+.wire-notes p:not(.eyebrow) {margin-top:14px;font-size:16px;line-height:1.78;color:var(--secondary)}
+.wire-notes b {font:700 15px var(--mono);color:var(--action);margin-right:5px}
+.wire-notes .text-link {margin-top:14px;font-size:15px}
+.mcp-wire .kit-detail {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5%}
+.mcp-wire .source-diagram {margin:0}
+.mcp-wire .diagram-frame {display:grid;justify-content:center;container-type:inline-size;overflow:hidden}
+.mcp-wire .diagram-frame img {max-width:none;width:min(385px,115cqw)}
+@media(max-width:990px) {
+  .mcp-wire .kit-detail {grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:760px) {
+  .kit-fold + .kit-fold {margin-top:12px}
+}
+@media(max-width:510px) {
+  .mcp-wire .kit-detail {padding:16px 0 0}
+  .wire-notes {padding:0 16px}
+  .mcp-wire .source-diagram {border-width:1px 0 0;border-radius:0}
 }

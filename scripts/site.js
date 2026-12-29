@@ -86,7 +86,7 @@ const site = (() => {
     if (status.parentElement !== parent) parent.append(status);
     status.textContent = text;
     if (fallbackValue) {
-      const input = document.createElement('input');
+      const input = document.createElement(fallbackValue.includes('\n') ? 'textarea' : 'input');
       input.value = fallbackValue;
       input.readOnly = true;
       input.setAttribute('aria-label', t('手动复制', 'Copy manually'));
@@ -103,6 +103,12 @@ const site = (() => {
     } catch {
       announce(t('请手动复制', 'Select and copy'), value);
     }
+  }
+  for (const button of $$('[data-copy-code]')) {
+    button.addEventListener('click', () => {
+      const content = button.closest('.source-code').querySelector('code').textContent;
+      copy(content, t('代码已复制', 'Code copied'));
+    });
   }
   document.documentElement.classList.add('js');
   return { $, $$, t, icon, copy, announce, english, updateLanguageLink };

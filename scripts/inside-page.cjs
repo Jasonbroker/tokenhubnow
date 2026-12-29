@@ -9,7 +9,7 @@ if (!tool) throw new Error('Update the Inside AI excerpt for the new tool defini
 
 // Only the lab is built in. Authored walkthroughs use the independent set of
 // bilingual Markdown files in content/inside and its own publication list.
-module.exports = ({icon,marker,escape,repo,entries,labs,labNames}) => {
+module.exports = ({icon,marker,escape,repo,entries,labs,labNames,renderTechnical,protocol}) => {
   const source = repo+'/tree/main/tools/gateway-429';
   const phases = ['Prompt','Agent','MCP','Skill'];
   const cases = ['r-09','r-10','missing'];
@@ -107,6 +107,7 @@ module.exports = ({icon,marker,escape,repo,entries,labs,labNames}) => {
       </div>
       <div class="lab-foot">
         <p>${t('网页回放固定样例，不调用模型。第四步是把方法整理成 Skill，供下一次排查使用。','The page replays fixed examples without calling a model. Step four packages the method for next time.')}</p>
+        <a class="text-link with-js" href="#protocol">${t('MCP 时序图','MCP sequence')} ${icon('down')}</a>
         <a class="text-link" href="${prefix}#gateway-trace-failover" data-architecture>${t('网关时序图','Gateway sequence')} ${icon('arrow')}</a>
         <a class="text-link" href="${repo}/blob/main/docs/gateway.md${lang==='en'?'#english':''}">${t('复现网关测试','Reproduce the tests')} ${icon('external')}</a>
       </div>
@@ -123,7 +124,7 @@ module.exports = ({icon,marker,escape,repo,entries,labs,labNames}) => {
       <ul class="kit-list">
         ${[['SKILL.md','gateway-429-review/SKILL.md',t('排查步骤和证据边界','Review procedure')],['server.py','server.py',t('只读工具定义','Read-only tool')],['replay.py','replay.py',t('客户端与结果校验','Client and checks')]].map(([name,path,desc])=>`<li><a href="${repo}/blob/main/tools/gateway-429/${path}"><strong>${icon('code')} ${name}</strong><span>${desc}</span>${icon('external')}</a></li>`).join('')}
       </ul>
-      <details class="mcp-blueprint">
+      <details class="kit-fold mcp-blueprint">
         <summary>${icon('code')} ${t('本地 MCP 架构与工具源码','Local MCP architecture and tool code')} ${icon('down')}</summary>
         <div class="kit-detail">
           <figure>
@@ -142,6 +143,20 @@ module.exports = ({icon,marker,escape,repo,entries,labs,labNames}) => {
             <div><span>server.py</span><button class="with-js" data-tool-copy>${icon('copy')} ${t('复制','Copy')}</button></div>
             <pre><code>${escape(tool)}</code></pre>
           </div>
+        </div>
+      </details>
+      <details class="kit-fold mcp-wire">
+        <summary><svg class="icon" aria-hidden="true"><path d="M3 6h18m-4-4 4 4-4 4M21 18H3m4-4-4 4 4 4"/></svg> ${t('从初始化到工具返回，跟一次 MCP 对话','Follow an MCP exchange from initialization to result')} ${icon('down')}</summary>
+        <div class="kit-detail">
+          <div class="wire-notes">
+            ${marker('STDIO / MCP · PYTHON')}
+            <h3>${t('一次成功的查询，为什么查到了 429？','How can a successful lookup return a 429?')}</h3>
+            <p>${t('图里节选了实验包中的两次查询。客户端和服务端先协商协议和能力。准备好后，客户端取得工具清单，再按编号查记录。','These are two lookups from the kit. Client and server first agree on a protocol version and capabilities. Once initialized, the client lists the tools and looks up a request ID.')}</p>
+            <p><b>r-10</b> ${t('工具查到了记录。429 来自网关的预算检查。上游尝试列表为空，说明请求确实没有发到上游。','The tool found the record. The gateway’s budget check returned 429. The empty attempt list confirms no provider received that request.')}</p>
+            <p><b>unknown</b> ${t('查不到这条记录。工具返回错误，无法判断上游有没有收到请求。','The lookup failed. There is no record to tell us whether a provider received the request.')}</p>
+            <a href="${repo}/blob/main/tools/gateway-429/replay.py" class="text-link">${t('对照客户端代码','Read the client code')} ${icon('external')}</a>
+          </div>
+          ${renderTechnical(protocol,lang,t('MCP 客户端完成初始化、列出工具，分别查到预算拦截记录和一个未知编号错误。','The MCP client initializes, lists the tools, then receives a budget record and an unknown ID error.'))}
         </div>
       </details>
     </section>`],

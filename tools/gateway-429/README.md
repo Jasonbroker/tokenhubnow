@@ -26,6 +26,8 @@ Windows 使用 `py -3.12 -m venv .venv`，后两行将 `.venv/bin/python` 换为
 
 另外两次查询故意缺少编号或传入未知编号。客户端核对两次都产生错误。查询失败和查到零次上游调用要分开处理。
 
+[MCP 消息时序](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#protocol)节选了初始化、列出工具、查询 `r-10` 和查询未知编号。可以对照 [Mermaid 源文件](protocol.md) 改动请求顺序，再核对 [客户端](replay.py) 中每一步的断言。
+
 ## 用一次 Skill
 
 [排查步骤](gateway-429-review/SKILL.md)在单独的 `gateway-429-review/` 目录里。可以直接阅读，也可以把这整个目录交给支持 Skill 的客户端。它不要求安装本例的 MCP 服务。先从终端复制一条已脱敏的样例记录，附上这句话试试。
@@ -43,6 +45,8 @@ With Python 3.12, run the three commands above from the extracted `gateway-429` 
 - `r-09` ends in 200 after A returns 429 and B succeeds. Replaying could duplicate work.
 - `r-10` and `r-11` return a local 429 at and above the monthly cap. No provider receives a request.
 - An unknown or missing ID yields a tool error. No matching record and a verified empty attempt list are different outcomes.
+
+The [sequence diagram](https://jasonbroker.github.io/tokenhubnow/inside/?lang=en#protocol) follows initialization, tool discovery and two selected lookups. Compare its [Mermaid source](protocol.md) with the assertions in [the client](replay.py).
 
 Read [SKILL.md](gateway-429-review/SKILL.md) on its own or provide its containing folder to a compatible skill client. Try asking “Use $gateway-429-review to identify the source of the 429, the final outcome and one next check. Do not resubmit the request.” Attach one redacted sample.
 

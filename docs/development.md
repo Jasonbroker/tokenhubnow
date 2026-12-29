@@ -32,6 +32,21 @@ npm run check:content
 
 使用下方同样的 Markdown 格式，文件放在 `content/inside/`，编号和短名写进[独立发布清单](../content/inside/published.json)。例如 `01-example.zh.md` 和 `01-example.en.md` 对应 `"01-example"`。分类可以写系列名称，正文可用带语言标记的代码块。构建后出现在 `/inside/example/`，不会进入 AI 周暴。
 
+正文里的代码块会保留缩进，读者可以复制。使用 `mermaid` 代码块画[时序图](https://mermaid.js.org/syntax/sequenceDiagram.html)或[流程图](https://mermaid.js.org/syntax/flowchart.html)。在图的第一行声明类型，下一行用 `%% ` 写一句能替代图片的简短说明。在两种语言的稿件中分别写说明，函数名和协议字段保持一致。
+
+````md
+```mermaid
+sequenceDiagram
+    %% 客户端查到 r-10 的记录，上游尝试列表为空。
+    participant C as replay.py
+    participant S as server.py
+    C->>S: tools/call (r-10)
+    S-->>C: attempts=[]
+```
+````
+
+[渲染器](../scripts/technical-markdown.mjs)在构建时使用 [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 生成静态 SVG。图放在独立的图片里，不请求外部字体或在访客设备上执行图表脚本。支持常用语法。写长标签或复杂分支时，检查图中箭头和文字是否对应，尤其要看手机端。读者可以展开查看和复制原图代码。可参考[实验包中的 Markdown](../tools/gateway-429/protocol.md)和[网页成品](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#protocol)。
+
 [429 互动示例](../scripts/inside-page.cjs)读取[样例数据与 Python 源码](../tools/gateway-429/)。修改后执行 `python3 scripts/kit.py`、`python3 scripts/kit.py --check` 和 `npm run build`。使用[运行说明](../tools/gateway-429/README.md)中的命令复查 stdio 客户端和服务端。修改样例数据时，按[网关复现实验](gateway.md)核对实际路由。仅更新栏目分享图可执行 `node scripts/press.cjs --inside-only`。
 
 ### AI 周暴的发布约定

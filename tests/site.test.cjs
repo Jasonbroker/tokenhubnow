@@ -632,6 +632,8 @@ test('dark mode, secondary pages and diagrams pass automated accessibility check
       if (route==='inside/') {
         await page.click('.trace-lab:visible [data-stage="2"]');
         await page.click('.mcp-blueprint:visible summary');
+        await page.click('.mcp-wire:visible > summary');
+        await page.click('.mcp-wire:visible .source-diagram summary');
       }
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       for(const suffix of route ? [''] : ['',...names.map(name=>'#'+name),'#gateway-trace-budget','#toki-trace-timeout','#pd300w-desk','#toki-film']){
@@ -713,17 +715,45 @@ test('Inside AI traces an ID, separates tool errors from an empty trace and down
   }
 });
 
+test('the MCP sequence is shareable and preserves code indentation if clipboard access fails',async t=>{
+  const page=await pageFor(t,'inside/?lang=zh',{viewport:{width:375,height:732}});
+  await page.click('.lab-foot:visible a[href="#protocol"]');
+  const wire=page.locator('.mcp-wire:visible');
+  await page.waitForSelector('#protocol[open]');
+  assert.equal(new URL(page.url()).hash,'#protocol');
+  assert.equal(new URL(await page.getAttribute('#language','href')).hash,'#protocol');
+  await wire.locator('img').evaluate(image=>image.decode());
+  await wire.locator('.source-diagram summary').click();
+  const code=await wire.locator('pre code').textContent();
+  assert.match(code,/sequenceDiagram\n +participant/);
+  assert.match(code,/isError=true/);
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('disabled for test')}}});
+  });
+  await wire.locator('[data-copy-code]').click();
+  const fallback=page.locator('#status textarea');
+  assert.equal(await fallback.inputValue(),code);
+  assert.deepEqual(await fallback.evaluate(n=>[n.selectionStart,n.selectionEnd]),[0,code.length]);
+  await page.click('#language');
+  await page.waitForSelector('html[lang="en"] #protocol[open]');
+  assert.match(await wire.innerText(),/successful lookup/);
+  await wire.locator(':scope > summary').click();
+  await page.waitForFunction(()=>location.hash==='#kit');
+});
+
 test('Inside AI code, navigation and architecture fit narrow screens in both languages',async t=>{
   const page=await pageFor(t,'inside/?lang=en#trace-r-09-mcp',{viewport:{width:320,height:720},colorScheme:'dark'});
   for (const lang of ['en','zh']){
     await page.goto(base+'inside/?lang='+lang+'#trace-r-09-mcp');
     await page.click('.mcp-blueprint:visible summary');
+    await page.click('.mcp-wire:visible > summary');
+    await page.click('.mcp-wire:visible .source-diagram summary');
     for(const width of [320,360,375,408,480,540,571,670,760,761,778,820,940,961,991,1050,1121,1200,1560]){
       await page.setViewportSize({width,height:760});
       const issues=await page.evaluate(async()=>{
         await document.fonts.ready;
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))));
-        const nodes=document.querySelectorAll('.bar, .snippet, .kit-route, .walk-copy, .mcp-blueprint, .review-steps, .topic-rows, .trace-lab');
+        const nodes=document.querySelectorAll('.bar, .snippet, .kit-route, .walk-copy, .kit-fold, .source-code, .review-steps, .topic-rows, .trace-lab');
         const errors=[document.documentElement,...nodes].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className);
         const nav=document.getElementById('nav').getBoundingClientRect();
         const logo=document.querySelector('header .brand').getBoundingClientRect();

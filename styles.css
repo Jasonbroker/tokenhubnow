@@ -213,7 +213,8 @@ h3 {font-size:clamp(21px,1.75vw,26px);line-height:1.35;letter-spacing:-.035em;fo
 .foot a:hover span {color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 #status {display:none;position:fixed;z-index:5;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:12px;background:var(--ink);color:white;padding:13px 21px;font-size:15px;width:max-content;max-width:90vw;text-align:center;box-shadow:0 5px 18px #1112;overflow-wrap:anywhere}
 #status:not(:empty) {display:block}
-#status input {display:block;font-size:16px;color:#222;background:white;border:0;margin:7px 0;width:min(64vw,380px);padding:8px}
+#status :is(input,textarea) {display:block;font-size:16px;color:#222;background:white;border:0;margin:7px 0;width:min(64vw,380px);padding:8px}
+#status textarea {font-family:var(--mono);height:min(27vh,140px);resize:none}
 
 @media(max-width:1120px){
   :root {--gutter:5.5vw}

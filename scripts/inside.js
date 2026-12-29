@@ -4,6 +4,14 @@
   const {english,t,copy,updateLanguageLink} = site;
   const lab = document.querySelector('[data-locale="'+(english?'en':'zh')+'"] .trace-lab');
   const source = document.querySelector('[data-locale="'+(english?'en':'zh')+'"] .mcp-blueprint');
+  const wire = source.parentElement.querySelector('.mcp-wire');
+  wire.id = 'protocol';
+  wire.addEventListener('toggle',()=>{
+    if (!wire.open && location.hash === '#protocol') {
+      history.replaceState(history.state,'','#kit');
+      updateLanguageLink();
+    }
+  });
   source.querySelector('[data-tool-copy]').addEventListener('click',()=>{
     copy(source.querySelector('code').textContent,t('工具定义已复制','Tool definition copied'));
   });
@@ -26,6 +34,11 @@
   }
 
   function readLink() {
+    if (location.hash === '#protocol') {
+      wire.open = true;
+      wire.scrollIntoView({behavior:'instant'});
+      return;
+    }
     const match=/^#trace-(r-09|r-10|missing)-(prompt|agent|mcp|skill)$/.exec(location.hash);
     if (!match) return;
     ticket=match[1];
