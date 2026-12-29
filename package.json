@@ -5,8 +5,11 @@
   "description": "Static bilingual project gallery and pixel studio",
   "scripts": {
     "build": "node scripts/content.cjs",
+    "backlog": "node scripts/backlog.cjs",
     "check:content": "node scripts/content.cjs --check",
     "test": "node scripts/content.cjs --check && node --test tests/*.test.cjs",
+    "verify": "node scripts/verify.cjs",
+    "verify:live": "node scripts/verify.cjs --live",
     "press": "node scripts/content.cjs && node scripts/press.cjs"
   },
   "devDependencies": {

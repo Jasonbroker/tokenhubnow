@@ -42,4 +42,4 @@ for (unsigned y = 0; y < TOKI_HEIGHT; ++y)
         if (toki_pixel(x, y)) draw_pixel(x, y, TOKI_COLOR_RGB565);
 ```
 
-[作品集需求池](https://github.com/Jasonbroker/tokenhubnow/issues/1) · [素材与致谢](docs/credits.md) · [开发与验证](docs/development.md)
+[作品集需求池](https://github.com/Jasonbroker/tokenhubnow/issues/1) · [分批交付与验收](docs/requirements.md) · [素材与致谢](docs/credits.md) · [开发与验证](docs/development.md)

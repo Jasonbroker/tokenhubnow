@@ -125,9 +125,10 @@
 .step-detail {margin:16px 24px 0;padding-top:16px;border-top:1px solid var(--line)}
 .step-detail b {font:650 13px/1.5 var(--mono);color:var(--action)}
 .step-detail p {margin-top:6px;color:var(--secondary);font-size:15px;line-height:1.7}
-.source-link {display:inline-flex;align-items:center;gap:5px;margin:5px 24px 13px;min-height:36px;font-size:14px;font-weight:670}
-.source-link:hover {color:var(--action)}
-.source-link .icon {width:14px;height:14px}
+.source-link,.proof-link {display:inline-flex;align-items:center;gap:5px;margin:5px 24px 13px;min-height:36px;font-size:14px;font-weight:670}
+.proof-link {color:var(--action)}
+.source-link:hover,.proof-link:hover {text-decoration:underline;text-underline-offset:4px}
+.source-link .icon,.proof-link .icon {width:14px;height:14px}
 @media(max-width:555px){
   .sequence-status {padding:0 16px 16px}
   .view-choices {gap:4px 15px}
@@ -135,7 +136,7 @@
   .timing {margin-inline:7px}
   .actors b {font-size:12px;padding:3px;overflow-wrap:anywhere;margin:0 3px}
   .timing button {font-size:12px}
-  .step-detail,.source-link {margin-inline:16px}
+  .step-detail,.source-link,.proof-link {margin-inline:16px}
   .step-detail p {font-size:14px}
 }
 

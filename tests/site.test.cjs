@@ -451,6 +451,10 @@ test('project stories, component diagrams and both trace paths are navigable and
         assert.ok((await page.innerText('.step-detail p')).length > 30);
       }
       assert.ok((await page.getAttribute('.source-link','href')).startsWith('https://'));
+      if (name==='gateway') {
+        assert.ok((await page.getAttribute('.proof-link','href')).endsWith('docs/gateway.md#english'));
+        assert.match(await page.innerText('.sequence-status'),type==='failover' ? /2 mock provider calls/ : /0 mock provider calls/);
+      }
       assert.ok(await page.locator('dialog').evaluate(el=>el.scrollWidth <= el.clientWidth + 1));
     }
     await page.keyboard.press('Escape');

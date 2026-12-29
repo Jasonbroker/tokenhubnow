@@ -9,6 +9,7 @@ const projectTraces = (() => {
   const org = github + 'tokenpartyhub/';
   const proxy = org + 'TokenParty/blob/main/packages/proxy/src/proxy/';
   const folio = github + 'Jasonbroker/tokenhubnow/blob/main/docs/workbench.md' + (english ? '#english' : '');
+  const replay429 = github + 'Jasonbroker/tokenhubnow/blob/main/docs/gateway.md' + (english ? '#english' : '');
   const traces = {
     toki: {
       capture: {
@@ -44,7 +45,8 @@ const projectTraces = (() => {
       failover: {
         tab:t('上游限流','Upstream 429'),
         title:t('服务商 A 限流，B 能接手吗？','Can B take over when A rate-limits?'),
-        status:t('源码路径 · A、B 为示例','Source walkthrough · Example providers'),
+        status:t('本地集成测试 · 已用 9 / 10　模拟上游调用 2 次','Integration test · 9 of 10 spent · 2 mock provider calls'),
+        evidence:replay429,
         source:proxy+'forwarder.ts',
         lanes:[t('工具','Client'),t('网关','Gateway'),'API A','API B'],
         events:[
@@ -59,12 +61,13 @@ const projectTraces = (() => {
       budget: {
         tab:t('预算用尽','Budget cap'),
         title:t('同样是 429，这一次没有请求上游','A 429 with zero provider calls'),
-        status:t('鉴权中间件 · 已配置月预算','Auth middleware · Monthly cap configured'),
+        status:t('本地集成测试 · 已用 10 / 10　模拟上游调用 0 次','Integration test · 10 of 10 spent · 0 mock provider calls'),
+        evidence:replay429,
         source:proxy+'auth.ts',
         lanes:[t('工具','Client'),t('鉴权','Auth'),'SQLite',t('上游','Provider')],
         events:[
           [0,1,t('带凭证请求','API request'),t('未提供或无效的访问凭证先收到 401。这里假设凭证有效，并且设置了月度预算。','Missing or disabled credentials receive a 401 first. Here the credential is valid and has a monthly cap.')],
-          [1,2,t('汇总当月花费','Sum this month'),t('鉴权层按凭证读取当月累计费用，再与配置的上限比较。这一步在选择供应商之前。','The middleware totals recorded cost for this credential from the start of the month. It compares the sum to the configured limit before provider selection.')],
+          [1,2,t('汇总当月花费','Sum this month'),t('按凭证汇总本月两笔用量，6 + 4 = 10。上个月的 100 和另一枚凭证的 100 都不计入。日期边界按 UTC 计算。','The two rows for this credential add up to 6 + 4 = 10. Last month’s 100 and another credential’s 100 are excluded. The month starts at midnight UTC.')],
           [2,1,t('已用 ≥ 预算','Used ≥ cap'),t('累计费用达到上限，鉴权层直接返回错误。这个检查依赖已入账记录，并未给每条并发请求预留费用。','Recorded spend has reached the cap. This check relies on posted usage. It does not reserve the future cost of concurrent requests.')],
           [1,0,t('本地 429','Local 429'),t('上游这条线没有收到任何请求。切换供应商不会解决本地月预算问题，应该核对用量和预算配置。','The provider lane stays empty. Switching providers cannot resolve a local cap. Check recorded usage and the configured budget.')],
         ],
@@ -173,6 +176,7 @@ const projectTraces = (() => {
       </div>
       <div class="step-detail" role="status">${detail(data,0)}</div>
       <a class="source-link" href="${data.source}" target="_blank" rel="noopener">${t('对照项目资料','Check the source')} ${icon('external')}</a>
+      ${data.evidence ? `<a class="proof-link" href="${data.evidence}" target="_blank" rel="noopener">${t('复现这组测试','Reproduce the test')} ${icon('external')}</a>` : ''}
     </figure>`;
   }
   function detail(data,i) {
