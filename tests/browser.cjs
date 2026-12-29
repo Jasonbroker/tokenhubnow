@@ -18,6 +18,7 @@ async function local(page) {
     '.html':'text/html;charset=utf-8', '.js':'text/javascript;charset=utf-8',
     '.css':'text/css;charset=utf-8', '.woff2':'font/woff2', '.svg':'image/svg+xml',
     '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.pdf':'application/pdf',
+    '.mp4':'video/mp4', '.webm':'video/webm', '.vtt':'text/vtt;charset=utf-8',
   };
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -26,7 +27,18 @@ async function local(page) {
     if (!file.startsWith(root + path.sep)) return route.abort();
     try {
       const body = await readFile(file);
-      await route.fulfill({body, contentType:mime[path.extname(file)]});
+      const contentType = mime[path.extname(file)];
+      // Media elements probe headers and seek by byte offset.
+      const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range);
+      if (range && contentType?.startsWith('video/')) {
+        const start = Number(range[1]);
+        const end = Math.min(Number(range[2] || body.length - 1),body.length - 1);
+        if (start > end) return route.fulfill({status:416,headers:{'Content-Range':'bytes */' + body.length}});
+        return route.fulfill({status:206,contentType,body:body.subarray(start,end+1),headers:{
+          'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${body.length}`,
+        }});
+      }
+      await route.fulfill({body,contentType});
     } catch {
       await route.fulfill({status:404,body:'Missing asset'});
     }

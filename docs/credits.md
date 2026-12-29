@@ -3,6 +3,7 @@
 这里展示 [TokenParty](https://github.com/tokenpartyhub) 与 [周正昌 Jason Zhou](https://github.com/Jasonbroker) 的作品。项目链接指向原始资料。照片、概念图、界面与第三方品牌沿用各自权利和使用范围。
 
 - [Toki 产品图与影展示例](https://github.com/tokenpartyhub/toki-site/tree/49041eae05a266923ce0a38ddcbe7ebda0cfe13d/assets)用于 Toki 的产品介绍。首屏的橙色按键、像素笑脸与挂绳是交互概念图，未作为实物验证依据。
+- [《准时开场》与 Right on Time](https://jasonbroker.github.io/tokenhubnow/#toki-film)为 TokenParty 的 52 秒概念短片。[站内版本](../assets/films/)由上述 Toki 项目的中英文原片转码，保留原片声轨内容与 WebVTT 字幕，提供 720p MP4 和 480p WebM 两种格式。
 - [T3 Pebble 概念图](https://github.com/tokenpartyhub/t3-pebble/blob/4c9f5d94a891ee4675d29039982da66cff2aa8b1/docs/images/oak.jpg)仅用于项目展示。[硬件模型与授权](https://github.com/tokenpartyhub/t3-pebble/tree/main/case)见原项目。
 - [TokenParty 网关界面](https://github.com/tokenpartyhub/TokenParty/blob/93f5f897d0d63919e5b44a2012ea51325b101d52/docs/img/overview.png)中的示例金额和用量不代表业务数据。[项目声明](NOTICE-TokenParty.txt)
 - [工作台模式截图](workbench.md)为 Android 实机上的本地演示。T3 Code 是 T3 Tools 的产品。本站、工作台模式及 T3 Pebble 均为非官方独立项目。[上游源码](https://github.com/pingdotgg/t3code) · [上游声明](NOTICE-T3.txt)

@@ -130,6 +130,74 @@ test('all five demos produce the expected results and reset independently', asyn
   }
 });
 
+test('Toki plays inline on request, seeks, and stops when leaving the film', async t => {
+  const page = await pageFor(t, '#toki');
+  const movie = page.locator('#toki-film-panel video');
+  const playing = position => page.waitForFunction(position => {
+    const v = document.querySelector('#toki-film-panel video');
+    return !v.paused && v.videoWidth > 0 && v.currentTime > position;
+  }, position);
+  assert.equal(await movie.getAttribute('src'),null);
+  await page.click('#sample [data-action="gallery"]');
+  await movie.evaluate(v => { v.muted = true });
+  await page.click('#toggle-film');
+  assert.equal(new URL(page.url()).hash,'#toki-film');
+  await playing(0.05);
+  assert.match(await movie.getAttribute('src'), /toki-zh\.(mp4|webm)$/);
+  assert.ok(Math.abs(await movie.evaluate(v => v.duration) - 52) < 0.1);
+  await movie.evaluate(v => {v.currentTime = 25; v.textTracks[0].mode = 'hidden'});
+  await playing(25.1);
+  await page.waitForFunction(() => document.querySelector('video').textTracks[0].cues?.length > 0);
+  if (await page.isVisible('.film-quality')) {
+    const before = await movie.getAttribute('src');
+    await page.click('.film-quality');
+    await playing(25.1);
+    assert.notEqual(await movie.getAttribute('src'),before);
+  }
+  await page.click('#toggle-film');
+  assert.equal(new URL(page.url()).hash,'#toki');
+  assert.equal(await movie.evaluate(v => v.paused && !v.hasAttribute('src')),true);
+  assert.match(await page.innerText('#sample'),/放映改到 14:40/);
+
+  await page.goto(base + '?lang=en#toki-film');
+  assert.ok(await page.isVisible('.film-start'));
+  assert.equal(await movie.getAttribute('src'),null);
+  await movie.evaluate(v => {v.muted = true});
+  await page.click('.film-start');
+  await playing(.05);
+  assert.match(await movie.getAttribute('src'), /toki-en\.(mp4|webm)$/);
+  await movie.evaluate(v => {v.currentTime=51.6});
+  await page.waitForFunction(()=>document.querySelector('video').ended);
+  await movie.evaluate(v => v.play());
+  await playing(.05);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('dialog',{state:'hidden'});
+  assert.ok(await movie.evaluate(v => v.paused && !v.hasAttribute('src')));
+});
+
+test('a broken video source falls back, with a download and retry if both fail', {skip:!!process.env.LIVE}, async t => {
+  const page = await pageFor(t, '#toki-film');
+  const movie = page.locator('video');
+  await movie.evaluate(v => {v.muted = true});
+  const dual = await page.isVisible('.film-quality');
+  if (dual) {
+    await page.route('**/toki-zh.mp4',route=>route.abort());
+    await page.click('.film-start');
+    await page.waitForFunction(()=>document.querySelector('video').currentTime > 0);
+    assert.match(await movie.getAttribute('src'),/\.webm$/);
+    await page.click('#toggle-film');
+  }
+  await page.route('**/films/*.{mp4,webm}',route=>route.abort());
+  await page.click(dual ? '#toggle-film' : '.film-start');
+  await page.waitForSelector('.film-retry');
+  assert.equal(await page.getAttribute('.film-links [download]','href'),'assets/films/toki-zh.mp4');
+  await page.unroute('**/films/*.{mp4,webm}');
+  if (dual) await page.unroute('**/toki-zh.mp4');
+  await page.click('.film-retry');
+  await page.waitForFunction(()=>document.querySelector('video').currentTime > 0);
+  assert.ok(await page.isHidden('.film-retry'));
+});
+
 test('mobile navigation, touch input, switch language and open a project directly', async t => {
   const page = await pageFor(t, '', {viewport:{width:375,height:750},hasTouch:true});
   await page.tap('.mobile-menu');
@@ -263,10 +331,10 @@ test('automated accessibility checks for home and project dialogs', async t => {
   for (const query of ['', '?lang=en']) {
     await page.goto(base + query);
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-    for (const suffix of ['',...names.map(name=>'#'+name)]) {
+    for (const suffix of ['',...names.map(name=>'#'+name),'#toki-film']) {
       if (suffix) {
         await page.goto(base + query + suffix);
-        await page.waitForSelector(`[data-name="${suffix.slice(1)}"]`);
+        await page.waitForSelector(suffix === '#toki-film' ? '.film-start' : `[data-name="${suffix.slice(1)}"]`);
       }
       const issues = await page.evaluate(async() => {
         const report = await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}});

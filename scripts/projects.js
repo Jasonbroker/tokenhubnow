@@ -17,7 +17,6 @@
       proof: t('原型机已试过拍照、录音、朗读和待答提醒。真实提问出现时，Toki 显示 1，电脑上回答后回到 0。影展是交互设想，机身图为概念设计。',
         'The prototypes captured photos and audio, played speech and showed a real pending question. The count went from 1 to 0 after a reply on the Mac. The festival and enclosure are concepts.'),
       links: [
-        [t('看 52 秒短片', 'Watch the 52s film'), pages + 'toki-site/?lang=' + lang + '#film'],
         [t('产品主页', 'Product site'), pages + 'toki-site/?lang=' + lang],
         [t('演示源码', 'Demo source'), org + 'toki-site'],
         [t('实测记录', 'Test log'), org + 'toki-site/blob/main/TESTS.md'],
@@ -70,10 +69,10 @@
     solis: {
       experiment: t('不看说明书，第一次用的人能在十秒内指出哪个口在供电、哪个口在用电吗？',
         'Can someone new to the device identify the input and output ports in ten seconds without a manual?'),
-      intro: t('笔记本、手机和充电宝接在一起，谁在给谁供电？我们给狼兵电子 PD300W 模块做了非官方 Solis 固件和可打印外壳，把电量百分比背后的信息摊开来看。',
-        'Laptop, phone and power bank are all plugged in. What is charging what? Our unofficial Solis firmware and printable case for the LBDZ PD300W show what the battery percentage leaves out.'),
-      decision: t('在 480 × 320 的小屏上，让端口排列和实体接口一致。先看能量流向，再按端口查起止时间、峰值和累计电量。',
-        'The 480 × 320 display mirrors the physical port layout. Start with power flow, then look up a port’s session time, peak draw and energy delivered.'),
+      intro: t('输入 100 W，输出 83 W，电池就以 17 W 充电吗？Solis 在一张能量流图上同时显示三路 USB 和电池的实时功率。轻触端口，还能回看每次充放电的时长、峰值功率和累计电量。',
+        'With 100 W coming in and 83 W going out, is the battery charging at 17 W? Solis maps live readings from all three USB ports and the battery on one screen. Tap a port to review the duration, peak power and energy transferred for each session.'),
+      decision: t('基于狼兵电子 PD300W 模块，我们开发了非官方 Solis 固件，并设计了 3D 打印外壳。480 × 320 触屏上的端口顺序与机身接口一致，顺着手边的线就能找到对应读数。',
+        'We built custom firmware and a 3D-printed enclosure for the LBDZ PD300W module. The 480 × 320 touchscreen mirrors the physical port layout so you can match each cable to its reading at a glance. Solis is an independent project.'),
       proof: t('实拍展示橙白外壳和早期界面。Solis v0.3.0 已发布，仪表盘示例取自 LVGL 模拟器。该版本做过离线回归，尚未验证满载表现。',
         'The photo shows the orange and white case with an earlier UI. Solis v0.3.0 is released. These screens come from its LVGL simulator. Offline regression tests are complete but full-load testing is pending.'),
       links: [
@@ -196,7 +195,7 @@
 
   function solis(key) {
     const screens = [
-      ['initial', 'meter-home', t('总览', 'Overview'), t('电量 78%，电池还在充电吗？', '78% left. Is the battery charging?'), t('看左上角，电池正在以 13.4 W 充电。点「流向」看看三路 USB 各自在做什么。', 'The battery is charging at 13.4 W. Open Flow to see what the three USB ports are doing.')],
+      ['initial', 'meter-home', t('总览', 'Overview'), t('电池充电功率为 13.4 W', 'The battery is charging at 13.4 W'), t('17 W 是端口输入与输出的差值。左上角单独显示电池端的读数。点「流向」对照三路 USB 的功率。', '17 W is the difference between the port totals. The battery has its own reading at the top left. Open Flow to compare all three USB ports.')],
       ['flow', 'use-live', t('流向', 'Flow'), t('一边充，一边用', 'Charging while in use'), t('C2 输入 100 W。C1 和 C3 分别输出 65 W、18 W，屏幕同时显示电池净充入的功率。', 'C2 takes in 100 W. C1 and C3 deliver 65 W and 18 W. Battery charging power is shown separately.')],
       ['log', 'use-flows', t('记录', 'History'), t('刚才那次，用了多少电？', 'How much energy did that draw?'), t('按端口翻记录。11:05 开始的那次 USB2 输出持续了 4 分 50 秒，累计 2.02 Wh。', 'Check by port. The 11:05 USB2 output session lasted 4 minutes and 50 seconds and delivered 2.02 Wh.')],
       ['trip', 'meter-trip', t('停充', 'Alert'), t('功率突然归零，刚才发生了什么？', 'Why did the power drop to zero?'), t('这是另一个模拟现场。仪表盘保留了停充前的功率变化，并指出异常涉及 C1 和 C2。', 'A separate simulated event shows the power history before the stop and identifies C1 and C2 as the affected ports.')],
@@ -215,6 +214,131 @@
   const command = 'npx @tokenparty/tokenparty';
   let activeId;
   let opener;
+  let film;
+
+  // The regular project and the shareable film link use the same dialog.
+  // Keep the visitor's festival choices while switching between the two.
+  function createFilm() {
+    const path = 'assets/films/toki-' + lang;
+    const title = t('准时开场', 'Right on Time');
+    const intro = $('.project-intro');
+    const demo = $('.demo');
+    const toggle = $('#toggle-film');
+    const frame = document.createElement('figure');
+    frame.id = 'toki-film-panel';
+    frame.hidden = true;
+    frame.innerHTML = `
+      <div class="film-screen">
+        <video controls playsinline preload="none" width="1280" height="720"
+          aria-label="${title}" aria-describedby="film-story" poster="assets/lab/screening.jpg" hidden>
+          <track kind="captions" srclang="zh" label="中文" src="assets/films/toki-zh.vtt">
+          <track kind="captions" srclang="en" label="English" src="assets/films/toki-en.vtt">
+        </video>
+        <button class="film-start" aria-label="${t('播放《准时开场》，52 秒','Play Right on Time, 52 seconds')}">${icon('play')}</button>
+      </div>
+      <figcaption>
+        <strong>${title} <small>0:52</small></strong>
+        <div class="film-links">
+          <button class="film-quality" hidden></button>
+          <a href="${path}.mp4" download>${icon('download')}${t('下载 MP4','Save MP4')}</a>
+          <a href="${pages}toki-site/assets/toki-${lang}.mp4" target="_blank" rel="noopener">${t('原画','Original')}${icon('external')}</a>
+        </div>
+      </figcaption>
+      <div class="film-feedback"><span role="status"></span><button class="film-retry" hidden>${t('重新播放','Try again')}</button></div>
+      <p class="sr" id="film-story">${t('概念短片。导演晚到，影展负责人用 Toki 拍下流程单，选择先放短片。电脑上的 AI 随之更新主持词和场务消息，影展准时开场。','Concept film. The director is late. The organizer photographs the schedule and chooses to show the film first. The AI updates the script and crew notes so the festival can start on time.')}</p>`;
+    demo.before(frame);
+    const video = frame.querySelector('video');
+    const start = frame.querySelector('.film-start');
+    const quality = frame.querySelector('.film-quality');
+    const status = frame.querySelector('[role=status]');
+    const retry = frame.querySelector('.film-retry');
+    const mp4 = video.canPlayType('video/mp4; codecs="avc1.4d401f, mp4a.40.2"');
+    const webm = video.canPlayType('video/webm; codecs="vp9, opus"');
+    const limited = navigator.connection?.saveData || ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+    const preferred = webm && (!mp4 || limited) ? 'webm' : 'mp4';
+    let format = preferred;
+    let request = 0;
+    let timer;
+
+    function message(text = '') {
+      clearTimeout(timer);
+      status.textContent = text;
+    }
+    function waiting() {
+      message(t('正在加载短片…', 'Loading film…'));
+      timer = setTimeout(() => message(t('网络较慢，可下载 MP4 后观看。', 'Slow connection. You can download the MP4 instead.')), 8000);
+    }
+    function labelQuality() {
+      quality.hidden = !mp4 || !webm;
+      quality.textContent = format === 'mp4' ? t('切换流畅版','Data saver') : t('切换高清版','Use HD');
+    }
+    function play(next = preferred, position = 0, canSwitch = true) {
+      const ticket = ++request;
+      format = next;
+      labelQuality();
+      retry.hidden = start.hidden = true;
+      video.hidden = false;
+      waiting();
+      // The play promise and the error event can both report the same failure.
+      function failed() {
+        if (ticket !== request || frame.hidden) return;
+        if (canSwitch && mp4 && webm) {
+          play(format === 'mp4' ? 'webm' : 'mp4', video.currentTime || position, false);
+          return;
+        }
+        ++request;
+        message(t('短片未能加载，请重试或打开原画。', 'The film could not load. Try again or open the original.'));
+        retry.hidden = false;
+      }
+      video.onerror = failed;
+      video.src = path + '.' + format;
+      if (position) video.currentTime = position;
+      video.play().catch(error => {
+        if (ticket !== request || error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          message(t('请点播放器上的播放键继续。', 'Press play in the player to continue.'));
+        } else failed();
+      });
+      video.focus({preventScroll:true});
+    }
+    function stop() {
+      ++request;
+      video.onerror = null;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      message();
+      start.hidden = false;
+      retry.hidden = video.hidden = true;
+    }
+    function show(visible) {
+      if (!visible && !frame.hidden) stop();
+      frame.hidden = !visible;
+      intro.hidden = demo.hidden = visible;
+      toggle.innerHTML = visible
+        ? icon('gamepad') + t('互动试玩', 'Try the demo')
+        : icon('play') + t('播放短片', 'Play film') + ' <small>0:52</small>';
+      toggle.setAttribute('aria-expanded', String(visible));
+      labelQuality();
+    }
+    video.addEventListener('waiting', waiting);
+    for (const event of ['playing','pause','ended']) video.addEventListener(event, () => {
+      if (retry.hidden && !video.error) message();
+    });
+    start.addEventListener('click', () => play());
+    retry.addEventListener('click', () => play());
+    quality.addEventListener('click', () => play(format === 'mp4' ? 'webm' : 'mp4', video.ended ? 0 : video.currentTime));
+    toggle.addEventListener('click', () => {
+      const opening = frame.hidden;
+      history.replaceState(history.state, '', opening ? '#toki-film' : '#toki');
+      route();
+      // Stay in the button's user gesture. A pasted link never starts audio.
+      if (opening) play();
+      dialog.scrollTop = 0;
+    });
+    return {show, stop};
+  }
+
   function drawDemo(key = 'initial') {
     const demo = $('#sample');
     const oldFocus = demo.contains(document.activeElement);
@@ -226,6 +350,8 @@
   }
 
   function openProject(id) {
+    film?.stop();
+    film = undefined;
     const data = projectData[id];
     const card = cards.find(el => el.dataset.open === id);
     const number = String(cards.indexOf(card) + 1).padStart(2, '0');
@@ -235,7 +361,10 @@
     activeId = id;
     $('.dialog-index').textContent = `${number} / 05　·　${category}　·　${evidence}`;
     content.innerHTML = `
-      <h2 id="project-title">${name}</h2>
+      <div class="project-heading">
+        <h2 id="project-title">${name}</h2>
+        ${id === 'toki' ? '<button id="toggle-film" class="button solid" aria-controls="toki-film-panel"></button>' : ''}
+      </div>
       <p class="project-intro">${data.intro}</p>
       <section class="demo" data-name="${id}" aria-label="${t('互动示例', 'Interactive example')}">
         <div class="demo-head"><span>${icon('gamepad')}${t('本地模拟', 'Local simulation')}</span>
@@ -251,6 +380,7 @@
       <p class="experiment"><b>${t('下一次想试', 'Next experiment')}</b>${data.experiment}</p>
       <div class="resources">${data.links.map(([title, url], i) => `<a class="${i ? 'text-link' : 'button solid'}" href="${url}" target="_blank" rel="noopener">${title}${icon('external')}</a>`).join('')}</div>`;
     drawDemo();
+    if (id === 'toki') film = createFilm();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     document.title = name + ' · TokenParty';
@@ -259,9 +389,13 @@
   const pageTitle = document.title;
   function route() {
     const hash = location.hash.slice(1);
-    if (Object.hasOwn(projectData, hash)) {
-      if (hash !== activeId) openProject(hash);
+    const id = hash === 'toki-film' ? 'toki' : hash;
+    if (Object.hasOwn(projectData, id)) {
+      if (id !== activeId) openProject(id);
+      film?.show(hash === 'toki-film');
     } else if (dialog.open) {
+      film?.stop();
+      film = undefined;
       dialog.close();
       document.title = pageTitle;
       activeId = undefined;

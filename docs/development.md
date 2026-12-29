@@ -7,6 +7,7 @@ GitHub Pages 从 `main` 根目录发布。页面由 HTML、CSS 和原生 JavaScr
 - [主页](../index.html)包含项目列表、语义化链接、分享信息与两种语言的静态文案。默认中文，英语链接保留 `?lang=en`。
 - [站点导航](../scripts/site.js)负责语言、分类、移动端菜单和复制反馈。
 - [项目试玩](../scripts/projects.js)通过五个固定的英文片段标识符打开详情，支持浏览器前进、后退和深链接。改名时请同步 PDF 与 README 链接。
+- [Toki 短片](https://jasonbroker.github.io/tokenhubnow/#toki-film)可直接分享。访客按播放键后才加载对应语言的视频，支持 MP4 和 WebM 的设备在加载失败时会尝试另一种格式。字幕、海报和视频都在本站。退出播放或关闭详情会停止音视频并释放网络请求。
 - [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时，通过当前标签页的 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
 - [打印样式](../print.css)与[导出脚本](../scripts/press.cjs)复用首页内容。更改发布域名时，要同时更新分享信息、[测试基址](../tests/browser.cjs)、二维码和印刷文件。
 
