@@ -1,0 +1,35 @@
+@page {size:A4;margin:0}
+* {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+:root {--gutter:14mm;--paper:white;color:#20201c}
+html:has(dialog[open]) {overflow:visible}
+#lab,#about,#status,dialog,dialog::backdrop,.skip,.annotation,.intro .actions,.section-bar,.foot,.tools,nav,.tag,.intro .eyebrow {display:none!important}
+.on-paper {display:block}
+.bar {height:23mm}
+.maker {font-weight:650;font-size:14px}
+.hero-inner {min-height:0;grid-template-columns:62% 38%;height:70mm;padding:0}
+.intro {padding-bottom:5px}
+h1,:lang(en) h1 {font-size:49px;line-height:1.12;letter-spacing:-.025em}
+.lead,:lang(en) .lead {font-size:14px;line-height:1.65;max-width:97%;margin:16px 0 0}
+.device-wrap {width:87%;margin:0}
+.rays {width:14%}
+.hero::before {background-size:13px 13px}
+.projects {padding:0;border:0}
+.gallery {display:block}
+.gallery .project[hidden],.gallery .project,.gallery .project:nth-child(n+4) {display:flex!important;position:relative;max-width:none;height:33mm;justify-content:center;border-top:1px solid #d7d8d3;padding-left:45mm}
+.project .card {flex:0 0 auto}
+.gallery .project .photo,.gallery:not(.filtered) .project:nth-child(n+4) .photo,.gallery.two .photo {position:absolute;left:0;top:4mm;width:39mm;height:25mm;border-radius:9px}
+.window {height:7px;gap:2px;padding-left:4px}
+.window i {width:2px;height:2px}
+.browser {border-radius:3px;top:16%}
+.tablet {top:14%}
+.gallery .card-title {margin:0 0 3px}
+.card-title h3 {font-weight:800;font-size:19px;line-height:1.35}
+.card-title .icon {width:15px;height:15px}
+.gallery .card p {font-size:13px;line-height:1.55;color:#40413c}
+.evidence {margin-top:5px;color:#53534e;font-size:11.5px}
+.paper-foot {display:flex;border-top:1px solid #d7d8d3;align-items:center;gap:14px;height:34mm;font-size:13px}
+.paper-foot img {width:24mm;height:24mm;margin-left:-8px}
+.paper-foot div {flex:1}
+.paper-foot strong {display:block;font-weight:700;margin-bottom:5px}
+.paper-foot a {font-weight:600}
+.paper-foot svg {width:18px;height:18px;margin-right:4px}

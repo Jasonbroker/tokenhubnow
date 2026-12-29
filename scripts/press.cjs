@@ -1,0 +1,69 @@
+'use strict';
+
+// The social card and both A4 handouts reuse the real page, projects and links.
+const {launch, base, local, root} = require('../tests/browser.cjs');
+const {mkdir} = require('node:fs/promises');
+const path = require('node:path');
+const file = name => path.join(root,name);
+
+async function publishAssets() {
+  const browser = await launch('chromium');
+  try {
+    const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce'});
+    await local(page);
+    await mkdir(file('output/pdf'),{recursive:true});
+    for (const locale of ['zh','en']) {
+      // The rendering document must be a distinct URL or Chrome turns the
+      // clickable project URLs into unresolved PDF-internal destinations.
+      await page.goto(base + '?print=1&lang=' + locale);
+      await page.evaluate(async () => {
+        for (const img of document.images) img.loading = 'eager';
+        await document.fonts.ready;
+        await Promise.all(Array.from(document.images, img => img.decode()));
+      });
+      if (locale === 'zh') {
+        const style = await page.addStyleTag({content:`
+          .bar {height:112px}
+          .masthead {border:0}
+          .wrap {width:1060px}
+          .hero-inner {padding:0 0 50px;min-height:500px}
+          .hero {overflow:visible}
+          .hero::before {top:-115px}
+          .intro .actions,.tools,nav,.annotation,.projects,.eyebrow,#lab {display:none!important}
+          .intro .lead {font-size:23px;line-height:1.5;margin-top:44px;color:#383a36}
+          .device-wrap {width:88%;margin-top:-35px}
+          .brand {font-size:34px}
+          .brand img {width:46px}
+          h1 {font-size:102px}
+        `});
+        const intro = await page.locator('.lead').textContent();
+        await page.locator('.lead').evaluate(el => el.textContent = 'AI 软件与硬件作品集　/　周正昌 Jason Zhou');
+        await page.screenshot({path:file('assets/share.png')});
+        await style.evaluate(el => el.remove());
+        await page.locator('.lead').evaluate((el,text) => el.textContent=text,intro);
+      }
+      await page.emulateMedia({media:'print'});
+      await page.evaluate(async url => {
+        document.querySelectorAll('[data-open]').forEach(a => a.href = url + a.hash);
+        document.querySelector('.brand').href = url;
+        // Keep small paper thumbnails at print resolution. Embedding full
+        // WebP originals as uncompressed PDF pixels makes e-mail unwieldy.
+        for (const img of document.querySelectorAll('.photo img')) {
+          const target = document.createElement('canvas');
+          target.width = 520;
+          target.height = Math.round(520 * img.naturalHeight / img.naturalWidth);
+          const ctx = target.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, target.width, target.height);
+          img.src = target.toDataURL('image/jpeg', 0.92);
+          await img.decode();
+        }
+        await document.fonts.ready;
+      },base + (locale === 'en' ? '?lang=en' : ''));
+      await page.pdf({path:file(`output/pdf/TokenParty-${locale}.pdf`),format:'A4',preferCSSPageSize:true,printBackground:true,tagged:true});
+    }
+  } finally {
+    await browser.close();
+  }
+}
+publishAssets().catch(error => {console.error(error); process.exitCode=1});
