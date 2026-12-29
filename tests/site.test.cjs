@@ -133,10 +133,11 @@ test('all five demos produce the expected results and reset independently', asyn
 test('Toki plays inline on request, seeks, and stops when leaving the film', async t => {
   const page = await pageFor(t, '#toki');
   const movie = page.locator('#toki-film-panel video');
+  const mediaTimeout = {timeout:process.env.LIVE ? 45000 : 6000};
   const playing = position => page.waitForFunction(position => {
     const v = document.querySelector('#toki-film-panel video');
-    return !v.paused && v.videoWidth > 0 && v.currentTime > position;
-  }, position);
+    return !v.paused && !v.seeking && v.readyState >= 2 && v.videoWidth > 0 && v.currentTime > position;
+  }, position, mediaTimeout);
   assert.equal(await movie.getAttribute('src'),null);
   await page.click('#sample [data-action="gallery"]');
   await movie.evaluate(v => { v.muted = true });
@@ -147,7 +148,7 @@ test('Toki plays inline on request, seeks, and stops when leaving the film', asy
   assert.ok(Math.abs(await movie.evaluate(v => v.duration) - 52) < 0.1);
   await movie.evaluate(v => {v.currentTime = 25; v.textTracks[0].mode = 'hidden'});
   await playing(25.1);
-  await page.waitForFunction(() => document.querySelector('video').textTracks[0].cues?.length > 0);
+  await page.waitForFunction(() => document.querySelector('video').textTracks[0].cues?.length > 0, null, mediaTimeout);
   if (await page.isVisible('.film-quality')) {
     const before = await movie.getAttribute('src');
     await page.click('.film-quality');
@@ -167,12 +168,76 @@ test('Toki plays inline on request, seeks, and stops when leaving the film', asy
   await playing(.05);
   assert.match(await movie.getAttribute('src'), /toki-en\.(mp4|webm)$/);
   await movie.evaluate(v => {v.currentTime=51.6});
-  await page.waitForFunction(()=>document.querySelector('video').ended);
+  await page.waitForFunction(()=>document.querySelector('video').ended, null, mediaTimeout);
   await movie.evaluate(v => v.play());
   await playing(.05);
   await page.keyboard.press('Escape');
   await page.waitForSelector('dialog',{state:'hidden'});
   assert.ok(await movie.evaluate(v => v.paused && !v.hasAttribute('src')));
+});
+
+test('a stalled film can recover at the same time, without restarting after pause or close', {skip:!!process.env.LIVE}, async t => {
+  const page = await pageFor(t, '#toki-film');
+  const movie = page.locator('video');
+  await page.clock.install();
+  const canSwitch = await page.isVisible('.film-quality');
+  let release;
+  const hold = new Promise(resolve => { release = resolve });
+  const requested = [];
+  await page.route('**/films/*.{mp4,webm}', async route => {
+    const file = route.request().url().split('/').pop();
+    requested.push(file);
+    if (file.endsWith('.webm') && canSwitch) return route.fallback();
+    await hold;
+    await route.abort();
+  });
+  try {
+    await movie.evaluate(v => {v.muted = true});
+    const start = page.waitForRequest('**/films/*.{mp4,webm}');
+    await page.click('.film-start');
+    await start;
+    const hd = (await movie.getAttribute('src')).endsWith('.mp4');
+    if (!hd && canSwitch) return t.skip('Browser already prefers data saver');
+    await movie.evaluate(v => { v.currentTime = 25 });
+    await page.clock.fastForward(8200);
+    if (canSwitch) {
+      await page.waitForFunction(() => {
+        const v = document.querySelector('video');
+        return !v.paused && !v.seeking && v.currentTime > 25.05 && v.videoWidth > 0;
+      });
+      assert.match(await movie.getAttribute('src'), /\.webm$/);
+      assert.ok(await page.isHidden('.film-retry'));
+      // An explicit return to HD must not produce an endless switch loop.
+      await page.click('.film-quality');
+      await page.clock.fastForward(8200);
+      assert.match(await movie.getAttribute('src'), /\.mp4$/);
+      assert.ok(await page.isVisible('.film-retry'));
+      await page.click('.film-retry');
+      await page.clock.fastForward(8200);
+      await page.waitForFunction(() => {
+        const v = document.querySelector('video');
+        return !v.paused && !v.seeking && v.currentTime > 25.05 && v.videoWidth > 0;
+      });
+      assert.ok(await page.isHidden('.film-retry'));
+    } else assert.ok(await page.isVisible('.film-retry'));
+    await page.click('#toggle-film');
+
+    requested.length = 0;
+    await page.click('#toggle-film');
+    await movie.evaluate(v => v.pause());
+    await page.clock.fastForward(9000);
+    assert.ok(await movie.evaluate(v => v.paused));
+    assert.ok(await page.isHidden('.film-retry'));
+    await page.click('#toggle-film');
+    await page.click('#toggle-film');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('dialog',{state:'hidden'});
+    await page.clock.fastForward(9000);
+    assert.ok(await movie.evaluate(v => v.paused && !v.hasAttribute('src')));
+    assert.ok(!canSwitch || !requested.some(file => file.endsWith('.webm')));
+  } finally {
+    release();
+  }
 });
 
 test('a broken video source falls back, with a download and retry if both fail', {skip:!!process.env.LIVE}, async t => {

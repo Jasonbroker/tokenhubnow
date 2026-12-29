@@ -284,50 +284,76 @@
     let format = preferred;
     let request = 0;
     let timer;
+    let resumeAt = 0;
+    let autoSaver = false;
+    let paused = false;
 
     function message(text = '') {
       clearTimeout(timer);
       status.textContent = text;
     }
     function waiting() {
+      if (frame.hidden || !video.hasAttribute('src') || video.error || !retry.hidden) return;
+      const ticket = request;
       message(t('正在加载短片…', 'Loading film…'));
-      timer = setTimeout(() => message(t('网络较慢，可下载 MP4 后观看。', 'Slow connection. You can download the MP4 instead.')), 8000);
+      timer = setTimeout(() => {
+        if (ticket !== request || frame.hidden || video.paused || video.ended || video.error) return;
+        if (!video.seeking && video.readyState >= video.HAVE_FUTURE_DATA) return message();
+        // A seek can hang on a byte-range request without raising a media error.
+        // Only drop down once. Respect a viewer who explicitly chose HD.
+        if (autoSaver) {
+          play('webm', position(), 'fallback');
+          return;
+        }
+        message(t('网络较慢，可以重试或下载 MP4。', 'Slow connection. Retry or save the MP4.'));
+        retry.hidden = false;
+      }, 8000);
+    }
+    function position() {
+      // While a replacement source is fetching metadata some engines report 0.
+      return video.ended ? 0 : video.currentTime || resumeAt;
     }
     function labelQuality() {
       quality.hidden = !mp4 || !webm;
       quality.textContent = format === 'mp4' ? t('切换流畅版','Data saver') : t('切换高清版','Use HD');
     }
-    function play(next = preferred, position = 0, canSwitch = true) {
+    function play(next = preferred, at = 0, origin = 'start') {
       const ticket = ++request;
       format = next;
+      resumeAt = at;
+      paused = false;
+      autoSaver = origin === 'start' && format === 'mp4' && !!webm;
       labelQuality();
       retry.hidden = start.hidden = true;
       video.hidden = false;
-      waiting();
       // The play promise and the error event can both report the same failure.
       function failed() {
         if (ticket !== request || frame.hidden) return;
-        if (canSwitch && mp4 && webm) {
-          play(format === 'mp4' ? 'webm' : 'mp4', video.currentTime || position, false);
+        if (!paused && origin !== 'fallback' && mp4 && webm) {
+          play(format === 'mp4' ? 'webm' : 'mp4', position(), 'fallback');
           return;
         }
+        resumeAt = position();
         ++request;
         message(t('短片未能加载，请重试或打开原画。', 'The film could not load. Try again or open the original.'));
         retry.hidden = false;
       }
       video.onerror = failed;
       video.src = path + '.' + format;
-      if (position) video.currentTime = position;
+      if (at) video.currentTime = at;
+      waiting();
       video.play().catch(error => {
         if (ticket !== request || error.name === 'AbortError') return;
         if (error.name === 'NotAllowedError') {
           message(t('请点播放器上的播放键继续。', 'Press play in the player to continue.'));
         } else failed();
       });
-      video.focus({preventScroll:true});
+      if (origin !== 'fallback') video.focus({preventScroll:true});
     }
     function stop() {
       ++request;
+      resumeAt = 0;
+      autoSaver = false;
       video.onerror = null;
       video.pause();
       video.removeAttribute('src');
@@ -346,13 +372,23 @@
       toggle.setAttribute('aria-expanded', String(visible));
       labelQuality();
     }
+    video.addEventListener('play', () => { paused = false });
     video.addEventListener('waiting', waiting);
-    for (const event of ['playing','pause','ended']) video.addEventListener(event, () => {
-      if (retry.hidden && !video.error) message();
+    video.addEventListener('seeking', () => {
+      if (!video.paused) waiting();
+    });
+    for (const event of ['playing','seeked','pause','ended']) video.addEventListener(event, () => {
+      if (video.error || (event === 'pause' && !video.paused)) return;
+      if (event === 'playing' && video.seeking) return;
+      if (event === 'seeked' && !video.paused && video.readyState < video.HAVE_FUTURE_DATA) return;
+      if (event === 'pause') paused = true;
+      else resumeAt = 0;
+      retry.hidden = true;
+      message();
     });
     start.addEventListener('click', () => play());
-    retry.addEventListener('click', () => play());
-    quality.addEventListener('click', () => play(format === 'mp4' ? 'webm' : 'mp4', video.ended ? 0 : video.currentTime));
+    retry.addEventListener('click', () => play(preferred, position()));
+    quality.addEventListener('click', () => play(format === 'mp4' ? 'webm' : 'mp4', position(), 'manual'));
     toggle.addEventListener('click', () => {
       const opening = frame.hidden;
       history.replaceState(history.state, '', opening ? '#toki-film' : '#toki');
