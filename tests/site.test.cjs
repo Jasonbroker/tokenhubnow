@@ -15,7 +15,8 @@ after(async () => {await browser?.close()});
 const names = ['toki','gateway','pebble','workbench','solis'];
 async function pageFor(t, suffix = '', options = {}) {
   const page = await browser.newPage({reducedMotion:'reduce',...options});
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(process.env.LIVE ? 15000 : 6000);
+  if (process.env.LIVE) page.setDefaultNavigationTimeout(45000);
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   page.on('response', resp => {if (resp.status() >= 400) errors.push(resp.url())});
@@ -28,6 +29,27 @@ async function pageFor(t, suffix = '', options = {}) {
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
+
+test('the gallery and studio load their previews without fetching the full project photos', async t => {
+  const page = await pageFor(t);
+  const photos = await page.evaluate(async () => {
+    const images = Array.from(document.querySelectorAll('.gadget, .photo img, .preview-device img'));
+    for (const img of images) img.loading = 'eager';
+    await Promise.all(images.map(img => img.decode()));
+    return images.map(img => ({
+      url:img.currentSrc,
+      width:img.naturalWidth,
+      fetchedOriginal:!!img.dataset.original &&
+        performance.getEntriesByName(new URL(img.dataset.original,location.href).href).length > 0,
+    }));
+  });
+  assert.equal(photos.length,7);
+  assert.equal(photos[0].url,photos.at(-1).url);
+  for (const photo of photos.slice(1,-1)) {
+    assert.ok(photo.url.startsWith(base + 'assets/thumbs/'));
+    assert.ok(photo.width > 0 && !photo.fetchedOriginal);
+  }
+});
 
 test('filter counts, dialog deep links, accessible Escape and browser navigation', async t => {
   const page = await pageFor(t);
@@ -115,6 +137,13 @@ test('mobile navigation, touch input, switch language and open a project directl
   await page.tap('#clear-pixels');
   await page.locator('[role=gridcell]').first().tap();
   assert.equal(await page.locator('[aria-selected=true]').count(),1);
+  await page.tap('[data-color="2"]');
+  await page.tap('#language');
+  await page.waitForSelector('html[lang="en"]');
+  assert.equal(new URL(page.url()).hash,'#lab');
+  assert.equal(new URL(page.url()).searchParams.has('face'),false);
+  assert.equal(await page.locator('[aria-selected=true]').count(),1);
+  assert.equal(await page.getAttribute('[data-color="2"]','aria-pressed'),'true');
   await page.goto(base + '?lang=en#workbench');
   await page.waitForSelector('dialog[open]');
   assert.equal(await page.textContent('#project-title'),'Tablet Workbench');

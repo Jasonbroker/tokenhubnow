@@ -27,7 +27,21 @@
   const isOn = (x, y) => Boolean(rows[y] & cellMask(x));
   const hex = (n, places) => n.toString(16).padStart(places, '0');
   const encode = () => color + rows.map(row => hex(row, 4)).join('');
-  const initial = new URL(location.href).searchParams.get('face');
+  // Carry the in-progress drawing across a language switch in this tab only.
+  // Putting it into a public URL is reserved for the explicit Share action.
+  const transferKey = 'tokenparty:language-drawing';
+  let initial = new URL(location.href).searchParams.get('face');
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(transferKey));
+    sessionStorage.removeItem(transferKey);
+    if (draft?.url === location.href) initial = draft.face;
+  } catch { /* The editor also works with storage disabled. */ }
+  $('#language').addEventListener('click', event => {
+    if (!heroCanvas || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try {
+      sessionStorage.setItem(transferKey, JSON.stringify({url:event.currentTarget.href,face:encode()}));
+    } catch { /* Allow navigation even if browser storage is unavailable. */ }
+  });
   const shared = /^[0-3][0-9a-f]{48}$/i.test(initial ?? '');
   if (shared) {
     color = Number(initial[0]);

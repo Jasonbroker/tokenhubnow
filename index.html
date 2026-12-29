@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="play.css">
   <link rel="stylesheet" href="print.css" media="print">
-  <script src="scripts/site.js" defer></script>
-  <script src="scripts/projects.js" defer></script>
+  <script src="scripts/site.js" defer fetchpriority="high"></script>
+  <script src="scripts/projects.js" defer fetchpriority="high"></script>
   <script src="scripts/pixels.js" defer></script>
 </head>
 <body id="top">
@@ -83,7 +83,7 @@
           <div class="device-wrap">
             <svg class="rays" viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M48 46 18 18M34 61l-26-3M64 33 59 7"/></svg>
             <a class="hero-device" data-open="toki" data-play href="https://tokenpartyhub.github.io/toki-site/?lang=zh#demo" aria-label="按一下试试，进入 Toki 影展示例" data-aria="Press me! Try the Toki film festival demo">
-              <img class="gadget" src="assets/toki-play.webp" width="1254" height="1254" alt="Toki 随身 AI 助手概念图，橙色按键与像素笑脸" data-alt="A Toki concept with an orange button and a pixel smile" fetchpriority="high">
+              <img class="gadget" src="assets/toki-play.webp" srcset="assets/thumbs/toki-play.webp 864w, assets/toki-play.webp 1254w" sizes="(max-width: 555px) 72vw, (max-width: 760px) 352px, (max-width: 1280px) 38vw, 484px" width="1254" height="1254" alt="Toki 随身 AI 助手概念图，橙色按键与像素笑脸" data-alt="A Toki concept with an orange button and a pixel smile" fetchpriority="high">
               <span class="press"></span>
               <span class="annotation" aria-hidden="true">
                 <svg viewBox="0 0 135 72"><path d="M129 53C100 71 65 64 64 44 63 27 85 22 86 37 88 61 25 45 7 9M5 28 6 7l20 4"/></svg>
@@ -109,7 +109,7 @@
       <div class="gallery">
         <article class="project" data-category="hardware">
           <a class="card" data-open="toki" href="https://tokenpartyhub.github.io/toki-site/?lang=zh">
-            <div class="photo toki"><img src="assets/projects/toki.jpg" width="1536" height="1024" alt="Toki 外观概念图" data-alt="Toki design concept"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
+            <div class="photo toki"><img src="assets/thumbs/toki.webp" data-original="assets/projects/toki.jpg" width="1152" height="768" loading="lazy" decoding="async" fetchpriority="low" alt="Toki 外观概念图" data-alt="Toki design concept"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
             <div class="card-title"><h3 data-en="Toki">Toki 托奇</h3><svg class="icon"><use href="#external"/></svg></div>
             <p data-en="Take a photo, say what needs doing and hand it to the AI back at your desk.">拍张照，说句话，把现场的事交给电脑上的 AI。</p>
           </a>
@@ -117,7 +117,7 @@
         </article>
         <article class="project" data-category="software">
           <a class="card" data-open="gateway" href="https://github.com/tokenpartyhub/TokenParty">
-            <div class="photo gateway"><div class="browser"><div class="window"><i></i><i></i><i></i></div><img src="assets/projects/gateway.png" width="1280" height="720" alt="TokenParty 网关用量界面，示例数据" data-alt="TokenParty usage dashboard with sample figures"></div><span class="tag" data-en="AI software">AI 软件</span></div>
+            <div class="photo gateway"><div class="browser"><div class="window"><i></i><i></i><i></i></div><img src="assets/thumbs/gateway.webp" data-original="assets/projects/gateway.png" width="1152" height="648" loading="lazy" decoding="async" fetchpriority="low" alt="TokenParty 网关用量界面，示例数据" data-alt="TokenParty usage dashboard with sample figures"></div><span class="tag" data-en="AI software">AI 软件</span></div>
             <div class="card-title"><h3 data-en="TokenParty Gateway">TokenParty 网关</h3><svg class="icon"><use href="#external"/></svg></div>
             <p data-en="Route requests across providers and see what each one costs.">接入多家模型，查清每笔请求的去向和花费。</p>
           </a>
@@ -125,7 +125,7 @@
         </article>
         <article class="project" data-category="hardware">
           <a class="card" data-open="pebble" href="https://tokenpartyhub.github.io/t3-pebble/?lang=zh">
-            <div class="photo pebble"><img src="assets/projects/pebble.jpg" width="1672" height="941" alt="T3 Pebble 桌面小屏概念图" data-alt="T3 Pebble desk display concept"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
+            <div class="photo pebble"><img src="assets/thumbs/pebble.webp" data-original="assets/projects/pebble.jpg" width="1152" height="648" loading="lazy" decoding="async" fetchpriority="low" alt="T3 Pebble 桌面小屏概念图" data-alt="T3 Pebble desk display concept"><span class="tag" data-en="AI hardware">AI 硬件</span></div>
             <div class="card-title"><h3>T3 Pebble</h3><svg class="icon"><use href="#external"/></svg></div>
             <p data-en="Know when your AI needs a decision without watching a terminal.">AI 什么时候在等你拍板？看一眼桌上的小屏就知道。</p>
           </a>
@@ -133,7 +133,7 @@
         </article>
         <article class="project" data-category="software">
           <a class="card" data-open="workbench" href="https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/workbench.md">
-            <div class="photo workbench"><div class="tablet"><img src="assets/projects/workbench.png" width="2560" height="1600" loading="lazy" alt="平板工作台在 vivo Pad 上的演示任务" data-alt="A demo task on a vivo Pad in Workbench mode"></div><span class="tag" data-en="AI software">AI 软件</span></div>
+            <div class="photo workbench"><div class="tablet"><img src="assets/thumbs/workbench.webp" data-original="assets/projects/workbench.png" width="1152" height="720" loading="lazy" decoding="async" fetchpriority="low" alt="平板工作台在 vivo Pad 上的演示任务" data-alt="A demo task on a vivo Pad in Workbench mode"></div><span class="tag" data-en="AI software">AI 软件</span></div>
             <div class="card-title"><h3 data-en="Tablet Workbench">平板工作台</h3><svg class="icon"><use href="#external"/></svg></div>
             <p data-en="Turn a spare tablet into a voice console for tasks across two Macs.">把闲置平板变成两台 Mac 的常亮看板，腾不出手也能接着聊。</p>
           </a>
@@ -141,7 +141,7 @@
         </article>
         <article class="project" data-category="mods">
           <a class="card" data-open="solis" href="https://jasonbroker.github.io/LBDZ-300w/">
-            <div class="photo solis"><img src="assets/projects/solis.webp" width="2000" height="1500" loading="lazy" alt="改造后的狼兵电子 PD300W 充电模块工作台实拍" data-alt="The modified LBDZ PD300W on a workbench"><span class="tag" data-en="Hardware mod">硬件改造</span></div>
+            <div class="photo solis"><img src="assets/thumbs/solis.webp" data-original="assets/projects/solis.webp" width="1152" height="864" loading="lazy" decoding="async" fetchpriority="low" alt="改造后的狼兵电子 PD300W 充电模块工作台实拍" data-alt="The modified LBDZ PD300W on a workbench"><span class="tag" data-en="Hardware mod">硬件改造</span></div>
             <div class="card-title"><h3>Solis 300W</h3><svg class="icon"><use href="#external"/></svg></div>
             <p data-en="A new case and a touchscreen that shows where the power goes on an LBDZ PD300W.">给狼兵电子 PD300W 充电宝做套新外壳，让每个端口的电量流向都看得见。</p>
           </a>
@@ -187,7 +187,7 @@
           </div>
           <div class="live-unit">
             <div class="preview-device">
-              <img src="assets/toki-play.webp" alt="" width="1254" height="1254" loading="lazy">
+              <img src="assets/toki-play.webp" srcset="assets/thumbs/toki-play.webp 864w, assets/toki-play.webp 1254w" sizes="(max-width: 555px) 72vw, (max-width: 760px) 352px, (max-width: 1280px) 38vw, 484px" alt="" width="1254" height="1254" loading="lazy">
               <div class="preview-face"><canvas width="320" height="240" id="pixels" role="img" aria-label="Toki 像素表情预览" data-aria="Your pixel design on Toki"></canvas></div>
             </div>
             <p class="monitor"><span class="led"></span> <span data-en="Live concept preview">实时概念预览</span></p>
@@ -219,7 +219,7 @@
     </section>
   </main>
   <footer class="on-paper paper-foot wrap">
-    <a class="qr" href="https://jasonbroker.github.io/tokenhubnow/"><img id="qr" src="assets/qr.svg" width="90" height="90" alt="QR"></a>
+    <a class="qr" href="https://jasonbroker.github.io/tokenhubnow/"><img id="qr" loading="lazy" src="assets/qr.svg" width="90" height="90" alt="QR"></a>
     <div>
       <strong data-en="Scan to try all five projects and draw a pixel face for Toki.">扫码试玩五件作品，也可以给 Toki 画个像素表情。</strong>
       <a class="qr" href="https://jasonbroker.github.io/tokenhubnow/">jasonbroker.github.io/tokenhubnow/</a>

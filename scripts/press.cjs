@@ -2,9 +2,31 @@
 
 // The social card and both A4 handouts reuse the real page, projects and links.
 const {launch, base, local, root} = require('../tests/browser.cjs');
-const {mkdir} = require('node:fs/promises');
+const {mkdir,writeFile} = require('node:fs/promises');
 const path = require('node:path');
 const file = name => path.join(root,name);
+
+// Use the original assets for print, and encode smaller previews for the web.
+// The hero and the studio share a responsive image so browsers can reuse it.
+async function previews(page) {
+  await mkdir(file('assets/thumbs'),{recursive:true});
+  for (const image of await page.locator('.gadget, .photo img').all()) {
+    const {name,data} = await image.evaluate(img => {
+      const hero = img.classList.contains('gadget');
+      const canvas = document.createElement('canvas');
+      canvas.width = hero ? 864 : Number(img.getAttribute('width'));
+      canvas.height = Math.round(canvas.width * img.naturalHeight / img.naturalWidth);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      return {
+        name: img.src.split('/').pop().replace(/\.\w+$/,'.webp'),
+        data: canvas.toDataURL('image/webp',hero ? 0.91 : 0.85).split(',')[1],
+      };
+    });
+    await writeFile(file('assets/thumbs/' + name),Buffer.from(data,'base64'));
+  }
+}
 
 async function publishAssets() {
   const browser = await launch('chromium');
@@ -17,11 +39,16 @@ async function publishAssets() {
       // clickable project URLs into unresolved PDF-internal destinations.
       await page.goto(base + '?print=1&lang=' + locale);
       await page.evaluate(async () => {
-        for (const img of document.images) img.loading = 'eager';
+        for (const img of document.images) {
+          img.removeAttribute('srcset');
+          if (img.dataset.original) img.src = img.dataset.original;
+          img.loading = 'eager';
+        }
         await document.fonts.ready;
         await Promise.all(Array.from(document.images, img => img.decode()));
       });
       if (locale === 'zh') {
+        await previews(page);
         const style = await page.addStyleTag({content:`
           .bar {height:112px}
           .masthead {border:0}
