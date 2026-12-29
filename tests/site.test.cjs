@@ -26,7 +26,8 @@ async function pageFor(t, suffix = '', options = {}) {
   });
   if (!process.env.LIVE) await local(page);
   await page.goto(base + suffix);
-  await page.evaluate(() => document.fonts.ready);
+  // Firefox does not resolve page-side promises with JavaScript disabled.
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready);
   return page;
 }
 
@@ -278,7 +279,8 @@ test('automated accessibility checks for home and project dialogs', async t => {
 
 test('project links and PDF remain available without scripts', async t => {
   const page = await pageFor(t, '', {javaScriptEnabled:false});
-  const links = await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+  const cards = await page.locator('.card').all();
+  const links = await Promise.all(cards.map(card => card.getAttribute('href')));
   assert.equal(links.length,5);
   assert.ok(links.every(href=>href.startsWith('https://') || href.endsWith('.md')));
   assert.ok(await page.locator('#download-folio').isVisible());

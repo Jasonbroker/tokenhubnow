@@ -22,7 +22,9 @@
 
 ## [给 Toki 画一张脸](https://jasonbroker.github.io/tokenhubnow/#lab)
 
-在 16 × 12 画板上拖动、点亮或擦除像素。可以导出透明 PNG、复制可继续编辑的链接，或下载 24 字节点阵的 C 头文件。图案与颜色编码在分享网址中，服务端无需保存草稿。
+试试给 [TokenParty 小机器人](https://jasonbroker.github.io/tokenhubnow/?face=0300c300c0c301ff83ffc73cef3cfdffbdc3bdffb1ff80660#lab) 改个表情。在 16 × 12 画板上拖动、点亮或擦除像素，Toki 的屏幕就会跟着变。
+
+可以导出透明 PNG、复制可继续编辑的链接，或下载 24 字节点阵的 C 头文件。图案与颜色编码在分享网址中，服务端无需保存草稿。
 
 导出文件中的 `toki_pixel(x, y)` 按从上到下、从左到右的顺序读取一个点。左上角为原点，横向高位在前。示例中的 `draw_pixel` 由自己的显示驱动提供。
 
