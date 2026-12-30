@@ -1,4 +1,6 @@
 /* Inside AI shares the portfolio palette and keeps code visible in either theme. */
+/* Reserve space while the lab script loads, without showing buttons that cannot respond. */
+html:not(.lab-ready) :is(.trace-lab,.inside-kit) .with-js {visibility:hidden}
 .hatch-intro {display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:6%;align-items:center;padding:clamp(52px,6.1vw,95px) 0}
 .hatch-intro h1 {font-size:clamp(54px,6.4vw,90px);letter-spacing:-.06em;margin:26px 0 19px}
 .hatch-line {font-size:clamp(22px,2.02vw,30px);font-weight:770;line-height:1.45;letter-spacing:-.035em;text-wrap:balance}

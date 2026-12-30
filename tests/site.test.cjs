@@ -847,6 +847,29 @@ test('Blog series have direct bilingual links and keep project demos separate fr
   }
 });
 
+test('Inside AI leaves the example readable until the first click can be handled', {skip:!!process.env.LIVE}, async t=>{
+  const page=await pageFor(t);
+  let release;
+  const hold=new Promise(resolve=>{release=resolve});
+  await page.route('**/scripts/inside.js',async route=>{
+    await hold;
+    await route.fallback();
+  });
+  try {
+    await page.goto(base+'inside/?lang=en#trace',{waitUntil:'commit'});
+    await page.locator('html.js').waitFor({state:'attached'});
+    assert.equal(await page.locator('.walk-panel:visible').count(),1);
+    assert.equal(await page.locator('.inside-kit [download]:visible').count(),1);
+    assert.equal(await page.locator('main .with-js:visible').count(),0);
+  } finally {
+    release();
+    await page.waitForLoadState('domcontentloaded');
+  }
+  await page.locator('.trace-lab:visible [data-stage="1"]').click();
+  assert.equal(await page.locator('.walk-panel:visible').getAttribute('data-panel'),'r-09-1');
+  assert.equal(new URL(page.url()).hash,'#trace-r-09-agent');
+});
+
 test('Inside AI traces an ID, separates tool errors from an empty trace and downloads the verified kit', async t=>{
   const page=await pageFor(t,'?lang=zh',{viewport:{width:1060,height:800}});
   await page.click('#nav a[data-tab="blog"]');

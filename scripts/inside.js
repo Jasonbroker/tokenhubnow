@@ -67,4 +67,5 @@
   });
   addEventListener('hashchange',readLink);
   readLink();
+  document.documentElement.classList.add('lab-ready');
 })();
