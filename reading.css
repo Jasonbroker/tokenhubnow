@@ -126,6 +126,8 @@
 .identity>span {width:82px;aspect-ratio:1;flex:none;display:grid;place-items:center;background:var(--highlight);border-radius:27px;color:var(--action);font:800 33px/1 Manrope,sans-serif;letter-spacing:-.07em;transform:rotate(-4deg)}
 .person>p,.team-projects p {font-size:17px;line-height:1.87;text-wrap:pretty;color:var(--secondary)}
 .identity p {font-size:15px;color:var(--secondary);margin-top:6px;line-height:1.6;text-wrap:balance}
+.creator-profiles {display:flex;flex-wrap:wrap;gap:4px 28px}
+.creator-profiles .text-link {min-height:44px}
 .team-projects>div+div {margin-top:33px;padding-top:34px;border-top:1px solid var(--line)}
 .team-projects p {margin:12px 0}
 .team-projects a {margin-right:16px}
@@ -179,6 +181,9 @@
   .identity {gap:15px}
   .identity>span {width:61px;border-radius:19px;font-size:26px}
   .identity p {font-size:13px}
+  .creator-profiles {column-gap:14px}
+  .creator-profiles .text-link {gap:4px}
+  .creator-profiles .icon {width:14px}
   .desk-photo {padding:10px 10px 13px}
   .desk-photo small {font-size:11px}
   .reading .text-link {font-size:14px}

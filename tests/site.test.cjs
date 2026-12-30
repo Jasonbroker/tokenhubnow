@@ -726,6 +726,12 @@ test('secondary pages fit both languages and keep the right content visible', as
           return [document.documentElement, ...document.querySelectorAll('.bar,.tools,.team-block,.cv,.identity,.resume-bar,.deck,.empty-notes,.writing-hero')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className || el.tagName);
         });
         assert.deepEqual(overflow,[],route+lang+' '+width);
+        if (route==='about/') {
+          const rows = await page.locator('.creator-profiles:visible a').evaluateAll(links=>
+            links.map(link=>Math.round(link.getBoundingClientRect().top)));
+          assert.equal(rows.length,2);
+          assert.equal(rows[0],rows[1],'GitHub and X should stay together at '+width+'px, '+lang);
+        }
       }
     }
   }

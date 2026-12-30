@@ -302,8 +302,10 @@ page('about','about',['关于我们 · TokenParty','About us · TokenParty'],[
       <p>${t('我喜欢把一个想法从屏幕一路做到手里。设计 Toki 时，手指怎么按下按键、电脑怎么收到一张照片、任务卡住时谁来提醒我，都是同一个产品问题。','I like following an idea from software all the way to something I can hold. With Toki that means thinking about the button under my thumb, how a photo reaches my Mac, and how I’ll know when the task needs my attention.')}</p>
       <div class="actions">
         <a class="button solid" href="${prefix}resume/">${t('查看我的简历','View my résumé')} ${icon('arrow')}</a>
-        <a class="text-link" href="${gh}" aria-label="GitHub @Jasonbroker">${icon('github')} @Jasonbroker ${icon('external')}</a>
-        <a class="text-link" href="https://x.com/${xHandle}" target="_blank" rel="me noopener">X · @${xHandle} ${icon('external')}</a>
+        <div class="creator-profiles">
+          <a class="text-link" href="${gh}" aria-label="GitHub @Jasonbroker">${icon('github')} @Jasonbroker ${icon('external')}</a>
+          <a class="text-link" href="https://x.com/${xHandle}" target="_blank" rel="me noopener">X · @${xHandle} ${icon('external')}</a>
+        </div>
       </div>
     </div>
   </section>
