@@ -461,10 +461,29 @@ test('project links and PDF remain available without scripts', async t => {
   assert.ok(await page.locator('#lab').isHidden());
 });
 
+test('the organization root and public sections advertise the same URLs to visitors and link previews', async t => {
+  const page = await pageFor(t, '', {javaScriptEnabled:false});
+  assert.equal(base, 'https://tokenpartyhub.github.io/');
+  for (const section of ['', 'inside/', 'ai/', 'about/', 'resume/']) {
+    const url = base + section;
+    if (section) await page.goto(url);
+    assert.equal(page.url(), url);
+    assert.equal(await page.getAttribute('link[rel="canonical"]','href'), url);
+    assert.equal(await page.getAttribute('meta[property="og:url"]','content'), url);
+    assert.ok((await page.getAttribute('meta[property="og:image"]','content')).startsWith(base + 'assets/'));
+    for (const [tag, lang] of [['zh-Hans','zh'], ['en','en']]) {
+      assert.equal(await page.getAttribute('link[hreflang="' + tag + '"]','href'), url + '?lang=' + lang);
+    }
+  }
+});
+
 test('language follows the main system preference, with explicit bilingual share URLs', async t => {
   for (const [locale,lang] of [['zh-TW','zh-CN'],['en-US','en'],['fr-CA','en']]) {
     const page = await pageFor(t,'',{locale});
     assert.equal(await page.getAttribute('html','lang'),lang);
+    const handoutLang = lang === 'en' ? 'en' : 'zh';
+    assert.equal(await page.getAttribute('.paper-foot a.qr','href'),base+'?lang='+handoutLang);
+    assert.equal(await page.getAttribute('#qr','src'),handoutLang==='en'?'assets/qr-en.svg':'assets/qr.svg');
     assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','inside','ai','about']);
     assert.equal(await page.locator('nav [href="#lab"]').count(),0);
     assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'projects');
@@ -488,6 +507,8 @@ test('language follows the main system preference, with explicit bilingual share
     assert.equal(await page.locator('.cv:visible h3').count(),5);
     assert.equal(await page.locator('a.resume-download:visible').getAttribute('href'),'../output/pdf/Jason-Zhou-Resume-'+manual+'.pdf');
     assert.equal(await page.locator('.cv:visible a[href="https://github.com/Jasonbroker"]').count(),1);
+    const portfolio = page.locator('.cv:visible a[href="' + base + '?lang=' + manual + '"]');
+    assert.equal(await portfolio.innerText(),new URL(base).host);
     assert.equal(await page.locator('.cv:visible a[href^="mailto:"], .cv:visible a[href^="tel:"]').count(),0);
     await page.click('#nav a[data-tab=projects]');
     await page.waitForSelector('.gallery');
