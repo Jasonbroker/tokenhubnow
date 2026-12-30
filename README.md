@@ -22,9 +22,11 @@ Try the [film festival demo](https://tokenpartyhub.github.io/?lang=en#toki) or [
 
 本站试玩使用预设数据，不调用付费模型、启用麦克风或连接设备。项目页分别标明实机观测、软件模拟和待验证的设计。工作台及 Pebble 是围绕 T3 Code 的非官方项目。PD300W 硬件来自狼兵电子，Solis 为非官方固件，联网桌充是交互原型。
 
-## [破壳实验室 · Inside AI](https://tokenpartyhub.github.io/inside/?lang=zh)
+## [Blog](https://tokenpartyhub.github.io/blog/?lang=zh) · [English](https://tokenpartyhub.github.io/blog/?lang=en)
 
-**从里面啄开，长出自己的工具。** 从一条日志里的 429 开始，看 Prompt 怎么规定边界，Agent 什么时候要追问，MCP 怎样取回记录。最后把排查方法做成能复用的 Skill。
+**Inside AI · 从里面啄开，长出自己的工具。** Blog 可以发布单篇和专题连载。进入专题目录后，按篇章顺序阅读。
+
+在[破壳实验室](https://tokenpartyhub.github.io/inside/?lang=zh)从一条日志里的 429 开始，看 Prompt 怎么规定边界，Agent 什么时候要追问，MCP 怎样取回记录。最后把排查方法做成能复用的 Skill。
 
 [跟一次查询](https://tokenpartyhub.github.io/inside/?lang=zh#trace-r-09-mcp) · [Trace a request in English](https://tokenpartyhub.github.io/inside/?lang=en#trace-r-10-mcp) · [下载实验包](https://tokenpartyhub.github.io/output/kits/inside-ai-429.zip) · [源码与运行说明](tools/gateway-429/)
 

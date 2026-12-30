@@ -50,11 +50,32 @@ async function insideCard(page) {
   await page.screenshot({path:file('assets/inside-share.png')});
 }
 
+async function blogCard(page) {
+  await page.goto(base+'blog/?lang=zh');
+  await page.locator('.blog-hero img:visible').evaluate(img=>img.decode());
+  await page.addStyleTag({content:`
+    .wrap {width:1060px}
+    .masthead {border:0}
+    .bar {height:120px}
+    .brand {font-size:32px}
+    .brand img {width:44px}
+    .masthead .tools,nav,.blog-hero ~ *,footer {display:none}
+    .blog-hero {height:480px;padding:0 0 60px;grid-template-columns:1fr 40%;gap:4%}
+    .blog-hero h1 {font-size:104px;margin:26px 0}
+    .blog-hero .deck {font-size:30px}
+    .blog-hero .eyebrow {font-size:19px}
+  `});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:file('assets/blog-share.png')});
+}
+
 async function publishAssets() {
   const browser = await launch('chromium');
   try {
     const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce',locale:'zh-CN',colorScheme:'light'});
     await local(page);
+    if (!process.argv.includes('--inside-only')) await blogCard(page);
+    if (process.argv.includes('--blog-only')) return;
     await insideCard(page);
     if (process.argv.includes('--inside-only')) return;
     await mkdir(file('output/pdf'),{recursive:true});

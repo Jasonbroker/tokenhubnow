@@ -36,7 +36,7 @@ function page(route, section, titles, descriptions, render) {
     .replace(' aria-current="page"','')
     .replace(`data-tab="${section}"`,`data-tab="${section}" aria-current="page"`)
     .replace('href="#projects"',`href="${prefix}#projects"`)
-    .replace(/href="(inside|ai|about|resume)\/"/g,`href="${prefix}$1/"`);
+    .replace(/href="(blog|ai|about|resume)\/"/g,`href="${prefix}$1/"`);
   // Cross-language anchors belong to a shared, visible wrapper. A hash must
   // never land on the hidden translation just because it appears first.
   const parts = Array.isArray(render) ? render : [[null,render]];
@@ -60,11 +60,11 @@ function page(route, section, titles, descriptions, render) {
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="zh-Hans" href="${url}?lang=zh">
   <link rel="alternate" hreflang="en" href="${url}?lang=en">
-  <meta property="og:type" content="${route.includes('/') ? 'article':'website'}">
-  <meta property="og:title" content="${escape(titles[0])} · ${escape(titles[1])}">
+  <meta property="og:type" content="${route.includes('/') && !route.startsWith('blog/series/') ? 'article':'website'}">
+  <meta property="og:title" content="${escape([...new Set(titles)].join(' · '))}">
   <meta property="og:description" content="${escape(descriptions[0])}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${base}assets/${section === 'inside' ? 'inside-share':'share'}.png">
+  <meta property="og:image" content="${base}assets/${route === 'inside' ? 'inside-share' : section === 'blog' ? 'blog-share' : 'share'}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -125,7 +125,12 @@ function readCollection(source,route) {
   });
   if (new Set(posts.map(p=>p.slug)).size !== posts.length) throw new Error('Duplicate essay URL');
 
-  const currentSlugs = new Set(posts.map(p=>p.slug));
+  if (route === 'blog' && posts.some(post=>post.slug === 'series')) throw new Error('Reserved Blog URL: series');
+  checkRemoved(route,new Set(posts.map(p=>p.slug)));
+  return posts;
+}
+
+function checkRemoved(route,currentSlugs) {
   const directory = path.join(root,route);
   if (fs.existsSync(directory)) {
     for (const entry of fs.readdirSync(directory,{withFileTypes:true})) {
@@ -136,10 +141,11 @@ function readCollection(source,route) {
       }
     }
   }
-  return posts;
 }
 const posts = readCollection('content/essays','ai');
-const labs = readCollection('content/inside','inside');
+const articles = readCollection('content/inside','blog');
+const {series,seriesNav,renderBlog} = require('./blog.cjs')(articles,JSON.parse(read('content/inside/series.json')),escape);
+checkRemoved('blog/series',new Set(series.map(group=>group.slug)));
 const labNames = ['破壳实验室','Inside AI'];
 const aiNames = ['AI 周暴','Zhou’s AI Takes'];
 const aiDescriptions = [
@@ -153,12 +159,13 @@ const stamp = (post,lang) => {
 };
 const marker = (label) => `<p class="eyebrow"><span class="led"></span> ${label}</p>`;
 
-function entries(posts,lang) {
+function entries(posts,lang,{chapters=false}={}) {
   if (!posts.length) return '';
   return `<div class="article-list">
-  ${posts.map(post=>`<a class="entry" href="${post.slug}/">
-    <span class="entry-no" aria-hidden="true">${post.number}</span>
+  ${posts.map(post=>`<a class="entry" href="${chapters?'../../':''}${post.slug}/">
+    <span class="entry-no" aria-hidden="true">${chapters?String(post.part).padStart(2,'0'):post.number}</span>
     <div>${stamp(post,lang)}
+      ${post.series?`<span class="chapter-name">${escape(post.series[lang])} · ${lang==='zh'?'第 '+post.part+' 篇':'Part '+post.part}</span>`:''}
       <h2>${escape(post[lang].title)}</h2>
       <p>${escape(post[lang].lead)}</p>
     </div>
@@ -197,10 +204,11 @@ function articlePages(route,names,posts,render) {
       const issue = encodeURIComponent(t('讨论 · ','Discussion · ') + article.title);
       return `<article class="wrap essay">
       <a class="back-link" href="../">${icon('arrow')} ${t(...names)}</a>
+      ${post.series?`<a class="chapter-index" href="../series/${post.series.slug}/">${escape(post.series[lang])} · ${post.part} / ${post.series.posts.length}</a>`:''}
       <header>
         ${stamp(post,lang)}
         <h1>${escape(article.title)}</h1>
-        <p class="byline">${route==='ai' ? t('周正昌 Jason Zhou · 观点纯手搓','Jason Zhou · Personal essay') : t('周正昌 Jason Zhou · 代码拆解','Jason Zhou · Code walkthrough')}</p>
+        <p class="byline">${route==='ai' ? t('周正昌 Jason Zhou · 观点纯手搓','Jason Zhou · Personal essay') : t('周正昌 Jason Zhou','Jason Zhou')}</p>
       </header>
       <div class="prose">
         <p class="opening">${escape(article.lead)}</p>
@@ -215,12 +223,13 @@ function articlePages(route,names,posts,render) {
         <a class="text-link" href="${repo}/issues/new?title=${issue}" target="_blank" rel="noopener">${t('在 GitHub 公开讨论','Discuss on GitHub')} ${icon('external')}</a>
         <a class="text-link" href="${repo}/blob/main/${article.file}">${t('查看原文','Source')} .md ${icon('external')}</a>
       </div>
-      ${next !== post ? `<a class="next-essay" href="../${next.slug}/"><small>${t('下一篇','Read next')}</small><strong>${escape(next[lang].title)} ${icon('arrow')}</strong></a>` : ''}
+      ${route === 'blog' ? seriesNav(post,lang,t) : next !== post ? `<a class="next-essay" href="../${next.slug}/"><small>${t('下一篇','Read next')}</small><strong>${escape(next[lang].title)} ${icon('arrow')}</strong></a>` : ''}
     </article>`;
     });
   });
 }
 articlePages('ai',aiNames,posts,body=>md.render(body));
+renderBlog({page,icon,marker,entries});
 
 const team = [
   ['TokenParty · AI 硬件','TokenParty · AI hardware',
@@ -309,11 +318,11 @@ async function buildLab() {
   const {renderTechnical} = await import('./technical-markdown.mjs');
   const insidePage = require('./inside-page.cjs');
   const protocol = read('tools/gateway-429/protocol.md');
-  page('inside','inside',labNames.map(name=>name+' · TokenParty'),[
+  page('inside','blog',labNames.map(name=>name+' · TokenParty'),[
     '从代码里拆解 Prompt、Agent 和 MCP，用一次 429 排查把读懂的做法做成可复用的 Skill。',
     'Follow an AI request from prompt to tool call. Inspect working code, run a local MCP example and take home a reusable skill.',
-  ],insidePage({icon,marker,escape,repo,entries,labs,labNames,renderTechnical,protocol}));
-  articlePages('inside',labNames,labs,renderTechnical);
+  ],insidePage({icon,marker,escape,repo,labNames,renderTechnical,protocol}));
+  articlePages('blog',['Blog','Blog'],articles,renderTechnical);
   console.log(`${check ? 'Checked':'Rendered'} ${outputFiles.length} bilingual pages: ${outputFiles.join(' ')}`);
 }
 buildLab().catch(error => {

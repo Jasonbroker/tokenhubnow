@@ -20,7 +20,7 @@ function fixture(t) {
   };
   const read = file => fs.readFileSync(loc(file),'utf8');
   fs.symlinkSync(path.join(real,'node_modules'),loc('node_modules'),'junction');
-  for (const name of ['index.html','scripts/content.cjs','scripts/inside-page.cjs','tools/gateway-429/server.py',
+  for (const name of ['index.html','scripts/content.cjs','scripts/blog.cjs','scripts/inside-page.cjs','tools/gateway-429/server.py',
     'scripts/technical-markdown.mjs','tools/gateway-429/protocol.md',
     'tools/gateway-429/traces.json','content/resume/zh.md','content/resume/en.md']) {
     write(name,fs.readFileSync(path.join(real,name),'utf8'));
@@ -35,7 +35,16 @@ function fixture(t) {
   }
   manifest([]);
   write('content/inside/published.json','[]');
-  return {read,write,run,sample,manifest,loc};
+  const series = groups=>write('content/inside/series.json',JSON.stringify(groups));
+  series([]);
+  const blog = ids=>{
+    write('content/inside/published.json',JSON.stringify(ids));
+    for (const id of ids) for (const lang of ['zh','en']) {
+      write('content/inside/'+id+'.'+lang+'.md',
+        '<!-- 2001-02-03 | Example | - -->\n# '+lang+' '+id+'\n\nTest fixture\n\n```js\nconst n = 0;\n```\n');
+    }
+  };
+  return {read,write,run,sample,manifest,loc,series,blog};
 }
 
 test('the empty publication list has no articles, and raw drafts cannot slip into the public tree', t => {
@@ -43,32 +52,84 @@ test('the empty publication list has no articles, and raw drafts cannot slip int
   assert.equal(f.run().status,0);
   assert.match(f.read('ai/index.html'),/观点纯手搓/);
   assert.doesNotMatch(f.read('ai/index.html'),/class="entry"/);
+  const blog = f.read('blog/index.html');
+  assert.match(blog,/Inside AI<em>/);
+  assert.match(blog,/暂无已发布的文章/);
+  assert.doesNotMatch(blog,/class="entry"|class="series-list"|href="series\//);
+  assert.match(blog,/href="\.\.\/inside\/#trace"/);
+  assert.match(blog,/href="\.\.\/inside\/#kit"/);
   f.sample('zh');
   assert.match(f.run().stderr,/Unlisted Markdown/);
   assert.equal(fs.existsSync(f.loc('ai/render-test/index.html')),false);
 });
 
-test('a technical series has its own index, source links and byline, independent of opinions',t=>{
+test('standalone Blog posts have source links and stay independent of opinions and the lab',t=>{
   const f = fixture(t);
-  const pages=['01-source','02-flow'];
-  f.write('content/inside/published.json',JSON.stringify(pages));
-  for (const name of pages) {
-    for (const language of ['zh','en']) {
-      f.write('content/inside/'+name+'.'+language+'.md',
-        '<!-- 2001-02-03 | Example | - -->\n# '+language+' '+name+'\n\nTest fixture\n\n```js\nconst n = 0;\n```\n');
-    }
-  }
+  f.blog(['01-source','02-flow']);
   assert.equal(f.run().status,0);
-  assert.match(f.read('inside/index.html'),/href="source\/"/);
-  const detail=f.read('inside/source/index.html');
-  assert.match(detail,/href="\.\.\/flow\/"/);
+  assert.match(f.read('blog/index.html'),/href="source\/"/);
+  assert.doesNotMatch(f.read('inside/index.html'),/01-source|class="entry"/);
+  const detail=f.read('blog/source/index.html');
+  assert.doesNotMatch(detail,/chapter-nav|chapter-index/);
   assert.match(detail,/content\/inside\/01-source.en.md/);
   assert.match(detail,/class="language-js"/);
-  assert.match(detail,/data-tab="inside" aria-current="page"/);
+  assert.match(detail,/data-tab="blog" aria-current="page"/);
   assert.doesNotMatch(detail,/观点纯手搓/);
   assert.doesNotMatch(f.read('ai/index.html'),/01-source|class="entry"/);
   f.write('content/inside/03-never-publish.zh.md','Unlisted');
   assert.match(f.run().stderr,/Unlisted Markdown/);
+});
+
+test('series order is independent of the Blog feed, with bounded navigation in both languages',t=>{
+  const f=fixture(t);
+  f.blog(['03-third','02-other','01-first','04-middle','05-single']);
+  f.series([
+    {slug:'demo',zh:'甲 & 乙',en:'A < B',posts:['01-first','04-middle','03-third']},
+    {slug:'second',zh:'另一个',en:'Other',posts:['02-other']},
+  ]);
+  assert.equal(f.run().status,0);
+  assert.equal(f.run('--check').status,0);
+  const feed=f.read('blog/index.html');
+  assert.match(feed,/href="series\/demo\/"/);
+  assert.match(feed,/href="series\/second\/"/);
+  assert.ok(feed.indexOf('href="third/"')<feed.indexOf('href="first/"'));
+  const index=f.read('blog/series/demo/index.html');
+  assert.match(index,/甲 &amp; 乙/);
+  assert.match(index,/A &lt; B/);
+  assert.match(index,/og:type" content="website"/);
+  assert.match(index,/href="\.\.\/\.\.\/\.\.\/blog\/" data-tab="blog" aria-current="page"/);
+  assert.deepEqual([...index.matchAll(/class="entry" href="\.\.\/\.\.\/(\w+)\/"/g)].map(m=>m[1]),
+    ['first','middle','third','first','middle','third']);
+  const first=f.read('blog/first/index.html'),middle=f.read('blog/middle/index.html'),last=f.read('blog/third/index.html');
+  assert.match(middle,/href="\.\.\/series\/demo\/">甲 &amp; 乙 · 2 \/ 3/);
+  assert.match(middle,/href="\.\.\/series\/demo\/">A &lt; B · 2 \/ 3/);
+  assert.match(middle,/rel="prev" href="\.\.\/first\/"/);
+  assert.match(middle,/rel="next" href="\.\.\/third\/"/);
+  assert.doesNotMatch(first,/rel="prev"/);
+  assert.doesNotMatch(last,/rel="next"/);
+  assert.doesNotMatch(f.read('blog/other/index.html'),/rel="prev"|rel="next"/);
+  assert.doesNotMatch(f.read('blog/single/index.html'),/chapter-nav|chapter-index/);
+  assert.doesNotMatch(f.read('ai/index.html'),/series\/demo|03-third/);
+  f.series([]);
+  assert.match(f.run('--check').stderr,/Unlisted generated article/);
+});
+
+test('a series cannot publish unlisted, repeated or ambiguously named entries',t=>{
+  const f=fixture(t);
+  f.blog(['01-first']);
+  const valid={slug:'start',zh:'甲',en:'One',posts:['01-first']};
+  for(const [spec,pattern] of [
+    [{slug:'../private'},/series URL/],[{en:'  '},/bilingual/],[{posts:[]},/published chapters/],
+    [{posts:['02-secret']},/Unpublished Blog chapter/],[{posts:['01-first','01-first']},/Duplicate Blog chapter/],
+  ]){
+    f.series([{...valid,...spec}]);
+    assert.match(f.run().stderr,pattern);
+  }
+  f.series([valid,valid]);
+  assert.match(f.run().stderr,/duplicate Blog series URL/);
+  f.series([valid,{...valid,slug:'again'}]);
+  assert.match(f.run().stderr,/Duplicate Blog chapter/);
+  assert.equal(fs.existsSync(f.loc('blog/index.html')),false);
 });
 
 test('technical Markdown renders self-contained diagrams and keeps the source copyable', t=>{
@@ -83,7 +144,7 @@ test('technical Markdown renders self-contained diagrams and keeps the source co
   }
   assert.equal(f.run().status,0);
   assert.equal(f.run('--check').status,0);
-  const html=f.read('inside/diagram/index.html');
+  const html=f.read('blog/diagram/index.html');
   assert.match(html,/alt="A &amp; B"/);
   assert.match(html,/if x &lt; 3:\n    print/);
   assert.match(html,/data-copy-code/);

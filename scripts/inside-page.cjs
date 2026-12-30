@@ -7,9 +7,8 @@ const code = readFileSync(join(__dirname,'../tools/gateway-429/server.py'),'utf8
 const tool = code.match(/@demo\.tool\([^]*?(?=\n\n\nif __name__)/)?.[0];
 if (!tool) throw new Error('Update the Inside AI excerpt for the new tool definition.');
 
-// Only the lab is built in. Authored walkthroughs use the independent set of
-// bilingual Markdown files in content/inside and its own publication list.
-module.exports = ({icon,marker,escape,repo,entries,labs,labNames,renderTechnical,protocol}) => {
+// Keep the original interactive lab and its shared anchors outside the Blog feed.
+module.exports = ({icon,marker,escape,repo,labNames,renderTechnical,protocol}) => {
   const source = repo+'/tree/main/tools/gateway-429';
   const phases = ['Prompt','Agent','MCP','Skill'];
   const cases = ['r-09','r-10','missing'];
@@ -161,7 +160,6 @@ module.exports = ({icon,marker,escape,repo,entries,labs,labNames,renderTechnical
       </details>
     </section>`],
     [null,(lang,t,prefix)=>`<section class="wrap next-labs">
-      ${labs.length?`<h2>${t('代码拆解','Code walkthroughs')}</h2>${entries(labs,lang)}`:''}
       ${marker('03 / OPEN QUESTIONS')}
       <h2>${t('接下来，想拆什么？','What should we trace next?')}</h2>
       <p>${t('从公开代码、文档和能复现的行为出发。读到的、测到的、推测的，分开写。','Each study will distinguish published code, reproducible behavior and hypotheses.')}</p>

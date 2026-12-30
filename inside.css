@@ -50,8 +50,6 @@
 .kit-list .icon {width:17px;height:17px}
 .kit-list strong .icon {color:var(--action);width:21px;height:21px}
 .next-labs {padding-bottom:clamp(68px,9vw,126px)}
-.next-labs .article-list {margin-bottom:62px}
-.next-labs .entry h2 {font-size:clamp(22px,2vw,31px);margin:10px 0}
 .topic-rows {margin-top:30px}
 .topic-rows>div {border-top:1px solid var(--line);padding:14px 0}
 .topic-rows b {min-width:138px;font-size:17px}

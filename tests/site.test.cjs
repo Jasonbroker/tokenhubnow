@@ -464,7 +464,7 @@ test('project links and PDF remain available without scripts', async t => {
 test('the organization root and public sections advertise the same URLs to visitors and link previews', async t => {
   const page = await pageFor(t, '', {javaScriptEnabled:false});
   assert.equal(base, 'https://tokenpartyhub.github.io/');
-  for (const section of ['', 'inside/', 'ai/', 'about/', 'resume/']) {
+  for (const section of ['', 'blog/', 'inside/', 'ai/', 'about/', 'resume/']) {
     const url = base + section;
     if (section) await page.goto(url);
     assert.equal(page.url(), url);
@@ -484,7 +484,8 @@ test('language follows the main system preference, with explicit bilingual share
     const handoutLang = lang === 'en' ? 'en' : 'zh';
     assert.equal(await page.getAttribute('.paper-foot a.qr','href'),base+'?lang='+handoutLang);
     assert.equal(await page.getAttribute('#qr','src'),handoutLang==='en'?'assets/qr-en.svg':'assets/qr.svg');
-    assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','inside','ai','about']);
+    assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','blog','ai','about']);
+    assert.equal(await page.locator('#nav a[data-tab="blog"]').innerText(),'Blog');
     assert.equal(await page.locator('nav [href="#lab"]').count(),0);
     assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'projects');
     await page.click('#nav [data-tab=ai]');
@@ -675,7 +676,7 @@ test('secondary pages fit both languages and keep the right content visible', as
   const page = await pageFor(t);
   const widths = [320,375,390,480,555,600,700,760,761,800,900,1000,1121,1290,1600];
   for (const lang of ['zh','en']) {
-    for (const route of ['ai/','about/','resume/','inside/']) {
+    for (const route of ['ai/','about/','resume/','inside/','blog/']) {
       await page.goto(base+route+'?lang='+lang);
       await page.waitForSelector('[data-locale='+lang+']:visible');
       assert.equal(await page.locator('main h1:visible').count(),1);
@@ -692,7 +693,8 @@ test('secondary pages fit both languages and keep the right content visible', as
           return Math.abs(top-offset)<3;
         });
       }
-      assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),route==='resume/'?'about':route.slice(0,-1));
+      const section = {'resume/':'about','inside/':'blog'}[route] || route.slice(0,-1);
+      assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),section);
       await page.evaluate(()=>document.fonts.ready);
       for (const width of widths) {
         await page.setViewportSize({width,height:800});
@@ -709,7 +711,7 @@ test('secondary pages fit both languages and keep the right content visible', as
 test('dark mode, secondary pages and diagrams pass automated accessibility checks', async t => {
   const page = await pageFor(t,'',{colorScheme:'dark'});
   for(const lang of ['zh','en']) {
-    for(const route of ['ai/','about/','resume/','inside/','']) {
+    for(const route of ['ai/','about/','resume/','inside/','blog/','']) {
       const target = base + route +'?lang='+lang;
       await page.goto(target);
       if (route==='inside/') {
@@ -734,10 +736,34 @@ test('dark mode, secondary pages and diagrams pass automated accessibility check
   }
 });
 
+test('Blog keeps Inside AI as its theme, routes to the lab and only lists published work',async t=>{
+  const page=await pageFor(t,'blog/?lang=en',{viewport:{width:375,height:760},colorScheme:'dark'});
+  const manifest=async file=>JSON.parse(await fs.readFile(path.join(__dirname,'../content/inside/'+file+'.json'),'utf8'));
+  const articles=await manifest('published'),series=await manifest('series');
+  for(const lang of ['en','zh']){
+    const current=page.locator('.blog-index:visible');
+    await current.waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('lang'),lang);
+    assert.equal(await current.locator('h1').textContent(),'Inside AI.');
+    assert.equal(await page.locator('#nav a[aria-current]').textContent(),'Blog');
+    assert.equal(await current.locator('.entry').count(),articles.length);
+    assert.equal(await current.locator('.series-list a').count(),series.length);
+    assert.equal(await current.locator('.blog-tools a').last().getAttribute('href'),base+'inside/?lang='+lang+'#kit');
+    if(lang==='en') await page.click('#language');
+  }
+  await page.click('.mobile-menu');
+  await page.click('#nav [data-tab=ai]');
+  await page.waitForSelector('.notes-index:visible');
+  assert.equal(page.url(),base+'ai/?lang=zh');
+});
+
 test('Inside AI traces an ID, separates tool errors from an empty trace and downloads the verified kit', async t=>{
   const page=await pageFor(t,'?lang=zh',{viewport:{width:1060,height:800}});
-  await page.click('#nav a[data-tab="inside"]');
+  await page.click('#nav a[data-tab="blog"]');
+  await page.click('.blog-tools:visible a[href$="#trace"]');
   await page.waitForSelector('.trace-lab:visible');
+  assert.equal(page.url(),base+'inside/?lang=zh#trace');
+  assert.equal(await page.locator('#nav [aria-current]').textContent(),'Blog');
   const panel=page.locator('.walk-panel:visible');
   const stage=async i=>page.click('.trace-lab:visible [data-stage="'+i+'"]');
   const sample=async id=>page.click('.trace-lab:visible [data-scenario="'+id+'"]');
