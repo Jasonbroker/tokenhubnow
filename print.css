@@ -8,7 +8,12 @@ html:has(dialog[open]) {overflow:visible}
 .maker {font-weight:650;font-size:14px}
 .hero-inner {min-height:0;grid-template-columns:62% 38%;height:70mm;padding:0}
 .intro {padding-bottom:5px}
-h1,:lang(en) h1 {font-size:49px;line-height:1.12;letter-spacing:-.025em}
+/* Paint each line in reading order. Text strokes produce duplicate PDF runs. */
+.motto {font-size:64px;isolation:isolate}
+.motto:lang(en) {font-size:50px}
+.ai-mark {outline:0}
+.motto-line>span,.life-question>span,.intro .lead {position:relative}
+.life-question,.ai-mark>span {-webkit-text-stroke:0}
 .lead,:lang(en) .lead {font-size:14px;line-height:1.65;max-width:97%;margin:16px 0 0}
 .device-wrap {width:87%;margin:0}
 .rays {width:14%}

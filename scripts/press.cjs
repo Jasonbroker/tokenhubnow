@@ -86,10 +86,11 @@ async function publishAssets() {
           .device-wrap {width:88%;margin-top:-35px}
           .brand {font-size:34px}
           .brand img {width:46px}
-          h1 {font-size:102px}
+          .motto {font-size:90px}
         `});
         const intro = await page.locator('.lead').textContent();
         await page.locator('.lead').evaluate(el => el.textContent = 'AI 软件与硬件作品集　/　周正昌 Jason Zhou');
+        await page.evaluate(()=>document.fonts.ready);
         await page.screenshot({path:file('assets/share.png')});
         await style.evaluate(el => el.remove());
         await page.locator('.lead').evaluate((el,text) => el.textContent=text,intro);

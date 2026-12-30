@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f8f5">
   <meta name="description" content="周正昌 Jason Zhou 的 TokenParty 作品集。试玩 Toki 随身助手、T3 Pebble、TokenParty 模型网关、平板工作台和 PD300W 超级充电器，给 Toki 画一张能带走的像素表情。" data-content-en="Explore Jason Zhou’s AI tools and hardware projects, read Zhou’s AI Takes and view his engineering résumé.">
-  <title data-en="TokenParty · Taking AI off-screen | Jason Zhou">TokenParty · 把 AI 玩到屏幕之外 | 周正昌 Jason Zhou</title>
+  <title data-en="TokenParty · We love to play with AI. | Jason Zhou">TokenParty · 我们超AI玩，你想活出怎样的人生？ | 周正昌 Jason Zhou</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://jasonbroker.github.io/tokenhubnow/">
   <link rel="alternate" hreflang="zh-Hans" href="https://jasonbroker.github.io/tokenhubnow/?lang=zh">
   <link rel="alternate" hreflang="en" href="https://jasonbroker.github.io/tokenhubnow/?lang=en">
-  <meta property="og:title" content="TokenParty · AI software &amp; hardware by Jason Zhou 周正昌">
+  <meta property="og:title" content="TokenParty · 我们超AI玩，你想活出怎样的人生？">
   <meta property="og:description" content="试玩五个 AI 软硬件项目，跟着一条请求读懂系统架构。Try five interactive demos and trace what happens inside each system.">
   <meta property="og:url" content="https://jasonbroker.github.io/tokenhubnow/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jasonbroker.github.io/tokenhubnow/assets/share.png">
-  <meta property="og:image:alt" content="TokenParty 的 Toki 随身助手概念设计，米白机身，橙色按键和像素笑脸">
+  <meta property="og:image:alt" content="我们超AI玩，你想活出怎样的人生？手写标语旁是有橙色按键和像素笑脸的 Toki 随身助手。">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/display-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/longcang.woff2" as="font" type="font/woff2" crossorigin>
   <script src="scripts/display.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="play.css">
@@ -90,7 +91,10 @@
       <div class="wrap hero-inner">
         <div class="intro">
           <p class="eyebrow"><span class="led"></span> INDEPENDENT MAKER LAB</p>
-          <h1 id="hero-title"><span data-en="Taking AI">把 AI 玩到</span><br><span class="accent-line"><span data-en="off-screen">屏幕之外</span><svg viewBox="0 0 332 17" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C79 1 230 2 327 9M58 15C131 8 213 7 297 9"/></svg></span><span class="stop" data-en=".">。</span></h1>
+          <h1 class="motto" id="hero-title" aria-label="我们超AI玩，你想活出怎样的人生？" data-aria="We love to play with AI. What kind of life do you want to live?">
+            <span class="motto-line"><span class="motto-start" data-en="We love to ">我们超</span><span data-en="play with "></span><button type="button" class="ai-mark" aria-label="AI" disabled><span>AI</span><svg viewBox="0 0 7 6" aria-hidden="true"><path id="pixel-heart" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1Z"/></svg></button><span data-en="">玩</span><span class="motto-comma" data-en=".">，</span></span>
+            <span class="life-question"><span data-en="What kind of ">你想活出怎样的</span><span class="life-word"><span data-en="life">人生</span><svg aria-hidden="true" viewBox="0 0 118 16" preserveAspectRatio="none"><path pathLength="1" d="M3 9Q44 0 114 5Q61 7 26 14"/></svg></span><span data-en=" do you want to live?">？</span></span>
+          </h1>
           <p class="lead" data-en="We’re TokenParty. We build pocket AI, a small screen for big decisions and a gateway that keeps tabs on every model call.">我们是 TokenParty，写软件，也造硬件。我们把 AI 装进口袋、摆上桌面，还给每次模型调用算笔明白账。</p>
           <div class="actions">
             <a class="button solid" href="#projects"><span data-en="Explore projects">探索作品</span><svg class="icon"><use href="#down"/></svg></a>
@@ -103,6 +107,7 @@
             <a class="hero-device" data-open="toki" data-play href="https://tokenpartyhub.github.io/toki-site/?lang=zh#demo" aria-label="按一下试试，进入 Toki 影展示例" data-aria="Press me! Try the Toki film festival demo">
               <img class="gadget" src="assets/toki-play.webp" srcset="assets/thumbs/toki-play.webp 864w, assets/toki-play.webp 1254w" sizes="(max-width: 555px) 72vw, (max-width: 760px) 352px, (max-width: 1280px) 38vw, 484px" width="1254" height="1254" alt="Toki 随身 AI 助手概念图，橙色按键与像素笑脸" data-alt="A Toki concept with an orange button and a pixel smile" fetchpriority="high">
               <span class="press"></span>
+              <span class="preview-face love-face" aria-hidden="true"><svg viewBox="0 0 7 6"><use href="#pixel-heart"/></svg></span>
               <span class="annotation" aria-hidden="true">
                 <svg viewBox="0 0 135 72"><path d="M129 53C100 71 65 64 64 44 63 27 85 22 86 37 88 61 25 45 7 9M5 28 6 7l20 4"/></svg>
                 <span data-en="Press me!">按一下试试</span>

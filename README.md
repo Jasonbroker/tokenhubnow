@@ -1,6 +1,6 @@
-[![TokenParty · 把 AI 玩到屏幕之外 · 周正昌 Jason Zhou](assets/share.png)](https://jasonbroker.github.io/tokenhubnow/)
+[![TokenParty · 我们超AI玩，你想活出怎样的人生？ · 周正昌 Jason Zhou](assets/share.png)](https://jasonbroker.github.io/tokenhubnow/)
 
-# TokenParty · 把 AI 玩到屏幕之外
+# TokenParty · 我们超AI玩，你想活出怎样的人生？
 
 **[中文作品集](https://jasonbroker.github.io/tokenhubnow/?lang=zh)　/　[Interactive portfolio](https://jasonbroker.github.io/tokenhubnow/?lang=en)　/　[项目简历](https://jasonbroker.github.io/tokenhubnow/resume/?lang=zh)　/　[Résumé](https://jasonbroker.github.io/tokenhubnow/resume/?lang=en)**
 

@@ -85,13 +85,45 @@ nav a:hover::after {left:0;width:100%}
 .hero {position:relative;isolation:isolate;overflow:hidden}
 .hero::before {content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#c7c8bf .95px,transparent 1.1px);background-position:center;background-size:20px 20px;mask-image:radial-gradient(ellipse 44% 80% at 73% 46%,#000 0%,#0009 55%,transparent 94%)}
 .hero-inner {display:grid;grid-template-columns:48% 52%;align-items:center;min-height:clamp(546px,41.6vw,650px);padding:clamp(48px,4.6vw,74px) 0}
-.intro {position:relative;z-index:1;min-width:0}
+.intro {position:relative;z-index:1;min-width:0;container-type:inline-size}
 .intro .eyebrow {margin-bottom:25px;color:#494a46;letter-spacing:.105em}
-h1 {font-size:clamp(74px,6.65vw,101px);line-height:1.1;letter-spacing:-.03em}
-h1>span {white-space:nowrap}
-h1 .stop {color:var(--accent);margin-left:.015em}
-.accent-line {position:relative;isolation:isolate;display:inline-block}
-.accent-line svg {position:absolute;z-index:-1;left:1%;bottom:-.075em;width:98%;height:.17em;stroke:var(--accent);fill:none;stroke-width:5;stroke-linecap:round}
+/* A typeset statement followed by a handwritten question. */
+.motto {font-size:min(7vw,104px);font-size:min(17cqi,104px);letter-spacing:-.024em;line-height:1.14;font-weight:850}
+.motto-line,.life-question {display:block;white-space:nowrap}
+.motto svg {-webkit-user-select:none;user-select:none}
+.motto-comma {display:inline-block;width:.48em;margin-left:-.095em;overflow:clip;vertical-align:bottom}
+.ai-mark {position:relative;display:inline-block;vertical-align:baseline;line-height:inherit;width:1.27em;margin:0 .07em 0 .05em;letter-spacing:-.06em;color:#f15014;border-radius:.15em}
+.ai-mark,.ai-mark>span {-webkit-user-select:text;user-select:text}
+.ai-mark:disabled {opacity:1;-webkit-text-fill-color:currentColor}
+.ai-mark>span {display:inline-block;width:100%;font:800 1.18em/.93 Manrope,system-ui,sans-serif;letter-spacing:-.02em;transform:rotate(-4deg) skewX(-9deg);-webkit-text-stroke:.022em}
+.ai-mark svg {position:absolute;top:-.26em;right:-.035em;width:.31em;fill:currentColor;transform:rotate(10deg)}
+.ai-mark:lang(zh)::after {content:"爱";position:absolute;inset:0;opacity:0;transform:scale(.7) rotate(8deg)}
+.ai-mark>span,.ai-mark svg,.ai-mark::after {transition:transform .26s cubic-bezier(.2,.7,.3,1.4),opacity .16s}
+.hero-device .love-face {display:none;z-index:1;pointer-events:none}
+.love-face svg {width:80%;fill:#ff721e;filter:drop-shadow(0 0 6px #ff540a99)}
+.life-question {width:fit-content;margin-top:.34em;font:400 .56em/1.27 Hand,"Kaiti SC",KaiTi,var(--body);letter-spacing:-.03em;transform:rotate(-1.7deg);-webkit-text-stroke:.014em}
+.life-word {position:relative}
+.life-word svg {position:absolute;bottom:-.23em;left:-4%;width:108%;height:.27em;fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+.motto:lang(en) {font-size:min(6vw,87px);font-size:min(14.8cqi,87px);font-weight:800;line-height:1.04;letter-spacing:-.044em;word-spacing:.045em}
+:lang(en) .motto-start {display:block}
+:lang(en) .motto-comma {color:var(--accent);margin-left:-.12em;width:auto;vertical-align:baseline}
+:lang(en) .ai-mark {margin-left:0;margin-right:0;width:1.17em}
+:lang(en) .ai-mark>span {font-size:1.07em;line-height:.93}
+:lang(en) .ai-mark svg {top:-.22em;right:-.1em;width:.29em}
+.life-question:lang(en) {font-size:.4em;margin-top:.68em;letter-spacing:-.008em;word-spacing:0}
+:lang(en) .life-word svg {bottom:-.11em}
+@media screen {
+  [data-theme="dark"] .ai-mark {color:var(--accent)}
+  .ai-mark:is(:hover,:focus-visible) svg {transform:translateY(-12%) rotate(-6deg) scale(1.12)}
+  .love .ai-mark svg {transform:translateY(-25%) rotate(-10deg) scale(1.25)}
+  .love .ai-mark:lang(zh)>span {transform:scale(.75) rotate(-9deg);opacity:0}
+  .love .ai-mark:lang(zh)::after {transform:scale(1.1) rotate(-4deg);opacity:1}
+  .love .love-face {display:grid}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .life-word path {stroke-dasharray:1;animation:sign-life .7s cubic-bezier(.6,0,.35,1) .17s backwards}
+  @keyframes sign-life {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
 .lead {max-width:27em;color:var(--secondary);font-size:clamp(16px,1.29vw,19px);line-height:1.82;margin-top:30px;font-weight:400;text-wrap:balance}
 .intro .actions {margin-top:32px}
 .intro .button {min-width:151px}
@@ -110,7 +142,6 @@ h1 .stop {color:var(--accent);margin-left:.015em}
 .device-wrap:has(a:hover) .rays {transform:translate(-9%,-10%) rotate(-5deg)}
 .hero-device:hover .press,.hero-device:focus-visible .press {box-shadow:0 0 0 6px #ff703336,0 0 0 13px #ff703319}
 .hero-device:active .gadget {transform:translateY(3px) scale(.99);filter:drop-shadow(2px 4px 2px #452a1224)}
-:lang(en) h1 {font-size:clamp(65px,6.7vw,98px);letter-spacing:-.06em;line-height:1.04}
 :lang(en) .lead {max-width:25em;line-height:1.65}
 
 /* Project shelf */
@@ -234,7 +265,6 @@ h3 {font-size:clamp(21px,1.75vw,26px);line-height:1.35;letter-spacing:-.035em;fo
   .brand img {width:32px}
   .tools {gap:17px}
   .hero-inner {min-height:475px}
-  h1,:lang(en) h1 {font-size:7.45vw}
   .intro .eyebrow {font-size:11px;margin-bottom:19px}
   .lead {font-size:15px;margin-top:24px;max-width:96%}
   .intro .actions {gap:10px;margin-top:26px}
@@ -276,14 +306,10 @@ h3 {font-size:clamp(21px,1.75vw,26px);line-height:1.35;letter-spacing:-.035em;fo
   .hero-inner {grid-template-columns:1fr;gap:24px;padding:48px 0 29px}
   .intro {text-align:center}
   .intro .eyebrow,.intro .actions {justify-content:center}
-  .intro .eyebrow {margin-bottom:18px}
-  h1,:lang(en) h1 {font-size:clamp(57px,12.8vw,77px);line-height:1.12}
-  h1 {text-indent:.2em}
-  h1 .stop {display:inline-block;width:.62em;text-indent:0}
-  h1>span:first-child {margin-right:.25em}
-  :lang(en) h1 .stop {width:auto}
-  :lang(en) h1 {text-indent:0}
-  :lang(en) h1>span:first-child {margin:0}
+  .intro .eyebrow {margin-bottom:clamp(27px,6.6vw,35px)}
+  .motto {font-size:min(15vw,84px)}
+  .motto:lang(en) {font-size:min(13.2vw,74px)}
+  .life-question {margin-inline:auto}
   .lead {font-size:16px;text-align:center;max-width:25em;margin:24px auto 0;line-height:1.75;text-wrap:balance}
   .intro .actions {margin-top:24px;gap:12px}
   .intro .button {padding-inline:22px;min-height:47px}
@@ -350,7 +376,6 @@ h3 {font-size:clamp(21px,1.75vw,26px);line-height:1.35;letter-spacing:-.035em;fo
 @media(max-width:390px){
   :root {--gutter:5vw}
   .tools {gap:7px}
-  h1,:lang(en) h1 {font-size:14.5vw}
   .lead {font-size:14px}
   .intro .button {font-size:13px;padding-inline:16px;min-height:45px}
   .filters button {font-size:13px;padding-inline:2.7vw}

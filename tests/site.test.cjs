@@ -52,6 +52,43 @@ test('the gallery and studio load their previews without fetching the full proje
   }
 });
 
+test('the bilingual headline sends Toki a temporary heart without modifying a shared pixel drawing', async t => {
+  const suffix = '?lang=zh&face=1ffff' + '0'.repeat(44);
+  const page = await pageFor(t, suffix, {viewport:{width:375,height:770},hasTouch:true,colorScheme:'dark'});
+  const mark = page.locator('.ai-mark');
+  const heart = page.locator('.love-face');
+  const face = () => page.locator('.hero-device canvas').evaluate(el=>el.toDataURL());
+  const selectedTitle = () => page.locator('#hero-title').evaluate(el=>{
+    const selection = getSelection();
+    selection.selectAllChildren(el);
+    const text = selection.toString().trim().replace(/\s+/g,' ');
+    selection.removeAllRanges();
+    return text;
+  });
+  const before = await face();
+  const title = '我们超AI玩，你想活出怎样的人生？';
+  assert.equal(await page.getByRole('heading',{level:1,name:title,exact:true}).count(),1);
+  assert.equal((await selectedTitle()).replace(/\s/g,''),title);
+  assert.ok(await heart.isHidden());
+  await mark.tap();
+  assert.ok(await heart.isVisible());
+  assert.equal(await mark.evaluate(el=>getComputedStyle(el,'::after').content),'"爱"');
+  assert.equal(await mark.evaluate(el=>getComputedStyle(el,'::after').opacity),'1');
+  assert.equal(await page.locator('.motto').evaluate(el=>el.getAnimations({subtree:true}).length),0);
+  await heart.waitFor({state:'hidden'});
+  assert.equal(await face(),before);
+  assert.equal(await page.locator('[aria-selected=true]').count(),16);
+  assert.equal(page.url(),base+suffix);
+  await page.click('#language');
+  const english = 'We love to play with AI. What kind of life do you want to live?';
+  await page.getByRole('heading',{level:1,name:english,exact:true}).waitFor();
+  assert.equal(await selectedTitle(),english);
+  await mark.press('Enter');
+  assert.ok(await heart.isVisible());
+  assert.equal(await mark.locator('span').evaluate(el=>getComputedStyle(el).opacity),'1');
+  assert.equal(await face(),before);
+});
+
 test('filter counts, dialog deep links, accessible Escape and browser navigation', async t => {
   const page = await pageFor(t);
   const visible = page.locator('.project:visible');
@@ -379,7 +416,7 @@ test('both languages fit narrow phones, tablets and desktops without horizontal 
         if (document.documentElement.scrollWidth > innerWidth) issues.push('page');
         for (const el of document.querySelectorAll('.intro h1, .actions, .filters, .section-bar, .export-row, .editor, .card-title, .evidence, .edit-row, .annotation span')) {
           const rect = el.getBoundingClientRect();
-          if (rect.left < -1 || rect.right > innerWidth+1 || (el.scrollWidth > el.clientWidth+2 && !el.matches('.intro h1'))) issues.push(el.className || el.tagName);
+          if (rect.left < -1 || rect.right > innerWidth+1 || el.scrollWidth > el.clientWidth+2) issues.push(el.className || el.tagName);
         }
         return issues;
       });

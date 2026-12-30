@@ -7,6 +7,17 @@
   const canvas = $('#pixels');
   const undo = $('#undo-pixels');
   const clear = $('#clear-pixels');
+  const hero = $('.hero');
+  const mark = $('.ai-mark');
+  // Show the pun without changing the studio's pixels, undo stack or share URL.
+  let heartTimer;
+  mark.disabled = false;
+  mark.setAttribute('aria-description', t('把 AI 读成「爱」，送托奇一颗像素心', 'Send Toki a pixel heart'));
+  mark.addEventListener('click', () => {
+    clearTimeout(heartTimer);
+    hero.classList.add('love');
+    heartTimer = setTimeout(() => hero.classList.remove('love'), 1700);
+  });
   const palettes = ['#ff681d', '#4cdbc3', '#69b7ff', '#ff8eb9'];
   const width = 16, height = 12;
   // Each 16-bit row is read left to right, most significant bit first.
@@ -66,7 +77,7 @@
   function preview(onHero) {
     paint(canvas.getContext('2d'), 20, 2);
     if (onHero && !heroCanvas) {
-      const cover = $('.preview-face').cloneNode(false);
+      const cover = $('.preview-device .preview-face').cloneNode(false);
       heroCanvas = document.createElement('canvas');
       heroCanvas.width = canvas.width;
       heroCanvas.height = canvas.height;
