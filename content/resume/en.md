@@ -28,10 +28,10 @@ I build tools for developers working across models and devices. My projects make
 - Built a read-only monitor for pending tasks. Kept question text and replies out of its 42-byte UDP alert packet. [Alert protocol](https://jasonbroker.github.io/tokenhubnow/?lang=en#pebble-trace-alert)
 - Simulated stale-question checks for an optional reply panel and published a parametric enclosure for the touchscreen prototype. [CAD source](https://github.com/tokenpartyhub/t3-pebble/blob/main/case/pebble.py)
 
-### [PD300W Super Charger](https://github.com/Jasonbroker/solis-300w) · Solis / LVGL / RGB565
+### [PD300W Super Charger](https://github.com/tokenpartyhub/solis-300w) · Solis / LVGL / RGB565
 
 - Built a 480 × 320 touchscreen dashboard for the LBDZ PD300W to distinguish power at three USB ports from net battery power.
-- Released independent firmware v0.3.0 with per-port energy history and charging diagnostics after offline regression tests. [Interactive dashboard](https://jasonbroker.github.io/tokenhubnow/?lang=en#solis)
+- Released Solis v0.3.0 with per-port energy history and charging diagnostics after offline regression tests. [Product demo](https://tokenpartyhub.github.io/solis-300w/?lang=en)
 
 ## Technical skills
 

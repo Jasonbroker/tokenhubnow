@@ -28,10 +28,10 @@
 - 开发只读监视器，筛出等待人回答的任务。42 字节的 UDP 提醒包只传计数、提醒序号和临时编号，不传问题正文或答案。[提醒协议](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-alert)
 - 用模拟测试检查可选答题面板对过期问题的处理，为触屏原型设计并公开参数化外壳模型。[外壳源码](https://github.com/tokenpartyhub/t3-pebble/blob/main/case/pebble.py)
 
-### [PD300W 超级充电器](https://github.com/Jasonbroker/solis-300w) · Solis / LVGL / RGB565
+### [PD300W 超级充电器](https://github.com/tokenpartyhub/solis-300w) · Solis / LVGL / RGB565
 
 - 围绕狼兵电子 PD300W 模块开发 480 × 320 触控仪表盘，分别呈现三路 USB 功率和电池净功率。
-- 完成非官方固件的离线回归测试，发布 v0.3.0，支持分端口充放电记录与停充排查。[仪表盘演示](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis)
+- 完成非官方固件的离线回归测试，发布 v0.3.0，支持分端口充放电记录与停充排查。[产品与演示](https://tokenpartyhub.github.io/solis-300w/?lang=zh)
 
 ## 技术与验证
 

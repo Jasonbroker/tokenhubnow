@@ -10,7 +10,7 @@ GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 J
 - [首屏设置](../scripts/display.js)读取浏览器首选语言。中文变体使用简体中文，其他语言使用英语。显式的 `?lang=zh` 与 `?lang=en` 优先，[跨页导航](../scripts/site.js)保留选择。主题跟随系统，手动选浅色或深色时保存到本机，选回系统会清除覆盖。
 - [项目故事和试玩](../scripts/projects.js)保留 `#toki`、`#gateway`、`#pebble`、`#workbench`、`#solis` 五个分享入口。PD300W 也接受 `#pd300w`。卡片用浏览器历史记录管理弹窗。弹窗内部切换架构视图时替换当前地址，关闭后回到项目列表。
 - [组件图](../scripts/architecture.js)由三个节点和一条附加路径组成，说明模块分工和回程或观测路径。[消息时序](../scripts/traces.js)使用参与方、发送方和接收方下标绘图。每条消息绑定说明，所有场景附验证范围及来源。分享地址如 `#gateway-architecture`、`#gateway-trace-budget`。更改标识时检查公开简历、PDF、README 和旧链接。
-- [PD300W 桌充原型](../scripts/charger.js)使用预设数值。`#pd300w-desk` 是联网构想，不采集设备信息。实机、仿真、设计和未来验证在文案中分别标注。
+- [PD300W 桌充原型](../scripts/charger.js)使用预设数值。`#pd300w-desk` 是联网构想，不采集设备信息。产品页、安装资料、演示和固件统一在 [TokenParty 的 Solis 仓库](https://github.com/tokenpartyhub/solis-300w)维护。[产品首页](https://tokenpartyhub.github.io/solis-300w/)支持 `?lang=zh` 和 `?lang=en`。实机、仿真、设计和未来验证在文案中分别标注。
 - [Toki 短片](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-film)在用户按播放键后加载。支持两种格式时，默认高清版持续缓冲 8 秒会尝试一次流畅版，并保留播放位置。手动选高清后会保留选择。加载失败时可以重试或下载。字幕、海报和视频都在本站。离开短片释放媒体请求。硬件与语音细节维护在 [Toki 网站仓库](https://github.com/tokenpartyhub/toki-site/blob/main/engineering.html)。
 - [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时通过 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
 

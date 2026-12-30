@@ -590,6 +590,31 @@ test('a phone visitor opening an engineering link can return to the start of the
   }
 });
 
+test('PD300W has one TokenParty hardware entry, product site, source and backlog', async t => {
+  const page = await pageFor(t);
+  const product = 'https://tokenpartyhub.github.io/solis-300w/';
+  const repo = 'https://github.com/tokenpartyhub/solis-300w';
+  for (const lang of ['zh','en']) {
+    const landing = product + '?lang=' + lang;
+    await page.goto(base + '?lang=' + lang + '#solis');
+    assert.equal(await page.locator('.project[data-category=hardware] a[data-open=solis]').count(), 1);
+    assert.equal(await page.locator('.shortcuts a[href="' + landing + '"]').count(), 1);
+    const links = await page.locator('.resources a').evaluateAll(nodes => nodes.map(a => a.href));
+    assert.deepEqual(links, [
+      landing, product + 'feature/' + (lang === 'en' ? '?view=meter-home-en' : ''),
+      product + 'firmware.html#pack', repo, repo + '/issues/2',
+    ]);
+    await page.goto(base + 'about/?lang=' + lang);
+    const groups = page.locator('.team-projects:visible > div');
+    const projects = await groups.first().locator('a').evaluateAll(nodes => nodes.map(a => a.hash));
+    assert.deepEqual(projects, ['#toki','#pebble','#solis']);
+    assert.deepEqual(await groups.last().locator('a').evaluateAll(nodes => nodes.map(a => a.hash)), ['#workbench']);
+    await page.goto(base + 'resume/?lang=' + lang);
+    const résumé = page.locator('.cv:visible');
+    for (const url of [repo,landing]) assert.equal(await résumé.locator('a[href="' + url + '"]').count(), 1);
+  }
+});
+
 test('desk mode compares power, estimates energy and expires stale indicators with no device calls', async t => {
   const page = await pageFor(t,'?lang=zh#pd300w-desk',{viewport:{width:320,height:740},colorScheme:'dark'});
   const calls = [];

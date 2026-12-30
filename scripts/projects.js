@@ -6,6 +6,7 @@
   const pages = 'https://tokenpartyhub.github.io/';
   const personal = 'https://github.com/Jasonbroker/';
   const lang = english ? 'en' : 'zh';
+  const pd300 = pages + 'solis-300w/';
   const projectData = {
     toki: {
       experiment: t('同一个现场任务，分别用手机和 Toki 交代。哪种方式更快拿到可用的第一稿？',
@@ -83,14 +84,16 @@
         'Your laptop, phone and camera are plugged in. You leave in ten minutes and the laptop is charging slowly. Did the drop start when the camera was connected?'),
       pain: t('一个总瓦数看不出各口在做什么。等功率恢复，刚才那次降速的线索也容易消失。',
         'A single wattage hides what each port is doing. When power recovers, the clue to a slowdown can disappear.'),
-      decision: t('为狼兵电子 PD300W 开发非官方 Solis 固件。屏上端口和机身插口一一对应，流向、每轮用电和停充前的读数可以分开查。切到桌充模式，只记录端口。',
-        'Solis is independent firmware for the LBDZ PD300W. The screen mirrors the physical ports, separates power flow from energy history and preserves interruption readings. Desk mode logs ports only.'),
+      decision: t('我们为狼兵电子 PD300W 开发了非官方开源固件 Solis。屏上端口和机身插口一一对应，流向、每轮用电和停充前的读数可以分开查。切到桌充模式，只记录端口。',
+        'We built Solis, unofficial open-source firmware for the LBDZ PD300W. The screen mirrors the physical ports, separates power flow from energy history and preserves interruption readings. Desk mode logs ports only.'),
       proof: t('Solis v0.3.0 已发布，经过离线回归，满载仍待实测。AI 桌充是概念演示，ESP32-C3 为选配，目前用于蓝牙连接。联网分析尚未接入固件。',
         'Solis v0.3.0 passed offline regression tests. Full-load tests remain pending. The optional ESP32-C3 currently supports Bluetooth. The AI desk features are concepts, with no Wi-Fi analysis in the release.'),
       links: [
-        [t('完整仪表盘', 'Full dashboard'), 'https://jasonbroker.github.io/LBDZ-300w/feature/'],
-        [t('桌充模式', 'Desk mode guide'), 'https://jasonbroker.github.io/LBDZ-300w/firmware.html#pack'],
-        [t('固件源码', 'Firmware source'), personal + 'solis-300w'],
+        [t('产品主页', 'Product site'), pd300 + '?lang=' + lang],
+        [t('完整仪表盘', 'Full dashboard'), pd300 + 'feature/' + (english ? '?view=meter-home-en' : '')],
+        [t('桌充模式', 'Desk mode guide'), pd300 + 'firmware.html#pack'],
+        [t('固件源码', 'Firmware source'), org + 'solis-300w'],
+        [t('需求池', 'Backlog'), org + 'solis-300w/issues/2'],
       ],
     },
   };
@@ -434,7 +437,7 @@
         <p><strong>${t('痛点','The friction')}</strong>${data.pain}</p>
         <div class="shortcuts">
           <a href="#${id}-architecture" data-jump>${t('看架构图','Architecture')}${icon('down')}</a>
-          ${id === 'solis' ? `<a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
+          ${id === 'solis' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('产品主页','Product site')}${icon('external')}</a><a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
           ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a><a href="#lab">${t('像素工坊','Pixel studio')}${icon('gamepad')}</a>` : ''}
         </div>
       </div>

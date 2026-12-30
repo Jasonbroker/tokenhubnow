@@ -8,7 +8,7 @@
 - [T3 Pebble 概念图](https://github.com/tokenpartyhub/t3-pebble/blob/4c9f5d94a891ee4675d29039982da66cff2aa8b1/docs/images/oak.jpg)仅用于项目展示。[硬件模型与授权](https://github.com/tokenpartyhub/t3-pebble/tree/main/case)见原项目。
 - [TokenParty 网关界面](https://github.com/tokenpartyhub/TokenParty/blob/93f5f897d0d63919e5b44a2012ea51325b101d52/docs/img/overview.png)中的示例金额和用量不代表业务数据。[项目声明](NOTICE-TokenParty.txt)
 - [工作台模式截图](workbench.md)为 Android 实机上的本地演示。T3 Code 是 T3 Tools 的产品。本站、工作台模式及 T3 Pebble 均为非官方独立项目。[上游源码](https://github.com/pingdotgg/t3code) · [上游声明](NOTICE-T3.txt)
-- [Solis 实拍与仪表盘](https://github.com/Jasonbroker/LBDZ-300w/tree/3adae45aa2daae3177436e7cab3fd4640d60e92b/docs)展示 PD300W 超级充电器。硬件来自狼兵电子，Solis 是非官方固件。桌充 AI 联动为本作品集的交互构想。[项目声明](NOTICE-LBDZ-300w.txt)
+- [Solis 实拍与仪表盘](https://github.com/tokenpartyhub/solis-300w/tree/3adae45aa2daae3177436e7cab3fd4640d60e92b/docs)展示 PD300W 超级充电器。硬件来自狼兵电子，Solis 是非官方固件。桌充 AI 联动为本作品集的交互构想。[项目声明](NOTICE-LBDZ-300w.txt)
 - 本站自托管的 [Manrope](../assets/fonts/manrope-OFL.txt)、[Noto Sans SC](../assets/fonts/notosanssc-OFL.txt) 和 [Long Cang](../assets/fonts/longcang-OFL.txt) 来自 Google Fonts，保留 SIL Open Font License。标题与手写标注使用字形子集。
 
 ## 首屏概念图

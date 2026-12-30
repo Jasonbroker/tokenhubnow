@@ -135,7 +135,7 @@ const projectTraces = (() => {
         tab:t('功率口径','Power readings'),
         title:t('输入 100 W，输出 83 W，电池在充 17 W 吗？','100 W in, 83 W out. Is the battery getting 17 W?'),
         status:t('储能模式 · LVGL 模拟器样例','Battery mode · LVGL simulator example'),
-        source:'https://jasonbroker.github.io/LBDZ-300w/feature/?view=use-live',
+        source:'https://tokenpartyhub.github.io/solis-300w/feature/?view=use-live' + (english ? '-en' : ''),
         lanes:[t('端口','Ports'),'Solis',t('电池','Battery'),t('触屏','Display')],
         events:[
           [0,1,t('C2 输入 100 W','C2 · 100 W in'),t('外部端口分别按方向统计。这里 C2 是输入，正向给系统供电。','External ports are grouped by power direction. In this example C2 supplies 100 W to the system.')],
@@ -148,7 +148,7 @@ const projectTraces = (() => {
         tab:t('断网降级','Link loss'),
         title:t('桌充断网，哪些功能应该留下？','What should stay available offline?'),
         status:t('联网概念 · 尚未接入发布固件','Wi-Fi concept · Not part of released firmware'),
-        source:'https://jasonbroker.github.io/LBDZ-300w/firmware.html#pack',
+        source:'https://tokenpartyhub.github.io/solis-300w/firmware.html#pack',
         lanes:[t('端口','Ports'),'Solis','ESP32-C3','Mac'],
         events:[
           [0,1,t('本机采样','Read locally'),t('已发布的桌充模式在本机显示在用端口数并记录各口用电。网络无需参与电源控制与保护。','Released desk mode shows the active port count and tracks usage locally. Power control and protection stay on the device.')],

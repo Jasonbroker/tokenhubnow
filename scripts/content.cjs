@@ -223,19 +223,20 @@ function articlePages(route,names,posts,render) {
 articlePages('ai',aiNames,posts,body=>md.render(body));
 
 const team = [
-  ['Toki + T3 Pebble','随身设备与桌面终端','Pocket and desk devices',
-    '用 Toki 采集现场照片和语音，用 Pebble 探索怎样在桌边接住 AI 的问题。硬件迭代同时记录外壳设计、模拟结果和实机测试。',
-    'Toki captures photos and voice in the field. Pebble explores how to answer an agent from the corner of your desk. We share enclosure designs, simulations and hardware test notes.',
-    'pebble'],
-  ['TokenParty Gateway','模型与开发工具','Models and developer tools',
+  ['TokenParty · AI 硬件','TokenParty · AI hardware',
+    '用 Toki 拍下现场，说清任务。T3 Pebble 在桌边提醒你 AI 正等着回答。PD300W 超级充电器用 Solis 固件记录每个端口的功率变化，我们正在试验怎样帮人看懂一次降速。',
+    'Toki captures a photo and a spoken request. T3 Pebble signals when an AI needs your input. Our Solis firmware tracks each port on the PD300W Super Charger. We’re prototyping ways to explain a slowdown.',
+    ['toki','pebble','solis']],
+  ['模型与开发工具','Models and developer tools',
     '让多个开发工具共用一套模型入口。请求为什么走这条线路、重试了几次、花了多少钱，都能回到调用记录里查。',
     'One self-hosted gateway serves multiple tools. Request traces show which provider handled a call, where it retried and how much it cost.',
-    'gateway'],
-  ['Jason’s workshop','个人实验','Independent experiments',
-    '我还把一块闲置平板改成了两台 Mac 的工作台，为 PD300W 超级充电器开发了 Solis 固件和触控界面。这两项都是个人的非官方作品。',
-    'I also turned a spare tablet into a workbench for two Macs and built Solis firmware for the PD300W Super Charger. Both are independent, unofficial projects.',
-    'workbench'],
+    ['gateway']],
+  ['个人实验','Independent project',
+    '我把一块闲置平板变成两台 Mac 共用的工作台。两边的 AI 同时提问时，选中原会话，就能把回答送回正确的电脑。',
+    'I turned a spare tablet into a workbench for two Macs. When both agents need a decision, I can select a conversation and send my reply back to the right machine.',
+    ['workbench']],
 ];
+const teamNames = {toki:'Toki 托奇',pebble:'T3 Pebble',solis:'PD300W 超级充电器',gateway:'TokenParty 网关',workbench:'平板工作台'};
 page('about','about',['关于我们 · TokenParty','About us · TokenParty'],[
   '认识 TokenParty 与创作者周正昌，了解从模型网关到 AI 硬件的项目，查看中英文项目简历。',
   'Meet Jason Zhou and explore the software and hardware work behind TokenParty. Read his engineering résumé in English or Chinese.',
@@ -269,12 +270,11 @@ page('about','about',['关于我们 · TokenParty','About us · TokenParty'],[
   </section>
   <section class="team-block">
     <div>${marker('02 / PROJECTS')}<h2>${t('项目与分工','What we build')}</h2></div>
-    <div class="team-projects">${team.map(([tag,zh,en,bodyZh,bodyEn,key])=>`
+    <div class="team-projects">${team.map(([zh,en,bodyZh,bodyEn,keys])=>`
       <div>
         <h3>${t(zh,en)}</h3>
         <p>${t(bodyZh,bodyEn)}</p>
-        <a class="text-link" href="${prefix}#${key}">${key==='workbench' ? t('平板工作台','Tablet Workbench') : key==='pebble' ? 'T3 Pebble' : tag} ${icon('arrow')}</a>
-        ${key!=='gateway'?`<a class="text-link" href="${prefix}#${key==='pebble'?'toki':'solis'}">${key==='pebble'?'Toki':t('PD300W 超级充电器','PD300W Super Charger')} ${icon('arrow')}</a>`:''}
+        ${keys.map(key=>`<a class="text-link" href="${prefix}#${key}">${t(teamNames[key],projects[key])} ${icon('arrow')}</a>`).join('')}
       </div>`).join('')}
     </div>
   </section>

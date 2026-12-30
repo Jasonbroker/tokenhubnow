@@ -6,7 +6,7 @@
 
 我是 [周正昌 Jason Zhou](https://github.com/Jasonbroker)。在 [TokenParty](https://github.com/tokenpartyhub)，我们关心 AI 开始干活以后，人怎么跟它配合。问题藏在另一台电脑里怎么办？现场说的「这个位置」到底指哪儿？模型调用失败了，换个供应商管用吗？
 
-这里也有我的两件个人实验，分别把平板变成多机工作台，把桌面充电器变成看得懂的电力仪表。每件作品都有一个可以动手试的场景、一张组件图和两条能逐步查看的消息时序。
+TokenParty 的三件 AI 硬件各管一件事。Toki 把现场带给 AI，T3 Pebble 提醒人回来拍板，[PD300W 超级充电器](https://tokenpartyhub.github.io/solis-300w/?lang=zh)把桌面上每个接口的功率变化记录下来。我还把闲置平板做成了两台 Mac 共用的工作台。每件作品都有一个可以动手试的场景、一张组件图和两条能逐步查看的消息时序。
 
 Try the [film festival demo](https://jasonbroker.github.io/tokenhubnow/?lang=en#toki) or [follow two kinds of HTTP 429](https://jasonbroker.github.io/tokenhubnow/?lang=en#gateway-trace-budget) through the gateway. Each project links to test notes or source code. The demos run locally with sample data.
 
@@ -18,7 +18,7 @@ Try the [film festival demo](https://jasonbroker.github.io/tokenhubnow/?lang=en#
 | [TokenParty 网关](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway) · AI 软件 | 模型调用返回 429，该换线路还是查预算？把调用前的预算检查和供应商的失败重试分开记录。 | [上游限流](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-failover) · [本地拦截](https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-budget) · [源码与测试](https://github.com/tokenpartyhub/TokenParty) |
 | [T3 Pebble](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble) · AI 硬件 | 人以为 AI 还在跑，AI 却在等人。桌面小屏用匿名计数提醒，完整面板另走独立通道。 | [匿名提醒](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-alert) · [过期问题](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-stale) · [硬件进度](https://github.com/tokenpartyhub/t3-pebble) |
 | [平板工作台](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench) · AI 软件 | 两台 Mac 都在等回答。说完「选第二个」又切换会话，迟到的语音结果会被丢弃。 | [组件图](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench-architecture) · [切换时序](https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench-trace-switch) · [实机截图与测试范围](docs/workbench.md) |
-| [PD300W 超级充电器](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis) · AI 硬件探索 | 一边充一边用，电池实际充进多少？分别展示端口流向和电池端读数，再按时间回看停充事件。 | [读数来源](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis-trace-flow) · [AI 桌充构想](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pd300w-desk) · [Solis 固件](https://github.com/Jasonbroker/solis-300w) |
+| [PD300W 超级充电器](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis) · AI 硬件 | 一边充一边用，电池实际充进多少？分别展示端口流向和电池端读数，再按时间回看停充事件。 | [读数来源](https://jasonbroker.github.io/tokenhubnow/?lang=zh#solis-trace-flow) · [AI 桌充构想](https://jasonbroker.github.io/tokenhubnow/?lang=zh#pd300w-desk) · [产品与演示](https://tokenpartyhub.github.io/solis-300w/?lang=zh) · [Solis 固件](https://github.com/tokenpartyhub/solis-300w) |
 
 本站试玩使用预设数据，不调用付费模型、启用麦克风或连接设备。项目页分别标明实机观测、软件模拟和待验证的设计。工作台及 Pebble 是围绕 T3 Code 的非官方项目。PD300W 硬件来自狼兵电子，Solis 为非官方固件，联网桌充是交互原型。
 
