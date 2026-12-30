@@ -5,6 +5,7 @@
   const org = 'https://github.com/tokenpartyhub/';
   const pages = 'https://tokenpartyhub.github.io/';
   const lang = english ? 'en' : 'zh';
+  const tokiRepo = org + 'toki';
   const pd300 = pages + 'solis-300w/';
   const projectData = {
     toki: {
@@ -21,6 +22,7 @@
       links: [
         [t('硬件与语音技术', 'Hardware & speech'), pages + 'toki-site/engineering.html?lang=' + lang],
         [t('产品主页', 'Product site'), pages + 'toki-site/?lang=' + lang],
+        [t('固件与 Mac 端源码', 'Firmware & Mac code'), tokiRepo],
         [t('演示源码', 'Demo source'), org + 'toki-site'],
         [t('实测记录', 'Test log'), org + 'toki-site/blob/main/TESTS.md'],
       ],
@@ -437,7 +439,9 @@
         <div class="shortcuts">
           <a href="#${id}-architecture" data-jump>${t('看架构图','Architecture')}${icon('down')}</a>
           ${id === 'solis' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('产品主页','Product site')}${icon('external')}</a><a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
-          ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a><a href="#lab">${t('像素工坊','Pixel studio')}${icon('gamepad')}</a>` : ''}
+          ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a>
+            <a href="${tokiRepo}" target="_blank" rel="noopener">${t('项目源码','Source code')}${icon('external')}</a>
+            <a href="#lab">${t('像素工坊','Pixel studio')}${icon('gamepad')}</a>` : ''}
         </div>
       </div>
       <section class="demo" data-name="${id}" aria-label="${t('互动示例', 'Interactive example')}">

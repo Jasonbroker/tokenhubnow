@@ -14,7 +14,7 @@ Try the [film festival demo](https://tokenpartyhub.github.io/?lang=en#toki) or [
 
 | 作品 | 遇到的问题与解决办法 | 从架构追到实测 |
 | --- | --- | --- |
-| [Toki 托奇](https://tokenpartyhub.github.io/?lang=zh#toki) · AI 硬件 | 影展开场临时换人，电脑前的助手看不到现场。把一张照片和一句话合进同一条记录，供助手读取。 | [概念短片](https://tokenpartyhub.github.io/?lang=zh#toki-film) · [采集时序](https://tokenpartyhub.github.io/?lang=zh#toki-trace-capture) · [硬件、语音与实测](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh) |
+| [Toki 托奇](https://tokenpartyhub.github.io/?lang=zh#toki) · AI 硬件 | 影展开场临时换人，电脑前的助手看不到现场。把一张照片和一句话合进同一条记录，供助手读取。 | [概念短片](https://tokenpartyhub.github.io/?lang=zh#toki-film) · [采集时序](https://tokenpartyhub.github.io/?lang=zh#toki-trace-capture) · [硬件、语音与实测](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh) · [固件与 Mac 端源码](https://github.com/tokenpartyhub/toki) |
 | [TokenParty 网关](https://tokenpartyhub.github.io/?lang=zh#gateway) · AI 软件 | 模型调用返回 429，该换线路还是查预算？把调用前的预算检查和供应商的失败重试分开记录。 | [上游限流](https://tokenpartyhub.github.io/?lang=zh#gateway-trace-failover) · [本地拦截](https://tokenpartyhub.github.io/?lang=zh#gateway-trace-budget) · [源码与测试](https://github.com/tokenpartyhub/TokenParty) |
 | [T3 Pebble](https://tokenpartyhub.github.io/?lang=zh#pebble) · AI 硬件 | 人以为 AI 还在跑，AI 却在等人。桌面小屏用匿名计数提醒，完整面板另走独立通道。 | [匿名提醒](https://tokenpartyhub.github.io/?lang=zh#pebble-trace-alert) · [过期问题](https://tokenpartyhub.github.io/?lang=zh#pebble-trace-stale) · [硬件进度](https://github.com/tokenpartyhub/t3-pebble) |
 | [平板工作台](https://tokenpartyhub.github.io/?lang=zh#workbench) · AI 软件 | 两台 Mac 都在等回答。说完「选第二个」又切换会话，迟到的语音结果会被丢弃。 | [组件图](https://tokenpartyhub.github.io/?lang=zh#workbench-architecture) · [切换时序](https://tokenpartyhub.github.io/?lang=zh#workbench-trace-switch) · [实机截图与测试范围](docs/workbench.md) |

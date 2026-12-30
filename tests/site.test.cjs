@@ -457,6 +457,7 @@ test('project links and PDF remain available without scripts', async t => {
   const links = await Promise.all(cards.map(card => card.getAttribute('href')));
   assert.equal(links.length,5);
   assert.ok(links.every(href=>href.startsWith('https://') || href.endsWith('.md')));
+  assert.ok(await page.locator('noscript a[href="https://github.com/tokenpartyhub/toki"]').isVisible());
   assert.ok(await page.locator('#download-folio').isVisible());
   assert.ok(await page.locator('#lab').isHidden());
 });
@@ -609,6 +610,23 @@ test('a phone visitor opening an engineering link can return to the start of the
     assert.ok(await page.locator('#project-title').evaluate(el=>el === document.activeElement));
     assert.ok(await page.locator('.to-overview').isHidden());
     assert.equal(await page.locator('.demo').getAttribute('data-name'),project);
+  }
+});
+
+test('Toki separates the device and Mac code from the interactive demo in both languages', async t => {
+  const page = await pageFor(t, '?lang=zh#toki', {viewport:{width:375,height:760},hasTouch:true});
+  const repo = 'https://github.com/tokenpartyhub/toki';
+  for (const [lang, source, demo] of [
+    ['zh', '固件与 Mac 端源码', '演示源码'],
+    ['en', 'Firmware & Mac code', 'Demo source'],
+  ]) {
+    if (lang === 'en') await page.goto(base + '?lang=en#toki');
+    await page.waitForSelector('.demo[data-name=toki]');
+    assert.equal(await page.locator('.shortcuts a[href="' + repo + '"]').count(), 1);
+    const resources = page.locator('.resources');
+    assert.equal(await resources.getByRole('link',{name:source,exact:true}).getAttribute('href'), repo);
+    assert.equal(await resources.getByRole('link',{name:demo,exact:true}).getAttribute('href'), repo + '-site');
+    assert.equal(await resources.locator('a[href="https://tokenpartyhub.github.io/toki-site/?lang=' + lang + '"]').count(), 1);
   }
 });
 
