@@ -496,7 +496,8 @@ test('language follows the main system preference, with explicit bilingual share
     assert.ok(!new URL(page.url()).searchParams.has('lang'));
     await page.click('#language');
     const manual = lang === 'en' ? 'zh' : 'en';
-    await page.waitForFunction(v => document.documentElement.lang.startsWith(v),manual);
+    await page.waitForURL(base+'ai/?lang='+manual);
+    assert.equal(await page.getAttribute('html','lang'),manual==='zh' ? 'zh-CN' : 'en');
     await page.click('#nav a[data-tab=about]');
     await page.waitForSelector('.about-page:visible');
     assert.equal(new URL(page.url()).searchParams.get('lang'), manual);
