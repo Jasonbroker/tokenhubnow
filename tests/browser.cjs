@@ -4,7 +4,7 @@ const {readFile} = require('node:fs/promises');
 const path = require('node:path');
 const playwright = require('playwright');
 const root = path.resolve(__dirname, '..');
-const base = 'https://jasonbroker.github.io/tokenhubnow/';
+const base = 'https://tokenpartyhub.github.io/';
 
 function launch(name = process.env.BROWSER || 'chromium') {
   const executablePath = name === 'chromium' ? process.env.CHROME_BINARY : undefined;

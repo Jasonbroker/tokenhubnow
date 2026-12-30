@@ -4,7 +4,6 @@
   const { $, $$, icon, t, copy, english, updateLanguageLink } = site;
   const org = 'https://github.com/tokenpartyhub/';
   const pages = 'https://tokenpartyhub.github.io/';
-  const personal = 'https://github.com/Jasonbroker/';
   const lang = english ? 'en' : 'zh';
   const pd300 = pages + 'solis-300w/';
   const projectData = {
@@ -73,7 +72,7 @@
       proof: t('在 vivo Pad 上验证了双机在线、前台常亮和示例任务的朗读。连续对话版做过 26 个模拟交互场景，平板远场收音和真实会话往返仍待实测。',
         'A vivo Pad showed both Macs online, stayed awake in the foreground and read a sample task aloud. The new voice loop has 26 simulated scenarios. Far-field speech and a live round trip still need testing.'),
       links: [
-        [t('设计与实测记录', 'Build notes'), personal + 'tokenhubnow/blob/main/docs/workbench.md'],
+        [t('设计与实测记录', 'Build notes'), org + 'tokenpartyhub.github.io/blob/main/docs/workbench.md'],
         [t('查看平板截图', 'Tablet screenshot'), 'assets/projects/workbench.png'],
       ],
     },

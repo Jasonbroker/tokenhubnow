@@ -1,6 +1,6 @@
 # 开发与验证
 
-[返回作品集](https://jasonbroker.github.io/tokenhubnow/) · [项目介绍](../README.md)
+[返回作品集](https://tokenpartyhub.github.io/) · [项目介绍](../README.md)
 
 GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 JavaScript。发布前将 Markdown 构建成 HTML，与源文件一同提交。依赖只用于本地构建、测试、导出。
 
@@ -11,7 +11,7 @@ GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 J
 - [项目故事和试玩](../scripts/projects.js)保留 `#toki`、`#gateway`、`#pebble`、`#workbench`、`#solis` 五个分享入口。PD300W 也接受 `#pd300w`。卡片用浏览器历史记录管理弹窗。弹窗内部切换架构视图时替换当前地址，关闭后回到项目列表。
 - [组件图](../scripts/architecture.js)由三个节点和一条附加路径组成，说明模块分工和回程或观测路径。[消息时序](../scripts/traces.js)使用参与方、发送方和接收方下标绘图。每条消息绑定说明，所有场景附验证范围及来源。分享地址如 `#gateway-architecture`、`#gateway-trace-budget`。更改标识时检查公开简历、PDF、README 和旧链接。
 - [PD300W 桌充原型](../scripts/charger.js)使用预设数值。`#pd300w-desk` 是联网构想，不采集设备信息。产品页、安装资料、演示和固件统一在 [TokenParty 的 Solis 仓库](https://github.com/tokenpartyhub/solis-300w)维护。[产品首页](https://tokenpartyhub.github.io/solis-300w/)支持 `?lang=zh` 和 `?lang=en`。实机、仿真、设计和未来验证在文案中分别标注。
-- [Toki 短片](https://jasonbroker.github.io/tokenhubnow/?lang=zh#toki-film)在用户按播放键后加载。支持两种格式时，默认高清版持续缓冲 8 秒会尝试一次流畅版，并保留播放位置。手动选高清后会保留选择。加载失败时可以重试或下载。字幕、海报和视频都在本站。离开短片释放媒体请求。硬件与语音细节维护在 [Toki 网站仓库](https://github.com/tokenpartyhub/toki-site/blob/main/engineering.html)。
+- [Toki 短片](https://tokenpartyhub.github.io/?lang=zh#toki-film)在用户按播放键后加载。支持两种格式时，默认高清版持续缓冲 8 秒会尝试一次流畅版，并保留播放位置。手动选高清后会保留选择。加载失败时可以重试或下载。字幕、海报和视频都在本站。离开短片释放媒体请求。硬件与语音细节维护在 [Toki 网站仓库](https://github.com/tokenpartyhub/toki-site/blob/main/engineering.html)。
 - [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时通过 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
 
 ## 在本地维护内容
@@ -45,7 +45,7 @@ sequenceDiagram
 ```
 ````
 
-[渲染器](../scripts/technical-markdown.mjs)在构建时使用 [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 生成静态 SVG。图放在独立的图片里，不请求外部字体或在访客设备上执行图表脚本。支持常用语法。写长标签或复杂分支时，检查图中箭头和文字是否对应，尤其要看手机端。读者可以展开查看和复制原图代码。可参考[实验包中的 Markdown](../tools/gateway-429/protocol.md)和[网页成品](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#protocol)。
+[渲染器](../scripts/technical-markdown.mjs)在构建时使用 [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 生成静态 SVG。图放在独立的图片里，不请求外部字体或在访客设备上执行图表脚本。支持常用语法。写长标签或复杂分支时，检查图中箭头和文字是否对应，尤其要看手机端。读者可以展开查看和复制原图代码。可参考[实验包中的 Markdown](../tools/gateway-429/protocol.md)和[网页成品](https://tokenpartyhub.github.io/inside/?lang=zh#protocol)。
 
 [429 互动示例](../scripts/inside-page.cjs)读取[样例数据与 Python 源码](../tools/gateway-429/)。修改后执行 `python3 scripts/kit.py`、`python3 scripts/kit.py --check` 和 `npm run build`。使用[运行说明](../tools/gateway-429/README.md)中的命令复查 stdio 客户端和服务端。修改样例数据时，按[网关复现实验](gateway.md)核对实际路由。仅更新栏目分享图可执行 `node scripts/press.cjs --inside-only`。
 

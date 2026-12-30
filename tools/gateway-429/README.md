@@ -1,6 +1,6 @@
 # 看到 429，就得重试吗？ · Should I retry this 429?
 
-[破壳实验室](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#trace-r-10-mcp) · [English](#english) · [网关边界测试](https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/gateway.md)
+[破壳实验室](https://tokenpartyhub.github.io/inside/?lang=zh#trace-r-10-mcp) · [English](#english) · [网关边界测试](https://github.com/tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/gateway.md)
 
 下载包里有一份排查 Skill，以及一个可以在本机跑的 MCP 客户端和只读服务。它们可以分别使用。网页的 Prompt 和 Agent 决策是教学示例，运行下面的命令会建立真实的本地 MCP 会话。样例没有接入在线网关、模型或个人日志。
 
@@ -26,7 +26,7 @@ Windows 使用 `py -3.12 -m venv .venv`，后两行将 `.venv/bin/python` 换为
 
 另外两次查询故意缺少编号或传入未知编号。客户端核对两次都产生错误。查询失败和查到零次上游调用要分开处理。
 
-[MCP 消息时序](https://jasonbroker.github.io/tokenhubnow/inside/?lang=zh#protocol)节选了初始化、列出工具、查询 `r-10` 和查询未知编号。可以对照 [Mermaid 源文件](protocol.md) 改动请求顺序，再核对 [客户端](replay.py) 中每一步的断言。
+[MCP 消息时序](https://tokenpartyhub.github.io/inside/?lang=zh#protocol)节选了初始化、列出工具、查询 `r-10` 和查询未知编号。可以对照 [Mermaid 源文件](protocol.md) 改动请求顺序，再核对 [客户端](replay.py) 中每一步的断言。
 
 ## 用一次 Skill
 
@@ -38,7 +38,7 @@ Windows 使用 `py -3.12 -m venv .venv`，后两行将 `.venv/bin/python` 换为
 
 ## English
 
-[Try the interactive lab](https://jasonbroker.github.io/tokenhubnow/inside/?lang=en#trace-r-09-agent). The browser illustrates an agent’s choices. The Python example uses a real MCP client and a local read-only server with three synthetic fixtures. It does not run a model. No account or API key is needed.
+[Try the interactive lab](https://tokenpartyhub.github.io/inside/?lang=en#trace-r-09-agent). The browser illustrates an agent’s choices. The Python example uses a real MCP client and a local read-only server with three synthetic fixtures. It does not run a model. No account or API key is needed.
 
 With Python 3.12, run the three commands above from the extracted `gateway-429` folder. The first installation downloads dependencies. The client starts the server over stdio, lists its tools, queries three IDs and checks two invalid inputs. Both processes exit after the run. On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe` in the other commands.
 
@@ -46,8 +46,8 @@ With Python 3.12, run the three commands above from the extracted `gateway-429` 
 - `r-10` and `r-11` return a local 429 at and above the monthly cap. No provider receives a request.
 - An unknown or missing ID yields a tool error. No matching record and a verified empty attempt list are different outcomes.
 
-The [sequence diagram](https://jasonbroker.github.io/tokenhubnow/inside/?lang=en#protocol) follows initialization, tool discovery and two selected lookups. Compare its [Mermaid source](protocol.md) with the assertions in [the client](replay.py).
+The [sequence diagram](https://tokenpartyhub.github.io/inside/?lang=en#protocol) follows initialization, tool discovery and two selected lookups. Compare its [Mermaid source](protocol.md) with the assertions in [the client](replay.py).
 
 Read [SKILL.md](gateway-429-review/SKILL.md) on its own or provide its containing folder to a compatible skill client. Try asking “Use $gateway-429-review to identify the source of the 429, the final outcome and one next check. Do not resubmit the request.” Attach one redacted sample.
 
-[Tool discovery and invocation](https://modelcontextprotocol.io/specification/latest/server/tools) · [Official Python SDK](https://github.com/modelcontextprotocol/python-sdk) · [Gateway integration tests](https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/gateway.md#english)
+[Tool discovery and invocation](https://modelcontextprotocol.io/specification/latest/server/tools) · [Official Python SDK](https://github.com/modelcontextprotocol/python-sdk) · [Gateway integration tests](https://github.com/tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/gateway.md#english)

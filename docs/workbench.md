@@ -1,6 +1,6 @@
 # 平板工作台 · 两台电脑都在问，「选第二个」该回给谁？
 
-[试试这个场景](https://jasonbroker.github.io/tokenhubnow/#workbench) · [English notes](#english) · [返回作品集](https://jasonbroker.github.io/tokenhubnow/)
+[试试这个场景](https://tokenpartyhub.github.io/#workbench) · [English notes](#english) · [返回作品集](https://tokenpartyhub.github.io/)
 
 我常在桌前调设备。两台 Mac 同时做不同的事时，装个外壳也得时不时停下来，拿起手机翻会话。于是我试着把一块横放的 Android 平板变成常亮工作台。远看读一个问题，近看还能回到原会话查细节。
 
@@ -32,7 +32,7 @@
 - **连续对话开发版。** 用工作台组件与模拟的麦克风、网络、系统接口跑了 26 个交互场景，包括不同主机有相同会话编号、迟到转写、锁屏和断线。此版本还没在平板上完成真人语音到真实 Mac 的往返验证。
 - **下一轮。** 让两台 Mac 同时提出示例问题，改变说话距离和扬声器音量。逐次核对用户选中的任务、最后收到回复的任务、重说次数和从提问到恢复的用时。
 
-[试试切换主机](https://jasonbroker.github.io/tokenhubnow/#workbench) · [网页示例的实现](../scripts/projects.js) · [测试](../tests/site.test.cjs)
+[试试切换主机](https://tokenpartyhub.github.io/#workbench) · [网页示例的实现](../scripts/projects.js) · [测试](../tests/site.test.cjs)
 
 ## English
 
@@ -40,4 +40,4 @@
 
 An earlier build on a vivo Pad showed two connected Macs and played a sample task through system text-to-speech. The screenshots show fictional tasks on real hardware. The newer voice loop has 26 simulated interaction scenarios, including late transcripts and duplicate thread IDs across hosts. A real spoken round trip between the tablet and a Mac is still pending.
 
-[Try the two-host example](https://jasonbroker.github.io/tokenhubnow/?lang=en#workbench)
+[Try the two-host example](https://tokenpartyhub.github.io/?lang=en#workbench)

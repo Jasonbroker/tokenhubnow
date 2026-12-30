@@ -80,7 +80,7 @@ function report(projects, read = fetchIssues) {
 if (require.main === module) {
   const file = path.join(directory,'pools.json');
   const projects = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8'))
-    : [{name:'TokenParty 作品集',repo:'Jasonbroker/tokenhubnow',pool:1,preview:'https://jasonbroker.github.io/tokenhubnow/'}];
+    : [{name:'TokenParty 作品集',repo:'tokenpartyhub/tokenpartyhub.github.io',pool:1,preview:'https://tokenpartyhub.github.io/'}];
   // Only replace a previous snapshot if all the reads succeeded.
   const result=report(projects);
   fs.mkdirSync(directory,{recursive:true,mode:0o700});

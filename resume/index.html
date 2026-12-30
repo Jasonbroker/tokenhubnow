@@ -8,14 +8,14 @@
   <title data-en="Jason Zhou | Engineering Résumé">周正昌 · 项目简历</title>
   <meta name="description" content="周正昌的 AI 应用开发、开发者工具和嵌入式项目简历，附源码、交互演示与实测记录。" data-content-en="Jason Zhou’s engineering résumé with selected projects in AI applications, developer tools and embedded systems.">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://jasonbroker.github.io/tokenhubnow/resume/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://jasonbroker.github.io/tokenhubnow/resume/?lang=zh">
-  <link rel="alternate" hreflang="en" href="https://jasonbroker.github.io/tokenhubnow/resume/?lang=en">
+  <link rel="canonical" href="https://tokenpartyhub.github.io/resume/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tokenpartyhub.github.io/resume/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://tokenpartyhub.github.io/resume/?lang=en">
   <meta property="og:type" content="website">
   <meta property="og:title" content="周正昌 · 项目简历 · Jason Zhou | Engineering Résumé">
   <meta property="og:description" content="周正昌的 AI 应用开发、开发者工具和嵌入式项目简历，附源码、交互演示与实测记录。">
-  <meta property="og:url" content="https://jasonbroker.github.io/tokenhubnow/resume/">
-  <meta property="og:image" content="https://jasonbroker.github.io/tokenhubnow/assets/share.png">
+  <meta property="og:url" content="https://tokenpartyhub.github.io/resume/">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -87,18 +87,18 @@
   <article class="cv">
     <h1>周正昌 Jason Zhou</h1>
 <p><strong>AI 应用开发 · 开发者工具 · 嵌入式交互</strong></p>
-<p><a href="https://github.com/Jasonbroker">github.com/Jasonbroker</a> · <a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh">jasonbroker.github.io/tokenhubnow</a> · <a href="https://github.com/tokenpartyhub">TokenParty</a></p>
+<p><a href="https://github.com/Jasonbroker">github.com/Jasonbroker</a> · <a href="https://tokenpartyhub.github.io/?lang=zh">tokenpartyhub.github.io</a> · <a href="https://github.com/tokenpartyhub">TokenParty</a></p>
 <p>我在做跨模型、跨设备的 AI 开发工具。用网关追查每一次模型调用的费用，用手持设备把现场照片和语音交给 AI，再让人从平板或桌面终端接住需要判断的问题。</p>
 <h2>代表项目</h2>
 <h3><a href="https://github.com/tokenpartyhub/TokenParty">TokenParty 模型网关</a> · TypeScript / Hono / React / SQLite</h3>
 <ul>
 <li>将自托管网关打包为 npm 命令行工具，配套 Web 管理台，集中管理多家模型服务、月预算和请求记录。</li>
-<li>按协议、优先级和价格选路，区分同样返回 HTTP 429 的上游限流和本地预算拦截，保留重试轨迹。<a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#gateway-trace-budget">请求时序</a> · <a href="https://github.com/tokenpartyhub/TokenParty/tree/main/packages/proxy/test">路由测试</a></li>
+<li>按协议、优先级和价格选路，区分同样返回 HTTP 429 的上游限流和本地预算拦截，保留重试轨迹。<a href="https://tokenpartyhub.github.io/?lang=zh#gateway-trace-budget">请求时序</a> · <a href="https://github.com/tokenpartyhub/TokenParty/tree/main/packages/proxy/test">路由测试</a></li>
 </ul>
-<h3><a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench">双机平板工作台</a> · Android / React Native</h3>
+<h3><a href="https://tokenpartyhub.github.io/?lang=zh#workbench">双机平板工作台</a> · Android / React Native</h3>
 <ul>
 <li>基于 T3 Code 开发非官方工作台，在 vivo Pad 上验证两台 Mac 同时在线、前台常亮和示例任务朗读。</li>
-<li>将每轮回答绑定到主机与会话，在 26 个模拟交互场景中检查迟到转写、断线和跨主机会话 ID 冲突。<a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#workbench-trace-switch">语音时序</a> · <a href="https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/workbench.md">实机截图</a></li>
+<li>将每轮回答绑定到主机与会话，在 26 个模拟交互场景中检查迟到转写、断线和跨主机会话 ID 冲突。<a href="https://tokenpartyhub.github.io/?lang=zh#workbench-trace-switch">语音时序</a> · <a href="https://github.com/tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/workbench.md">实机截图</a></li>
 </ul>
 <h3><a href="https://tokenpartyhub.github.io/toki-site/?lang=zh">Toki 托奇</a> · ESP32-S3 / Python / Vosk / MCP</h3>
 <ul>
@@ -107,7 +107,7 @@
 </ul>
 <h3><a href="https://github.com/tokenpartyhub/t3-pebble">T3 Pebble 桌面终端</a> · Python / Linux / CAD</h3>
 <ul>
-<li>开发只读监视器，筛出等待人回答的任务。42 字节的 UDP 提醒包只传计数、提醒序号和临时编号，不传问题正文或答案。<a href="https://jasonbroker.github.io/tokenhubnow/?lang=zh#pebble-trace-alert">提醒协议</a></li>
+<li>开发只读监视器，筛出等待人回答的任务。42 字节的 UDP 提醒包只传计数、提醒序号和临时编号，不传问题正文或答案。<a href="https://tokenpartyhub.github.io/?lang=zh#pebble-trace-alert">提醒协议</a></li>
 <li>用模拟测试检查可选答题面板对过期问题的处理，为触屏原型设计并公开参数化外壳模型。<a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/case/pebble.py">外壳源码</a></li>
 </ul>
 <h3><a href="https://github.com/tokenpartyhub/solis-300w">PD300W 超级充电器</a> · Solis / LVGL / RGB565</h3>
@@ -131,18 +131,18 @@
   <article class="cv">
     <h1>Jason Zhou</h1>
 <p><strong>AI Product Engineering · Developer Tools · Embedded Interfaces</strong></p>
-<p><a href="https://github.com/Jasonbroker">github.com/Jasonbroker</a> · <a href="https://jasonbroker.github.io/tokenhubnow/?lang=en">jasonbroker.github.io/tokenhubnow</a> · <a href="https://github.com/tokenpartyhub">TokenParty</a></p>
+<p><a href="https://github.com/Jasonbroker">github.com/Jasonbroker</a> · <a href="https://tokenpartyhub.github.io/?lang=en">tokenpartyhub.github.io</a> · <a href="https://github.com/tokenpartyhub">TokenParty</a></p>
 <p>I build tools for developers working across models and devices. My projects make API costs traceable, bring field observations into an AI workflow and keep a voice reply tied to the right task.</p>
 <h2>Selected engineering projects</h2>
 <h3><a href="https://github.com/tokenpartyhub/TokenParty">TokenParty Gateway</a> · TypeScript / Hono / React / SQLite</h3>
 <ul>
 <li>Packaged a self-hosted model gateway as an npm CLI. Built a dashboard for provider settings, monthly budgets and request traces across tools.</li>
-<li>Ranked compatible providers by priority and price. Traced upstream retries separately from local budget rejections, even when both returned HTTP 429. <a href="https://jasonbroker.github.io/tokenhubnow/?lang=en#gateway-trace-budget">Request flow</a> · <a href="https://github.com/tokenpartyhub/TokenParty/tree/main/packages/proxy/test">Tests</a></li>
+<li>Ranked compatible providers by priority and price. Traced upstream retries separately from local budget rejections, even when both returned HTTP 429. <a href="https://tokenpartyhub.github.io/?lang=en#gateway-trace-budget">Request flow</a> · <a href="https://github.com/tokenpartyhub/TokenParty/tree/main/packages/proxy/test">Tests</a></li>
 </ul>
-<h3><a href="https://jasonbroker.github.io/tokenhubnow/?lang=en#workbench">Tablet Workbench</a> · Android / React Native</h3>
+<h3><a href="https://tokenpartyhub.github.io/?lang=en#workbench">Tablet Workbench</a> · Android / React Native</h3>
 <ul>
 <li>Built an independent T3 Code dashboard for two Macs. Verified concurrent connections, an always-on display and spoken sample prompts on a vivo Pad.</li>
-<li>Bound replies to a host and thread. Tested late transcripts, disconnects and duplicate thread IDs across hosts in 26 simulated scenarios. <a href="https://jasonbroker.github.io/tokenhubnow/?lang=en#workbench-trace-switch">Voice flow</a> · <a href="https://github.com/Jasonbroker/tokenhubnow/blob/main/docs/workbench.md#english">Test notes</a></li>
+<li>Bound replies to a host and thread. Tested late transcripts, disconnects and duplicate thread IDs across hosts in 26 simulated scenarios. <a href="https://tokenpartyhub.github.io/?lang=en#workbench-trace-switch">Voice flow</a> · <a href="https://github.com/tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/workbench.md#english">Test notes</a></li>
 </ul>
 <h3><a href="https://tokenpartyhub.github.io/toki-site/?lang=en">Toki Pocket Assistant</a> · ESP32-S3 / Python / Vosk / MCP</h3>
 <ul>
@@ -151,7 +151,7 @@
 </ul>
 <h3><a href="https://github.com/tokenpartyhub/t3-pebble">T3 Pebble Desk Display</a> · Python / Linux / CAD</h3>
 <ul>
-<li>Built a read-only monitor for pending tasks. Kept question text and replies out of its 42-byte UDP alert packet. <a href="https://jasonbroker.github.io/tokenhubnow/?lang=en#pebble-trace-alert">Alert protocol</a></li>
+<li>Built a read-only monitor for pending tasks. Kept question text and replies out of its 42-byte UDP alert packet. <a href="https://tokenpartyhub.github.io/?lang=en#pebble-trace-alert">Alert protocol</a></li>
 <li>Simulated stale-question checks for an optional reply panel and published a parametric enclosure for the touchscreen prototype. <a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/case/pebble.py">CAD source</a></li>
 </ul>
 <h3><a href="https://github.com/tokenpartyhub/solis-300w">PD300W Super Charger</a> · Solis / LVGL / RGB565</h3>
@@ -169,7 +169,7 @@
   <footer class="wrap foot">
     <a class="brand" href="../" aria-label="TokenParty 回到页首" data-aria="TokenParty back to top"><img src="../assets/icon.svg" width="28" height="25" alt="">TokenParty</a>
     <span>© 2026 Jason Zhou</span>
-    <a href="https://github.com/Jasonbroker/tokenhubnow" target="_blank" rel="noopener"><span data-en="Site source">本站源码</span><svg class="icon"><use href="#external"/></svg></a>
+    <a href="https://github.com/tokenpartyhub/tokenpartyhub.github.io" target="_blank" rel="noopener"><span data-en="Site source">本站源码</span><svg class="icon"><use href="#external"/></svg></a>
     <a href="#top"><span data-en="Back to top">回到顶部</span><svg class="icon up"><use href="#down"/></svg></a>
   </footer>
   <div id="status" role="status" aria-live="polite"></div>

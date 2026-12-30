@@ -1,6 +1,6 @@
 # 从一句需求到一份能看的交付
 
-[作品集需求池](https://github.com/Jasonbroker/tokenhubnow/issues/1) · [开发与验证](development.md) · [查看第一批成果](releases/TP-01.md)
+[作品集需求池](https://github.com/tokenpartyhub/tokenpartyhub.github.io/issues/1) · [开发与验证](development.md) · [查看第一批成果](releases/TP-01.md)
 
 ## 先找到项目
 
@@ -11,7 +11,7 @@
 | [TokenParty 网关](https://github.com/tokenpartyhub/TokenParty/issues/1) | 模型接入、路由、管理台、CLI 与用量 |
 | [T3 Pebble](https://github.com/tokenpartyhub/t3-pebble/issues/1) | 提醒、完整面板、触屏和外壳 |
 | [PD300W 超级充电器](https://github.com/tokenpartyhub/solis-300w/issues/2) | 产品站、模块与装配说明、Solis 固件、桌充和联网探索 |
-| [作品集](https://github.com/Jasonbroker/tokenhubnow/issues/1) | 项目展示、站内导航、文章渲染、个人资料和双语下载 |
+| [作品集](https://github.com/tokenpartyhub/tokenpartyhub.github.io/issues/1) | 项目展示、站内导航、文章渲染、个人资料和双语下载 |
 
 Toki 和平板工作台的公开页面问题也可通过作品集反馈。涉及非公开研发内容的记录留在有访问权限的项目内。没有授权时，避免转发原始对话、音频、照片、用户数据和凭据。
 
@@ -48,9 +48,9 @@ Toki 和平板工作台的公开页面问题也可通过作品集反馈。涉及
 [
   {
     "name": "TokenParty 作品集",
-    "repo": "Jasonbroker/tokenhubnow",
+    "repo": "tokenpartyhub/tokenpartyhub.github.io",
     "pool": 1,
-    "preview": "https://jasonbroker.github.io/tokenhubnow/"
+    "preview": "https://tokenpartyhub.github.io/"
   }
 ]
 ```

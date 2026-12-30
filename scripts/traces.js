@@ -8,8 +8,8 @@ const projectTraces = (() => {
   const github = 'https://github.com/';
   const org = github + 'tokenpartyhub/';
   const proxy = org + 'TokenParty/blob/main/packages/proxy/src/proxy/';
-  const folio = github + 'Jasonbroker/tokenhubnow/blob/main/docs/workbench.md' + (english ? '#english' : '');
-  const replay429 = github + 'Jasonbroker/tokenhubnow/blob/main/docs/gateway.md' + (english ? '#english' : '');
+  const folio = github + 'tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/workbench.md' + (english ? '#english' : '');
+  const replay429 = github + 'tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/gateway.md' + (english ? '#english' : '');
   const traces = {
     toki: {
       capture: {
