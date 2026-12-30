@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="192" viewBox="0 0 80 48" fill="none">
+  <title>Enter and follow the code</title>
+  <g fill="#fa591e">
+    <path d="M5 25h2v3h3v2H7v3H5v-3H2v-2h3zm62-20h2v3h3v2h-3v3h-2v-3h-3V8h3zM58 1h2v2h-2zM12 38h2v2h-2z"/>
+  </g>
+  <g transform="translate(12 6)" fill="#262723">
+    <rect x="2" y="2" width="43" height="27" rx="2" fill="#8d8a78" opacity=".25"/>
+    <rect width="44" height="27" rx="2.5"/>
+    <rect x="1.5" y="1.5" width="41" height="24" rx="1" fill="#fffdf4"/>
+    <path d="M1 6h42v1.5H1zM3 3h2v2H3zm4 0h2v2H7zm4 0h2v2h-2z"/>
+    <path d="M6 11h2v2h2v2h2v2h-2v2H8v2H6v-3h2v-1h1v-2H8v-1H6zm8 8h7v2h-7z" fill="#f5561a"/>
+    <path d="M27 12h11v1.5H27zm-3 4h9v1.5h-9zm0 4h5v1.5h-5z" fill="#aaa99b"/>
+  </g>
+  <g transform="translate(40 24) rotate(-9 15 10)">
+    <rect x="1" y="3" width="31" height="19" rx="3" fill="#8f8665" opacity=".26"/>
+    <rect width="31" height="20" rx="3" fill="#272623"/>
+    <rect x="1.5" y="2" width="28" height="16.5" rx="1.8" fill="#d94c16"/>
+    <rect x="2" y="1.5" width="27" height="14" rx="2" fill="#ff782e"/>
+    <path d="M5 4h9" stroke="#ffb37c" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M22 5v5H10m3-3-3 3 3 3" stroke="#262723" stroke-width="2" stroke-linejoin="round" stroke-linecap="square"/>
+  </g>
+  <path d="m70 20 4-2m-2 6h5m-9-7 2-3" stroke="#f2ad25" stroke-width="1.8"/>
+</svg>

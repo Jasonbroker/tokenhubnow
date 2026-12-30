@@ -502,7 +502,12 @@ test('language follows the main system preference, with explicit bilingual share
     assert.equal(new URL(page.url()).searchParams.get('lang'), manual);
     await page.click('.team-hero:visible [href="#team"]');
     assert.equal(new URL(page.url()).hash,'#team');
-    await page.click('.identity:visible ~ .actions a.solid');
+    const creatorLinks=page.locator('#team .identity:visible ~ .actions');
+    const x=creatorLinks.locator('a[href="https://x.com/JasonBroker"]');
+    assert.equal(await x.count(),1);
+    assert.match(await x.innerText(),/@JasonBroker/);
+    assert.equal(await creatorLinks.locator('a[href="https://github.com/Jasonbroker"]').count(),1);
+    await creatorLinks.locator('a.solid').click();
     await page.waitForSelector('.cv:visible');
     assert.equal(page.url(),base+'resume/?lang='+manual);
     assert.equal(await page.locator('.cv:visible').count(),1);
@@ -810,6 +815,29 @@ test('Blog keeps Inside AI as its theme, routes to the lab and only lists publis
   await page.click('#nav [data-tab=ai]');
   await page.waitForSelector('.notes-index:visible');
   assert.equal(page.url(),base+'ai/?lang=zh');
+});
+
+test('Blog series have direct bilingual links and keep project demos separate from chapters',async t=>{
+  const series=JSON.parse(await fs.readFile(path.join(__dirname,'../content/inside/series.json'),'utf8'));
+  const page=await pageFor(t,'blog/?lang=zh',{viewport:{width:360,height:740},colorScheme:'dark'});
+  for (const book of series) {
+    const seriesPath=base+'blog/series/'+book.slug+'/';
+    await page.locator('.series-list:visible a[href*="/'+book.slug+'/"]').click();
+    for (const lang of ['zh','en']) {
+      await page.waitForURL(seriesPath+'?lang='+lang);
+      const directory=page.locator('.series-index:visible');
+      assert.equal(await directory.locator('h1').textContent(),book[lang]+'.');
+      assert.equal(await directory.locator('.entry').count(),book.posts.length);
+      assert.equal(await directory.locator('.series-related a').count(),(book.projects||[]).length);
+      if (book.repository) assert.equal(await directory.locator('.series-meta a').getAttribute('href'),'https://github.com/'+book.repository);
+      assert.equal(await directory.locator('.back-link').getAttribute('href'),base+'blog/?lang='+lang);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.click('#language');
+    }
+    await page.waitForURL(seriesPath+'?lang=zh');
+    await page.locator('.series-index:visible .back-link').click();
+    await page.waitForURL(base+'blog/?lang=zh');
+  }
 });
 
 test('Inside AI traces an ID, separates tool errors from an empty trace and downloads the verified kit', async t=>{

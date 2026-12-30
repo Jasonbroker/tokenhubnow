@@ -37,7 +37,7 @@ async function insideCard(page) {
     .bar {height:120px}
     .brand {font-size:32px}
     .brand img {width:44px}
-    .masthead .tools,nav,.hatch-intro .actions,.hatch-story,main>[id],footer {display:none}
+    .masthead .tools,nav,.hatch-intro .actions,.hatch-story,main>[id],footer.foot {display:none}
     .hatch-intro {height:480px;padding:0 0 60px;gap:4%}
     .hatch-intro h1 {font-size:94px;margin:26px 0}
     .hatch-intro .hatch-line {font-size:31px}
@@ -52,6 +52,7 @@ async function insideCard(page) {
 
 async function blogCard(page) {
   await page.goto(base+'blog/?lang=zh');
+  const directories = await page.locator('.series-list:visible a').evaluateAll(links=>links.map(a=>a.href));
   await page.locator('.blog-hero img:visible').evaluate(img=>img.decode());
   await page.addStyleTag({content:`
     .wrap {width:1060px}
@@ -59,7 +60,7 @@ async function blogCard(page) {
     .bar {height:120px}
     .brand {font-size:32px}
     .brand img {width:44px}
-    .masthead .tools,nav,.blog-hero ~ *,footer {display:none}
+    .masthead .tools,nav,.blog-hero ~ *,footer.foot {display:none}
     .blog-hero {height:480px;padding:0 0 60px;grid-template-columns:1fr 40%;gap:4%}
     .blog-hero h1 {font-size:104px;margin:26px 0}
     .blog-hero .deck {font-size:30px}
@@ -67,6 +68,27 @@ async function blogCard(page) {
   `});
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:file('assets/blog-share.png')});
+  for (const url of directories) {
+    const slug = new URL(url).pathname.match(/^\/blog\/series\/([a-z0-9-]+)\/$/)?.[1];
+    if (!slug) throw new Error('Invalid series link: '+url);
+    await page.goto(url);
+    await page.locator('.series-heading:visible img').evaluate(img=>img.decode());
+    await page.addStyleTag({content:`
+      .wrap {width:1060px}
+      .masthead {border:0}
+      .bar {height:120px}
+      .brand {font-size:32px}
+      .brand img {width:44px}
+      .masthead .tools,nav,footer.foot,.back-link,.series-meta,.series-heading ~ * {display:none}
+      .series-index {padding:0}
+      .series-heading {border:0;height:480px;padding:0 0 60px;grid-template-columns:1fr 37%;gap:4%}
+      .series-heading h1 {font-size:clamp(56px,6.7vw,80px);margin-top:24px}
+      .series-heading .eyebrow {font-size:19px}
+      .series-heading .eyebrow::after {content:" / INSIDE AI"}
+    `});
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:file('assets/series-'+slug+'.png')});
+  }
 }
 
 async function publishAssets() {

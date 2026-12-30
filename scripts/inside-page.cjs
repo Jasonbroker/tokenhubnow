@@ -75,7 +75,7 @@ module.exports = ({icon,marker,escape,repo,labNames,renderTechnical,protocol}) =
     [null,(lang,t,prefix)=>`<header class="wrap hatch-intro">
       <div>${marker('AI / CODE WALKTHROUGHS')}
         <h1>${t(...labNames)}<em>.</em></h1>
-        <p class="hatch-line">${t('从里面啄开，长出自己的工具。','Learn from the inside. Build your own tools.')}</p>
+        <p class="hatch-line">${t('从一条 429 日志，看 Agent 如何判断要不要重试。','Follow an agent as it checks whether to retry a request after a 429.')}</p>
         <p class="hatch-story">${t('我说的「暴力学习」，是小鸡破壳的那股劲儿。锤子敲下去，满桌碎壳。小鸡从里面一点点啄开，才有了新生。','A hammer leaves a mess of shells. A chick cracks the egg from within and walks out. That’s the kind of persistence I bring to reading code.')}</p>
         <p class="hatch-story">${t('这里拆 AI 产品的代码。看 Prompt 怎么写，Agent 怎么做决定，工具又是怎么接上去的。','I trace AI products through their code, from the prompt to the agent’s decisions and the tools it calls.')}</p>
         <div class="actions">

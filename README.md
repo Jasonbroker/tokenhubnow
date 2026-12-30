@@ -24,7 +24,7 @@ Try the [film festival demo](https://tokenpartyhub.github.io/?lang=en#toki) or [
 
 ## [Blog](https://tokenpartyhub.github.io/blog/?lang=zh) · [English](https://tokenpartyhub.github.io/blog/?lang=en)
 
-**Inside AI · 从里面啄开，长出自己的工具。** Blog 可以发布单篇和专题连载。进入专题目录后，按篇章顺序阅读。
+**Inside AI · 翻开 AI 产品的源码，看看按下回车后发生了什么。** Blog 收录单篇和专题连载。第一个专题是 [Inside T3 Code](https://tokenpartyhub.github.io/blog/series/inside-t3code/)。
 
 在[破壳实验室](https://tokenpartyhub.github.io/inside/?lang=zh)从一条日志里的 429 开始，看 Prompt 怎么规定边界，Agent 什么时候要追问，MCP 怎样取回记录。最后把排查方法做成能复用的 Skill。
 

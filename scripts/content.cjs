@@ -11,6 +11,7 @@ const home = read('index.html');
 const base = 'https://tokenpartyhub.github.io/';
 const repo = 'https://github.com/tokenpartyhub/tokenpartyhub.github.io';
 const gh = 'https://github.com/Jasonbroker';
+const xHandle = 'JasonBroker';
 const org = 'https://github.com/tokenpartyhub';
 const languages = ['zh','en'];
 const escape = md.utils.escapeHtml;
@@ -30,7 +31,9 @@ const bottom = partial(/<footer class="wrap foot">[^]*?<\/footer>/);
 function page(route, section, titles, descriptions, render, cover) {
   const prefix = '../'.repeat(route.split('/').length);
   const url = base + route + '/';
-  const shareImage = cover?.file || 'assets/' + (route === 'inside' ? 'inside-share' : section === 'blog' ? 'blog-share' : 'share') + '.png';
+  const seriesCard = route.startsWith('blog/series/') && 'assets/series-'+route.split('/')[2]+'.png';
+  const defaultCard = route === 'inside' ? 'inside-share' : section === 'blog' ? 'blog-share' : 'share';
+  const shareImage = cover?.file || (seriesCard && fs.existsSync(path.join(root,seriesCard)) ? seriesCard : 'assets/'+defaultCard+'.png');
   const common = raw => raw.replaceAll('src="assets/',`src="${prefix}assets/`)
     .replaceAll('class="brand" href="#top"',`class="brand" href="${prefix}"`);
   const head = common(top)
@@ -146,7 +149,8 @@ function checkRemoved(route,currentSlugs) {
 }
 const posts = readCollection('content/essays','ai');
 const articles = readCollection('content/inside','blog');
-const {series,seriesNav,renderBlog} = require('./blog.cjs')(articles,JSON.parse(read('content/inside/series.json')),escape);
+const {series,seriesNav,renderBlog} = require('./blog.cjs')(articles,JSON.parse(read('content/inside/series.json')),escape,projects);
+const projectTitle = (id,t) => id === 'workbench' ? t('平板工作台',projects[id]) : id === 'solis' ? t('PD300W 超级充电器',projects[id]) : projects[id];
 checkRemoved('blog/series',new Set(series.map(group=>group.slug)));
 const labNames = ['破壳实验室','Inside AI'];
 const aiNames = ['AI 周暴','Zhou’s AI Takes'];
@@ -241,7 +245,7 @@ function articlePages(route,names,posts,render) {
       </div>
       ${key === '-' ? '' : `<a class="try-it" href="${prefix}#${key}">
         <img loading="lazy" alt="" width="140" height="92" src="${prefix}assets/thumbs/${key}.webp">
-        <div><small>${t('动手试试文中的场景','Try the scenario')}</small><strong>${key === 'workbench' ? t('平板工作台',projects[key]) : key === 'solis' ? t('PD300W 超级充电器',projects[key]) : projects[key]}</strong></div>
+        <div><small>${t('动手试试文中的场景','Try the scenario')}</small><strong>${projectTitle(key,t)}</strong></div>
         ${icon('arrow')}
       </a>`}
       <div class="article-links">
@@ -254,7 +258,7 @@ function articlePages(route,names,posts,render) {
   });
 }
 articlePages('ai',aiNames,posts,renderOpinion);
-renderBlog({page,icon,marker,entries});
+renderBlog({page,icon,marker,entries,projectTitle});
 
 const team = [
   ['TokenParty · AI 硬件','TokenParty · AI hardware',
@@ -298,7 +302,8 @@ page('about','about',['关于我们 · TokenParty','About us · TokenParty'],[
       <p>${t('我喜欢把一个想法从屏幕一路做到手里。设计 Toki 时，手指怎么按下按键、电脑怎么收到一张照片、任务卡住时谁来提醒我，都是同一个产品问题。','I like following an idea from software all the way to something I can hold. With Toki that means thinking about the button under my thumb, how a photo reaches my Mac, and how I’ll know when the task needs my attention.')}</p>
       <div class="actions">
         <a class="button solid" href="${prefix}resume/">${t('查看我的简历','View my résumé')} ${icon('arrow')}</a>
-        <a class="text-link" href="${gh}">${icon('github')} @Jasonbroker ${icon('external')}</a>
+        <a class="text-link" href="${gh}" aria-label="GitHub @Jasonbroker">${icon('github')} @Jasonbroker ${icon('external')}</a>
+        <a class="text-link" href="https://x.com/${xHandle}" target="_blank" rel="me noopener">X · @${xHandle} ${icon('external')}</a>
       </div>
     </div>
   </section>

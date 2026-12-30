@@ -32,7 +32,9 @@ npm run check:content
 
 1. 使用下方的双语 Markdown 格式，在 `content/inside/` 放入相同编号、短名的 `.zh.md` 和 `.en.md`，把不含语言及后缀的编号和短名写进[文章清单](../content/inside/published.json)。清单顺序决定 Blog 首页的顺序。单篇地址是 `/blog/<短名>/`，短名 `series` 留给专题。
 2. 需要连载时，在[专题清单](../content/inside/series.json)添加记录。`slug` 是专题网址里的短名，`zh` 和 `en` 是两个语言的标题，`posts` 是已发布文章的编号和短名数组，依次列出各篇。单篇不必加入专题。同一篇只能在一个专题中出现一次。
-3. 构建后在 `/blog/series/<slug>/` 核对目录，切换语言后再检查首尾篇。调整专题顺序不改变文章网址。撤下文章或专题时，同时移除清单条目、对应的源稿及生成页，避免旧文件仍能直达。重新运行 `npm run build` 和 `npm run verify`。Git 历史仍会保留已提交版本。
+3. 作者已经确认可公开的专题可以先建目录。设置 `"announced": true` 和 `"posts": []`，目录显示「首篇筹备中」。可选的 `repository` 填 GitHub 的 `owner/repo`，`projects` 填本站项目编号数组。首篇确认发表后，将其编号加入文章清单和专题的 `posts`，原链接自动显示篇数和目录。空目录未明确标记时构建会报错。
+4. 更新专题名称或封面时，先运行 `npm run build`，再运行 `node scripts/press.cjs --blog-only` 和 `npm run build`。专题分享图放在 `assets/series-<slug>.png`，没有单独封面时沿用 Blog 分享图。
+5. 构建后在 `/blog/series/<slug>/` 核对目录，切换语言后再检查首尾篇。调整专题顺序不改变文章网址。撤下文章或专题时，同时移除清单条目、对应的源稿及生成页，避免旧文件仍能直达。重新运行 `npm run build` 和 `npm run verify`。Git 历史仍会保留已提交版本。
 
 每篇拆解可围绕一条能追踪的请求。给出所读的公开代码版本、文件和函数，画清请求和返回怎样走，展示一个正常例子和一个失败例子。标清哪些行为可以复现，哪些属于推测。闭源实现没有公开证据时，保留为问题。工具可以链接到自己的源码目录、下载包或一个可复现实验。
 

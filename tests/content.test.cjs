@@ -114,12 +114,39 @@ test('series order is independent of the Blog feed, with bounded navigation in b
   assert.match(f.run('--check').stderr,/Unlisted generated article/);
 });
 
+test('a confirmed series keeps one URL before and after its first chapter',t=>{
+  const f=fixture(t);
+  const series={slug:'demo',zh:'读源码',en:'Code reading',announced:true,
+    repository:'example/sample',projects:['workbench','pebble'],posts:[]};
+  f.series([series]);
+  assert.equal(f.run().status,0);
+  const home=f.read('blog/index.html'),path='blog/series/demo/index.html';
+  assert.match(home,/href="series\/demo\/"/);
+  assert.match(home,/首篇筹备中/);
+  assert.doesNotMatch(home,/class="entry"|0 parts|0 篇/);
+  const preview=f.read(path);
+  assert.match(preview,/https:\/\/github.com\/example\/sample/);
+  assert.match(preview,/href="\.\.\/\.\.\/\.\.\/#workbench"/);
+  assert.match(preview,/href="\.\.\/\.\.\/\.\.\/#pebble"/);
+  assert.doesNotMatch(preview,/class="entry"|class="chapter-nav"/);
+  f.blog(['01-first']);
+  f.series([{...series,posts:['01-first']}]);
+  assert.equal(f.run().status,0);
+  assert.doesNotMatch(f.read(path),/首篇筹备中|First article in the works/);
+  assert.match(f.read(path),/href="\.\.\/\.\.\/first\/"/);
+  assert.match(f.read('blog/first/index.html'),/href="\.\.\/series\/demo\/"/);
+  assert.match(f.read('blog/index.html'),/1 part</);
+  assert.equal(f.run('--check').status,0);
+});
+
 test('a series cannot publish unlisted, repeated or ambiguously named entries',t=>{
   const f=fixture(t);
   f.blog(['01-first']);
   const valid={slug:'start',zh:'甲',en:'One',posts:['01-first']};
   for(const [spec,pattern] of [
     [{slug:'../private'},/series URL/],[{en:'  '},/bilingual/],[{posts:[]},/published chapters/],
+    [{posts:[],announced:'false'},/published chapters/],[{repository:'../hidden'},/repository/],
+    [{projects:['secret']},/series projects/],[{projects:['pebble','pebble']},/series projects/],
     [{posts:['02-secret']},/Unpublished Blog chapter/],[{posts:['01-first','01-first']},/Duplicate Blog chapter/],
   ]){
     f.series([{...valid,...spec}]);
