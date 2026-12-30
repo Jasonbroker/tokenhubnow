@@ -60,7 +60,8 @@ sequenceDiagram
 1. 在 `content/essays/` 下添加相同编号和短名的 `01-example.zh.md` 与 `01-example.en.md`。下方仅展示格式。两份日期和关联项目要一致，分类、标题、导语和正文可本地化。
 2. 首行最后一项可写 `toki`、`gateway`、`pebble`、`workbench` 或 `solis`。与项目无关时写 `-`。标题与单行导语、导语与正文之间各空一行。
 3. 在 [发布清单](../content/essays/published.json) 中按展示顺序添加 `"01-example"`。渲染后地址为 `/ai/example/`。清单为空时页面只介绍栏目。
-4. 运行 `npm run build` 和 `npm test`。构建会拒绝未收录的 Markdown、缺失的译文、无效日期、重名地址和遗留的文章页面。下架时同时删除源文件、清单条目和已生成的子目录，再重建索引。公开仓库历史仍可查阅。
+4. 需要插图时，把可公开的 PNG 放在 `assets/essays/`，文件名用小写字母、数字和连字符。两种语言用同一张首图，分别写替代文字，例如 `![画面描述](../../assets/essays/example.png)`。首图也用于链接预览。
+5. 运行 `npm run build` 和 `npm test`。构建会拒绝未收录的 Markdown、缺失的译文、无效日期、重名地址和遗留的文章页面。下架时同时删除源文件、清单条目和已生成的子目录，再重建索引。公开仓库历史仍可查阅。
 
 ```md
 <!-- 2026-12-30 | 分类 | - -->

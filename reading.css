@@ -98,6 +98,7 @@
 .try-it strong,.next-essay strong {display:block;margin-top:6px;font-size:20px}
 .try-it .icon {margin-left:auto}
 .next-essay {display:block;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.next-essay strong {text-wrap:balance}
 .next-essay:hover,.try-it:hover {color:var(--action)}
 .article-links {display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:19px}
 .team-hero {grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:8%}

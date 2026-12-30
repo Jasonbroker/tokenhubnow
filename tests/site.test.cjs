@@ -754,6 +754,43 @@ test('dark mode, secondary pages and diagrams pass automated accessibility check
   }
 });
 
+test('AI takes follow the publication list and keep the selected language on every reading link',async t=>{
+  const ids=JSON.parse(await fs.readFile(path.join(__dirname,'../content/essays/published.json'),'utf8'));
+  const page=await pageFor(t,'ai/?lang=zh',{viewport:{width:320,height:720},colorScheme:'dark'});
+  for (const lang of ['zh','en']) {
+    const index=base+'ai/?lang='+lang;
+    if (lang==='en') await page.click('#language');
+    await page.waitForURL(index);
+    const links=page.locator('.notes-index:visible .entry');
+    const urls=ids.map(id=>base+'ai/'+id.replace(/^\d+-/,'')+'/?lang='+lang);
+    assert.deepEqual(await links.evaluateAll(rows=>rows.map(row=>row.href)),urls);
+    const titles=await links.locator('h2').allTextContents();
+    if (!ids.length) continue;
+    await links.first().click();
+    const article=page.locator('.essay:visible');
+    for (const [i,url] of urls.entries()) {
+      await page.waitForURL(url);
+      assert.equal(await article.locator('h1').textContent(),titles[i]);
+      assert.equal(await article.locator('.back-link').getAttribute('href'),index);
+      const images=article.locator('.prose img');
+      const valid=await images.evaluateAll(async imgs=>{
+        await Promise.all(imgs.map(img=>img.decode()));
+        return imgs.every(img=>img.alt.trim() && img.naturalWidth>0);
+      });
+      assert.ok(valid);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url);
+      const next=article.locator('.next-essay');
+      if (ids.length===1) assert.equal(await next.count(),0);
+      else {
+        assert.equal(await next.getAttribute('href'),urls[(i+1)%urls.length]);
+        if (i+1<urls.length) await next.click();
+      }
+    }
+    await article.locator('.back-link').click();
+    await page.waitForURL(index);
+  }
+});
+
 test('Blog keeps Inside AI as its theme, routes to the lab and only lists published work',async t=>{
   const page=await pageFor(t,'blog/?lang=en',{viewport:{width:375,height:760},colorScheme:'dark'});
   const manifest=async file=>JSON.parse(await fs.readFile(path.join(__dirname,'../content/inside/'+file+'.json'),'utf8'));

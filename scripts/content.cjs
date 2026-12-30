@@ -27,9 +27,10 @@ function partial(pattern) {
 const top = partial(/<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="0"[^]*?<\/header>/);
 const bottom = partial(/<footer class="wrap foot">[^]*?<\/footer>/);
 
-function page(route, section, titles, descriptions, render) {
+function page(route, section, titles, descriptions, render, cover) {
   const prefix = '../'.repeat(route.split('/').length);
   const url = base + route + '/';
+  const shareImage = cover?.file || 'assets/' + (route === 'inside' ? 'inside-share' : section === 'blog' ? 'blog-share' : 'share') + '.png';
   const common = raw => raw.replaceAll('src="assets/',`src="${prefix}assets/`)
     .replaceAll('class="brand" href="#top"',`class="brand" href="${prefix}"`);
   const head = common(top)
@@ -64,9 +65,10 @@ function page(route, section, titles, descriptions, render) {
   <meta property="og:title" content="${escape([...new Set(titles)].join(' · '))}">
   <meta property="og:description" content="${escape(descriptions[0])}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${base}assets/${route === 'inside' ? 'inside-share' : section === 'blog' ? 'blog-share' : 'share'}.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="${base}${shareImage}">
+  <meta property="og:image:width" content="${cover?.width || 1200}">
+  <meta property="og:image:height" content="${cover?.height || 630}">${cover ? `
+  <meta property="og:image:alt" content="${escape(cover.alt)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="${prefix}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script src="${prefix}scripts/display.js"></script>
@@ -195,9 +197,32 @@ page('ai','ai',aiNames.map(name=>name+' · TokenParty'),aiDescriptions,(lang,t,p
   ${entries(posts,lang)}
 </section>`);
 
+// Essay Markdown and its generated HTML are both two levels below the root.
+// Size local illustrations before paint and reuse the first one for link previews.
+function renderOpinion(body) {
+  const tokens = md.parse(body,{});
+  let cover;
+  for (const token of tokens.flatMap(block=>block.children || [])) {
+    if (token.type !== 'image') continue;
+    const file = token.attrGet('src').match(/^\.\.\/\.\.\/(assets\/essays\/[a-z0-9-]+\.png)$/)?.[1];
+    if (!file) continue;
+    const png = fs.readFileSync(path.join(root,file));
+    if (png.length < 24 || png.toString('hex',0,8) !== '89504e470d0a1a0a' || png.toString('ascii',12,16) !== 'IHDR')
+      throw new Error('Invalid essay PNG: ' + file);
+    const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+    if (!token.content.trim()) throw new Error('Missing essay illustration description: ' + file);
+    token.attrSet('width',String(width));
+    token.attrSet('height',String(height));
+    cover ??= {file,width,height,alt:token.content};
+  }
+  return {html:md.renderer.render(tokens,md.options,{}),cover};
+}
+
 function articlePages(route,names,posts,render) {
   posts.forEach((post,index) => {
     const next = posts[(index+1)%posts.length];
+    const bodies = Object.fromEntries(languages.map(lang=>[lang,render(post[lang].body,lang,post[lang].title)]));
+    if (bodies.zh.cover?.file !== bodies.en.cover?.file) throw new Error('Mismatched essay covers: '+post.slug);
     page(route+'/'+post.slug,route,languages.map((l,i)=>post[l].title+' · '+names[i]),[post.zh.lead,post.en.lead],(lang,t,prefix)=>{
       const article = post[lang];
       const key = article.project;
@@ -212,7 +237,7 @@ function articlePages(route,names,posts,render) {
       </header>
       <div class="prose">
         <p class="opening">${escape(article.lead)}</p>
-        ${render(article.body,lang,article.title)}
+        ${bodies[lang].html}
       </div>
       ${key === '-' ? '' : `<a class="try-it" href="${prefix}#${key}">
         <img loading="lazy" alt="" width="140" height="92" src="${prefix}assets/thumbs/${key}.webp">
@@ -225,10 +250,10 @@ function articlePages(route,names,posts,render) {
       </div>
       ${route === 'blog' ? seriesNav(post,lang,t) : next !== post ? `<a class="next-essay" href="../${next.slug}/"><small>${t('下一篇','Read next')}</small><strong>${escape(next[lang].title)} ${icon('arrow')}</strong></a>` : ''}
     </article>`;
-    });
+    },bodies.zh.cover);
   });
 }
-articlePages('ai',aiNames,posts,body=>md.render(body));
+articlePages('ai',aiNames,posts,renderOpinion);
 renderBlog({page,icon,marker,entries});
 
 const team = [
@@ -322,7 +347,7 @@ async function buildLab() {
     '从代码里拆解 Prompt、Agent 和 MCP，用一次 429 排查把读懂的做法做成可复用的 Skill。',
     'Follow an AI request from prompt to tool call. Inspect working code, run a local MCP example and take home a reusable skill.',
   ],insidePage({icon,marker,escape,repo,labNames,renderTechnical,protocol}));
-  articlePages('blog',['Blog','Blog'],articles,renderTechnical);
+  articlePages('blog',['Blog','Blog'],articles,(...args)=>({html:renderTechnical(...args)}));
   console.log(`${check ? 'Checked':'Rendered'} ${outputFiles.length} bilingual pages: ${outputFiles.join(' ')}`);
 }
 buildLab().catch(error => {

@@ -160,6 +160,34 @@ test('technical Markdown renders self-contained diagrams and keeps the source co
   }
 });
 
+test('illustrated AI opinions share a sized local cover and keep both localized descriptions', t => {
+  const f = fixture(t);
+  f.manifest(['01-render-test']);
+  const image = '../../assets/essays/cover.png';
+  const addImage = (lang,alt) => {
+    f.sample(lang);
+    fs.appendFileSync(f.loc('content/essays/01-render-test.'+lang+'.md'),'\n!['+alt+']('+image+')\n');
+  };
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
+  f.write('assets/essays/cover.png',png);
+  addImage('zh','甲 & 乙');
+  f.sample('en');
+  assert.match(f.run().stderr,/Mismatched essay covers/);
+  addImage('en','');
+  assert.match(f.run().stderr,/Missing essay illustration description/);
+  addImage('en','A and B');
+  assert.equal(f.run().status,0);
+  const html=f.read('ai/render-test/index.html');
+  assert.ok(html.includes('property="og:image" content="https://tokenpartyhub.github.io/assets/essays/cover.png"'));
+  assert.ok(html.includes('property="og:image:alt" content="甲 &amp; 乙"'));
+  for (const alt of ['甲 &amp; 乙','A and B']) {
+    assert.ok(html.includes('<img src="'+image+'" alt="'+alt+'" width="1" height="1">'));
+  }
+  assert.ok(f.read('ai/index.html').includes('assets/share.png'));
+  f.write('assets/essays/cover.png','Invalid image');
+  assert.match(f.run().stderr,/Invalid essay PNG/);
+});
+
 test('only a listed, matching bilingual pair is rendered with escaped HTML and optional project links', t => {
   const f = fixture(t);
   f.manifest(['01-render-test']);
