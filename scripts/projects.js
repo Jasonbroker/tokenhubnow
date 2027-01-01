@@ -75,6 +75,7 @@
         'A vivo Pad showed both Macs online, stayed awake in the foreground and read a sample task aloud. The new voice loop has 26 simulated scenarios. Far-field speech and a live round trip still need testing.'),
       links: [
         [t('设计与实测记录', 'Build notes'), org + 'tokenpartyhub.github.io/blob/main/docs/workbench.md'],
+        [t('公开需求池', 'Public issue pool'), 'https://github.com/Jasonbroker/t3-hub/issues/1'],
         [t('查看平板截图', 'Tablet screenshot'), 'assets/projects/workbench.png'],
       ],
     },
@@ -423,6 +424,9 @@
     const category = card.querySelector('.tag').textContent;
     const name = card.querySelector('h3').textContent;
     const evidence = card.nextElementSibling.querySelector('span').textContent;
+    const poolId = {solis:'pd',workbench:'hub'}[id] || id;
+    const board = new URL(document.querySelector('[data-tab="board"]').href);
+    board.hash = 'project/'+poolId+'/all';
     activeId = id;
     summary.textContent = `${number} / 05　·　${category}　·　${evidence}`;
     toOverview.href = '#' + id;
@@ -438,6 +442,7 @@
         <p><strong>${t('痛点','The friction')}</strong>${data.pain}</p>
         <div class="shortcuts">
           <a href="#${id}-architecture" data-jump>${t('看架构图','Architecture')}${icon('down')}</a>
+          <a class="project-board" href="${board.href}">${t('项目进度','Project progress')}${icon('arrow')}</a>
           ${id === 'solis' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('产品主页','Product site')}${icon('external')}</a><a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
           ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a>
             <a href="${tokiRepo}" target="_blank" rel="noopener">${t('项目源码','Source code')}${icon('external')}</a>

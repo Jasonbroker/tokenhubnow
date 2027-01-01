@@ -21,7 +21,7 @@ function fixture(t) {
   const read = file => fs.readFileSync(loc(file),'utf8');
   fs.symlinkSync(path.join(real,'node_modules'),loc('node_modules'),'junction');
   for (const name of ['index.html','scripts/content.cjs','scripts/blog.cjs','scripts/inside-page.cjs','tools/gateway-429/server.py',
-    'scripts/technical-markdown.mjs','tools/gateway-429/protocol.md',
+    'scripts/technical-markdown.mjs','scripts/board-page.cjs','scripts/board-data.js','tools/gateway-429/protocol.md',
     'tools/gateway-429/traces.json','content/resume/zh.md','content/resume/en.md']) {
     write(name,fs.readFileSync(path.join(real,name),'utf8'));
   }

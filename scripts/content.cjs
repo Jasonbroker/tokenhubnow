@@ -1,7 +1,7 @@
 'use strict';
 
 // Render local Markdown at build time. The published site needs no runtime
-// Markdown parser, API, database or CDN. Generated files are committed to Pages.
+// Markdown parser, database or CDN. The board reads public issues at runtime.
 const fs = require('node:fs');
 const path = require('node:path');
 const md = require('markdown-it')({html:false, linkify:false});
@@ -40,7 +40,7 @@ function page(route, section, titles, descriptions, render, cover) {
     .replace(' aria-current="page"','')
     .replace(`data-tab="${section}"`,`data-tab="${section}" aria-current="page"`)
     .replace('href="#projects"',`href="${prefix}#projects"`)
-    .replace(/href="(blog|ai|about|resume)\/"/g,`href="${prefix}$1/"`);
+    .replace(/href="(board|blog|ai|about|resume)\/"/g,`href="${prefix}$1/"`);
   // Cross-language anchors belong to a shared, visible wrapper. A hash must
   // never land on the hidden translation just because it appears first.
   const parts = Array.isArray(render) ? render : [[null,render]];
@@ -78,7 +78,10 @@ function page(route, section, titles, descriptions, render, cover) {
   <link rel="stylesheet" href="${prefix}styles.css">
   <link rel="stylesheet" href="${prefix}appearance.css">
   <link rel="stylesheet" href="${prefix}reading.css">
-  <script src="${prefix}scripts/site.js" defer></script>${route === 'inside' ? `
+  <script src="${prefix}scripts/site.js" defer></script>${route === 'board' ? `
+  <link rel="stylesheet" href="${prefix}board.css">
+  <script src="${prefix}scripts/board-data.js" defer></script>
+  <script src="${prefix}scripts/board.js" defer></script>` : ''}${route === 'inside' ? `
   <link rel="stylesheet" href="${prefix}inside.css">
   <script src="${prefix}scripts/inside.js" defer></script>` : ''}
 </head>
@@ -259,6 +262,7 @@ function articlePages(route,names,posts,render) {
 }
 articlePages('ai',aiNames,posts,renderOpinion);
 renderBlog({page,icon,marker,entries,projectTitle});
+require('./board-page.cjs')({page,icon});
 
 const team = [
   ['TokenParty · AI 硬件','TokenParty · AI hardware',

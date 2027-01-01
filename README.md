@@ -2,7 +2,7 @@
 
 # TokenParty · 我们超AI玩，你想活出怎样的人生？
 
-**[中文作品集](https://tokenpartyhub.github.io/?lang=zh)　/　[Interactive portfolio](https://tokenpartyhub.github.io/?lang=en)　/　[项目简历](https://tokenpartyhub.github.io/resume/?lang=zh)　/　[Résumé](https://tokenpartyhub.github.io/resume/?lang=en)**
+**[中文作品集](https://tokenpartyhub.github.io/?lang=zh)　/　[Interactive portfolio](https://tokenpartyhub.github.io/?lang=en)　/　[项目看板](https://tokenpartyhub.github.io/board/)　/　[项目简历](https://tokenpartyhub.github.io/resume/?lang=zh)　/　[Résumé](https://tokenpartyhub.github.io/resume/?lang=en)**
 
 我是 [周正昌 Jason Zhou](https://github.com/Jasonbroker)。在 [TokenParty](https://github.com/tokenpartyhub)，我们关心 AI 开始干活以后，人怎么跟它配合。问题藏在另一台电脑里怎么办？现场说的「这个位置」到底指哪儿？模型调用失败了，换个供应商管用吗？
 
@@ -17,7 +17,7 @@ Try the [film festival demo](https://tokenpartyhub.github.io/?lang=en#toki) or [
 | [Toki 托奇](https://tokenpartyhub.github.io/?lang=zh#toki) · AI 硬件 | 影展开场临时换人，电脑前的助手看不到现场。把一张照片和一句话合进同一条记录，供助手读取。 | [概念短片](https://tokenpartyhub.github.io/?lang=zh#toki-film) · [采集时序](https://tokenpartyhub.github.io/?lang=zh#toki-trace-capture) · [硬件、语音与实测](https://tokenpartyhub.github.io/toki-site/engineering.html?lang=zh) · [固件与 Mac 端源码](https://github.com/tokenpartyhub/toki) |
 | [TokenParty 网关](https://tokenpartyhub.github.io/?lang=zh#gateway) · AI 软件 | 模型调用返回 429，该换线路还是查预算？把调用前的预算检查和供应商的失败重试分开记录。 | [上游限流](https://tokenpartyhub.github.io/?lang=zh#gateway-trace-failover) · [本地拦截](https://tokenpartyhub.github.io/?lang=zh#gateway-trace-budget) · [源码与测试](https://github.com/tokenpartyhub/TokenParty) |
 | [T3 Pebble](https://tokenpartyhub.github.io/?lang=zh#pebble) · AI 硬件 | 人以为 AI 还在跑，AI 却在等人。桌面小屏用匿名计数提醒，完整面板另走独立通道。 | [匿名提醒](https://tokenpartyhub.github.io/?lang=zh#pebble-trace-alert) · [过期问题](https://tokenpartyhub.github.io/?lang=zh#pebble-trace-stale) · [硬件进度](https://github.com/tokenpartyhub/t3-pebble) |
-| [平板工作台](https://tokenpartyhub.github.io/?lang=zh#workbench) · AI 软件 | 两台 Mac 都在等回答。说完「选第二个」又切换会话，迟到的语音结果会被丢弃。 | [组件图](https://tokenpartyhub.github.io/?lang=zh#workbench-architecture) · [切换时序](https://tokenpartyhub.github.io/?lang=zh#workbench-trace-switch) · [实机截图与测试范围](docs/workbench.md) |
+| [平板工作台](https://tokenpartyhub.github.io/?lang=zh#workbench) · AI 软件 | 两台 Mac 都在等回答。说完「选第二个」又切换会话，迟到的语音结果会被丢弃。 | [组件图](https://tokenpartyhub.github.io/?lang=zh#workbench-architecture) · [切换时序](https://tokenpartyhub.github.io/?lang=zh#workbench-trace-switch) · [实机截图与测试范围](docs/workbench.md) · [需求池](https://github.com/Jasonbroker/t3-hub/issues/1) |
 | [PD300W 超级充电器](https://tokenpartyhub.github.io/?lang=zh#solis) · AI 硬件 | 一边充一边用，电池实际充进多少？分别展示端口流向和电池端读数，再按时间回看停充事件。 | [读数来源](https://tokenpartyhub.github.io/?lang=zh#solis-trace-flow) · [AI 桌充构想](https://tokenpartyhub.github.io/?lang=zh#pd300w-desk) · [产品与演示](https://tokenpartyhub.github.io/solis-300w/?lang=zh) · [Solis 固件](https://github.com/tokenpartyhub/solis-300w) |
 
 本站试玩使用预设数据，不调用付费模型、启用麦克风或连接设备。项目页分别标明实机观测、软件模拟和待验证的设计。工作台及 Pebble 是围绕 T3 Code 的非官方项目。PD300W 硬件来自狼兵电子，Solis 为非官方固件，联网桌充是交互原型。

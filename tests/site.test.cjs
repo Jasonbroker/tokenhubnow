@@ -485,7 +485,7 @@ test('language follows the main system preference, with explicit bilingual share
     const handoutLang = lang === 'en' ? 'en' : 'zh';
     assert.equal(await page.getAttribute('.paper-foot a.qr','href'),base+'?lang='+handoutLang);
     assert.equal(await page.getAttribute('#qr','src'),handoutLang==='en'?'assets/qr-en.svg':'assets/qr.svg');
-    assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','blog','ai','about']);
+    assert.deepEqual(await page.locator('#nav a').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab)),['projects','board','blog','ai','about']);
     assert.equal(await page.locator('#nav a[data-tab="blog"]').innerText(),'Blog');
     assert.equal(await page.locator('nav [href="#lab"]').count(),0);
     assert.equal(await page.locator('#nav a[aria-current]').getAttribute('data-tab'),'projects');
@@ -553,6 +553,8 @@ test('project stories, component diagrams and both trace paths are navigable and
     await page.click('.card[data-open="'+name+'"]');
     assert.match(await page.innerText('.project-intro'),/Why we built it/);
     assert.match(await page.innerText('.project-intro'),/The friction/);
+    const pool = {workbench:'hub',solis:'pd'}[name] || name;
+    assert.equal(await page.getAttribute('.shortcuts .project-board','href'),base+'board/?lang=en#project/'+pool+'/all');
     assert.match(await page.innerText('.notes'),/How it works/);
     await page.click('.shortcuts [data-jump]');
     assert.equal(new URL(page.url()).hash,'#'+name+'-architecture');
@@ -986,4 +988,105 @@ test('Inside AI code, navigation and architecture fit narrow screens in both lan
       assert.deepEqual(issues,[],lang+' '+width);
     }
   }
+});
+
+test('the project board shares public filters across languages, short screens and history', async t=>{
+  const page = await pageFor(t,'?lang=zh',{viewport:{width:375,height:770},hasTouch:true,colorScheme:'dark'});
+  const {projects} = require('../scripts/board-data');
+  const issue = (p,number,label,kind,title,fields={})=>({
+    repository_url:'https://api.github.com/repos/'+p.repo,number,title,
+    labels:['需求池',kind,label].map(name=>({name})),updated_at:'2026-12-31T00:00:00Z',
+    state:'open',body:'Untrusted body',html_url:'https://example.org/ignored',...fields,
+  });
+  const pd = projects.find(p=>p.id==='pd');
+  const injection = '<img src=x onerror=alert(1)> #67';
+  const items = [
+    ...projects.map(p=>issue(p,41,'待验收','feature','Feature '+p.id)),
+    issue(pd,67,'测试中','bug',injection),issue(pd,68,'待实测','enhancement','Field test'),
+    issue(pd,69,'已完成','bug','Fixed',{state:'closed',state_reason:'completed'}),
+    issue(pd,71,'已完成','bug','Duplicate',{state:'closed',state_reason:'not_planned'}),
+    issue(pd,pd.pool,'进行中','feature','Index'),issue(pd,73,'可开发','bug','PR',{pull_request:{}}),
+    ...Array.from({length:30},(_,i)=>issue(pd,100+i,'可开发','question','More '+i)),
+  ];
+  let calls=0;
+  await page.route('https://api.github.com/**',route=>{
+    calls++;
+    return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{items,total_count:items.length,incomplete_results:false}});
+  });
+  await page.tap('.gallery-heading a');
+  const board = page.locator('.board:visible');
+  const ready = async()=>board.locator('.board-items[aria-busy=false]').waitFor();
+  await ready();
+  assert.equal(await page.getAttribute('#nav [aria-current]','data-tab'),'board');
+  assert.equal(new URL(page.url()).search,'?lang=zh');
+  assert.equal(calls,1);
+  assert.equal(await board.locator('[data-scope=review] strong').textContent(),String(projects.length+1));
+  assert.equal(await board.locator('[data-scope=done] strong').textContent(),'1');
+  assert.equal(await board.locator('.board-row').count(),30);
+  await board.locator('.board-more').click();
+  assert.equal(await board.locator('.board-row').count(),projects.length+32);
+  await board.locator('[data-scope=review]').click();
+  assert.equal(new URL(page.url()).hash,'#review');
+  await board.locator('.board-project-select').selectOption('pd');
+  assert.equal(await board.locator('.board-row').count(),2);
+  assert.equal(await board.locator('.board-result a').getAttribute('href'),'https://github.com/tokenpartyhub/solis-300w/issues/2');
+  await board.locator('.board-stage').selectOption('testing');
+  await board.locator('.board-type').selectOption('bug');
+  assert.equal(new URL(page.url()).hash,'#project/pd/testing/bugs');
+  const issueLink=board.locator('.board-issue');
+  assert.equal(await issueLink.textContent(),injection);
+  assert.equal(await issueLink.getAttribute('href'),'https://github.com/tokenpartyhub/solis-300w/issues/67');
+  assert.equal(await board.locator('.board-row img').count(),0);
+  await board.locator('input').fill('unmatched private search');
+  assert.ok(await board.locator('.board-empty').isVisible());
+  assert.ok(!page.url().includes('unmatched'));
+  await board.locator('input').fill('#67');
+  assert.equal(await board.locator('.board-row').count(),1);
+  await page.tap('#language');
+  await page.waitForSelector('html[lang=en] .board-items:visible[aria-busy=false]');
+  assert.equal(new URL(page.url()).hash,'#project/pd/testing/bugs');
+  assert.equal(await board.locator('.board-phase').textContent(),'Testing');
+  assert.equal(await board.locator('input').inputValue(),'');
+  assert.equal(calls,1);
+  assert.ok(await page.evaluate(()=>!JSON.stringify(localStorage).includes('Untrusted body')));
+  await board.locator('[data-scope=done]').click();
+  assert.equal(await issueLink.textContent(),'Fixed');
+  await page.goBack();
+  await board.locator('[data-scope=testing][aria-pressed=true]').waitFor();
+  await board.locator('.board-clear').click();
+  assert.equal(new URL(page.url()).hash,'');
+  await board.locator('.board-refresh').click();
+  await ready();
+  assert.equal(calls,2);
+  for (const width of [320,375,760,761,920,921,1050,1121,1450]) {
+    await page.setViewportSize({width,height:750});
+    const overflow=await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('.bar,.board-summary button,.board-filters,.board-row,.board-project-buttons button')]
+      .filter(n=>n.clientWidth && n.scrollWidth>n.clientWidth+1).map(n=>n.className));
+    assert.deepEqual(overflow,[],String(width));
+  }
+  await board.locator('[data-project=hub]').click();
+  assert.equal(await board.locator('.board-row').count(),1);
+  if ((!process.env.BROWSER || process.env.BROWSER==='chromium') && !process.env.LIVE) {
+    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    for(const width of [360,1280]){
+      await page.setViewportSize({width,height:820});
+      const issues=await page.evaluate(async()=>(await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})).violations.map(v=>v.id));
+      assert.deepEqual(issues,[]);
+    }
+  }
+});
+
+test('the project board remains useful offline and links to GitHub without scripts',async t=>{
+  const plain=await pageFor(t,'board/',{javaScriptEnabled:false});
+  const {projects}=require('../scripts/board-data');
+  assert.equal(await plain.locator('.board-sources:visible a').count(),projects.length);
+  const page=await pageFor(t,'?lang=en');
+  await page.route('https://api.github.com/**',r=>r.abort());
+  await page.goto(base+'board/?lang=en#review');
+  await page.waitForSelector('.board-items:visible[aria-busy=false]');
+  const board=page.locator('.board:visible');
+  assert.equal(await board.locator('.board-warning a').count(),projects.length);
+  assert.match(await board.locator('.board-warning').innerText(),/Not counted/);
+  assert.equal(await board.locator('[data-scope=all] strong').textContent(),'–');
+  assert.match(await board.locator('.board-result').textContent(),/unavailable/);
 });

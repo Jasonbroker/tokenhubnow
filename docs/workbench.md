@@ -1,6 +1,6 @@
 # 平板工作台 · 两台电脑都在问，「选第二个」该回给谁？
 
-[试试这个场景](https://tokenpartyhub.github.io/#workbench) · [English notes](#english) · [返回作品集](https://tokenpartyhub.github.io/)
+[试试这个场景](https://tokenpartyhub.github.io/#workbench) · [公开需求池](https://github.com/Jasonbroker/t3-hub/issues/1) · [English notes](#english) · [返回作品集](https://tokenpartyhub.github.io/)
 
 我常在桌前调设备。两台 Mac 同时做不同的事时，装个外壳也得时不时停下来，拿起手机翻会话。于是我试着把一块横放的 Android 平板变成常亮工作台。远看读一个问题，近看还能回到原会话查细节。
 
@@ -40,4 +40,4 @@
 
 An earlier build on a vivo Pad showed two connected Macs and played a sample task through system text-to-speech. The screenshots show fictional tasks on real hardware. The newer voice loop has 26 simulated interaction scenarios, including late transcripts and duplicate thread IDs across hosts. A real spoken round trip between the tablet and a Mac is still pending.
 
-[Try the two-host example](https://tokenpartyhub.github.io/?lang=en#workbench)
+[Try the two-host example](https://tokenpartyhub.github.io/?lang=en#workbench) · [Public issue pool](https://github.com/Jasonbroker/t3-hub/issues/1)

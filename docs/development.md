@@ -6,13 +6,21 @@ GitHub Pages 从 `main` 根目录发布。运行时只用 HTML、CSS 和原生 J
 
 ## 页面与导航
 
-- [主页](../index.html)提供可直接访问的产品与源码链接。脚本加载后，点击卡片能在当前页打开试玩。顶栏入口依次是作品集、Blog、AI 周暴、关于我们。像素工坊从 Toki 和首页下方进入。
+- [主页](../index.html)提供可直接访问的产品与源码链接。脚本加载后，点击卡片能在当前页打开试玩。顶栏入口依次是作品集、看板、Blog、AI 周暴、关于我们。像素工坊从 Toki 和首页下方进入。
 - [首屏设置](../scripts/display.js)读取浏览器首选语言。中文变体使用简体中文，其他语言使用英语。显式的 `?lang=zh` 与 `?lang=en` 优先，[跨页导航](../scripts/site.js)保留选择。主题跟随系统，手动选浅色或深色时保存到本机，选回系统会清除覆盖。
 - [项目故事和试玩](../scripts/projects.js)保留 `#toki`、`#gateway`、`#pebble`、`#workbench`、`#solis` 五个分享入口。PD300W 也接受 `#pd300w`。卡片用浏览器历史记录管理弹窗。弹窗内部切换架构视图时替换当前地址，关闭后回到项目列表。
 - [组件图](../scripts/architecture.js)由三个节点和一条附加路径组成，说明模块分工和回程或观测路径。[消息时序](../scripts/traces.js)使用参与方、发送方和接收方下标绘图。每条消息绑定说明，所有场景附验证范围及来源。分享地址如 `#gateway-architecture`、`#gateway-trace-budget`。更改标识时检查公开简历、PDF、README 和旧链接。
 - [PD300W 桌充原型](../scripts/charger.js)使用预设数值。`#pd300w-desk` 是联网构想，不采集设备信息。产品页、安装资料、演示和固件统一在 [TokenParty 的 Solis 仓库](https://github.com/tokenpartyhub/solis-300w)维护。[产品首页](https://tokenpartyhub.github.io/solis-300w/)支持 `?lang=zh` 和 `?lang=en`。实机、仿真、设计和未来验证在文案中分别标注。
 - [Toki 短片](https://tokenpartyhub.github.io/?lang=zh#toki-film)在用户按播放键后加载。支持两种格式时，默认高清版持续缓冲 8 秒会尝试一次流畅版，并保留播放位置。手动选高清后会保留选择。加载失败时可以重试或下载。字幕、海报和视频都在本站。离开短片释放媒体请求。硬件与语音细节维护在 [Toki 网站仓库](https://github.com/tokenpartyhub/toki-site/blob/main/engineering.html)。
 - [像素工坊](../scripts/pixels.js)每行保存 16 个点。分享参数 `face` 是一个色号和 48 个十六进制字符。尺寸和色号不合法时回到默认表情。切换语言时通过 `sessionStorage` 传递一次草稿，读取后清除。禁用存储时仍可绘制、导出和分享。
+
+## 项目看板
+
+[项目看板](https://tokenpartyhub.github.io/board/)是静态页面。只有进入这个页面才会访问 GitHub。添加项目时，先匿名验证需求池和标签，再将仓库、置顶编号、名称和图片加入[公开项目清单](../scripts/board-data.js)。重新构建后检查禁用脚本时显示的原单入口。切勿从内部配置自动生成清单或在网页中存放访问凭据。
+
+页面通常通过一次 [GitHub Issues 搜索](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests)查询公开的需求池。结果不完整、超出上限或缺少某仓库时，按需改用[分仓列表](https://docs.github.com/en/rest/issues/issues#list-repository-issues)复核。各页仅接受已登记的仓库，忽略外部跳转地址。工单标题作为纯文本显示，详情回到原单查看。阶段、类型和关闭规则见[需求记录](requirements.md)。
+
+浏览器按仓库缓存成功读取的编号、标题、类型、阶段与更新时间。五分钟内复用，回到页面时检查时效，手动刷新可立即重新读取。网络中断或限流时，显示带时间的缓存，最多保留一天用于展示。无法获取的项目会明确标注并排除在统计之外。仓库列表返回无权访问或资源不存在时清除该仓库的缓存。
 
 ## 在本地维护内容
 
@@ -24,7 +32,7 @@ npm run build
 npm run check:content
 ```
 
-可用本地静态文件预览工具查看首页、`/blog/`、`/inside/`、`/about/`、`/resume/` 和 `/ai/`，并检查带语言参数的地址。自动化测试直接拦截静态文件请求，无需另启服务。
+可用本地静态文件预览工具查看首页、`/board/`、`/blog/`、`/inside/`、`/about/`、`/resume/` 和 `/ai/`，并检查带语言参数的地址。自动化测试直接拦截静态文件请求，无需另启服务。
 
 ### Blog 单篇与专题
 
