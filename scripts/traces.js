@@ -8,7 +8,7 @@ const projectTraces = (() => {
   const github = 'https://github.com/';
   const org = github + 'tokenpartyhub/';
   const proxy = org + 'TokenParty/blob/main/packages/proxy/src/proxy/';
-  const folio = github + 'tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/workbench.md' + (english ? '#english' : '');
+  const workbench = github + 'Jasonbroker/t3-hub/blob/115f911ebbfb2e272b6a6e343c13e943dfa9a29c/source/';
   const replay429 = github + 'tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/gateway.md' + (english ? '#english' : '');
   const traces = {
     toki: {
@@ -107,7 +107,8 @@ const projectTraces = (() => {
         tab:t('另一台插话','Another host'),
         title:t('另一台 Mac 提问，当前回答给谁？','A second Mac asks a question mid-reply'),
         status:t('连续对话 · 模拟场景','Voice loop · Simulation'),
-        source:folio,
+        source:workbench + 'packages/client-runtime/src/hub/dialogue.ts#L93-L116',
+        sourceLabel:t('看回答校验代码','View the answer check'),
         lanes:[t('书房 Mac','Mac A'),t('平板','Tablet'),t('语音','Voice'),t('工作室 Mac','Mac B')],
         events:[
           [0,1,t('布局选择题','Layout prompt'),t('人先选定书房 Mac 和会话。这里只按用户选择绑定回答对象，当前列表顺序不会改变绑定。','Select Mac A and a thread. The target comes from that choice and stays independent of list order.')],
@@ -121,7 +122,8 @@ const projectTraces = (() => {
         tab:t('迟到转写','Late transcript'),
         title:t('切换会话后，转写才回来','A transcript arrives after a switch'),
         status:t('取消路径 · 模拟场景','Cancellation · Simulation'),
-        source:folio,
+        source:workbench + 'apps/mobile/src/features/hub/useHubVoice.ts#L138-L170',
+        sourceLabel:t('看语音回调代码','View the voice callback'),
         lanes:[t('语音','Voice'),t('平板','Tablet'),t('新会话','New thread')],
         events:[
           [1,0,t('为原题开启收音','Start listening'),t('识别请求属于原主机、原会话和当时那道题。即使两台主机恰好有同名会话，也不能只按标题匹配。','The request belongs to a specific host, thread and question. Identical thread titles on two hosts cannot be used as an identity.')],
@@ -175,7 +177,7 @@ const projectTraces = (() => {
         </button>`).join('')}
       </div>
       <div class="step-detail" role="status">${detail(data,0)}</div>
-      <a class="source-link" href="${data.source}" target="_blank" rel="noopener">${t('对照项目资料','Check the source')} ${icon('external')}</a>
+      <a class="source-link" href="${data.source}" target="_blank" rel="noopener">${data.sourceLabel || t('对照项目资料','Check the source')} ${icon('external')}</a>
       ${data.evidence ? `<a class="proof-link" href="${data.evidence}" target="_blank" rel="noopener">${t('复现这组测试','Reproduce the test')} ${icon('external')}</a>` : ''}
     </figure>`;
   }

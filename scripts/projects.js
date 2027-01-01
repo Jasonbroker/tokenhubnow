@@ -6,6 +6,7 @@
   const pages = 'https://tokenpartyhub.github.io/';
   const lang = english ? 'en' : 'zh';
   const tokiRepo = org + 'toki';
+  const workbenchRepo = 'https://github.com/Jasonbroker/t3-hub';
   const pd300 = pages + 'solis-300w/';
   const projectData = {
     toki: {
@@ -69,13 +70,15 @@
         'Your hands are busy assembling a part. One Mac asks about a layout, another about an export format. Which one should hear “Option two”?'),
       pain: t('如果用最新消息决定回答对象，一条刚到的通知就可能让「横屏双列」变成「导出 STEP」。',
         'Routing by the newest notification could turn a request for two columns into an instruction to export a STEP file.'),
-      decision: t('在 T3 Code 的非官方平板工作台上，选定主机和会话，听完再说。新消息只更新侧栏。切换、锁屏和断线会取消收音，审批回原会话处理。',
-        'In this independent T3 Code tablet interface, pick a host and thread. Other alerts stay in the sidebar. Switching, locking or disconnecting cancels listening. Approvals stay in the original session.'),
-      proof: t('在 vivo Pad 上验证了双机在线、前台常亮和示例任务的朗读。连续对话版做过 26 个模拟交互场景，平板远场收音和真实会话往返仍待实测。',
-        'A vivo Pad showed both Macs online, stayed awake in the foreground and read a sample task aloud. The new voice loop has 26 simulated scenarios. Far-field speech and a live round trip still need testing.'),
+      decision: t('这是基于 T3 Code v0.1.18 的非官方 Android 扩展。先选主机和会话，新消息只更新侧栏。发送前再核对原题和选项。切换会话会取消收音，审批留在原会话。',
+        'This unofficial Android extension builds on T3 Code v0.1.18. Pick a Mac and a thread. New alerts stay in the sidebar. The tablet rechecks the question and options before sending. Switching threads cancels listening. Approvals stay in the original thread.'),
+      proof: t('早期版本在 vivo Pad 上同时连通两台 Mac，能朗读示例任务。公开版通过了 16 项工作台测试和 Android 前端打包验证。真人说话、平板识别、Mac 收到回复的完整流程仍待实测。',
+        'An early build connected a vivo Pad to two Macs and read a sample task aloud. The public release passed 16 workbench tests and an Android bundle check. A spoken reply from the tablet to a real Mac still needs testing.'),
       links: [
-        [t('设计与实测记录', 'Build notes'), org + 'tokenpartyhub.github.io/blob/main/docs/workbench.md'],
-        [t('公开需求池', 'Public issue pool'), 'https://github.com/Jasonbroker/t3-hub/issues/1'],
+        [t('工作台源码', 'Workbench source'), workbenchRepo + '/tree/main/source'],
+        [t('构建与测试', 'Build & test'), workbenchRepo + '/blob/main/BUILD.md'],
+        [t('设计与实测记录', 'Design & field notes'), org + 'tokenpartyhub.github.io/blob/main/docs/workbench.md' + (english ? '#english' : '')],
+        [t('公开需求池', 'Public issue pool'), workbenchRepo + '/issues/1'],
         [t('查看平板截图', 'Tablet screenshot'), 'assets/projects/workbench.png'],
       ],
     },
@@ -443,6 +446,7 @@
         <div class="shortcuts">
           <a href="#${id}-architecture" data-jump>${t('看架构图','Architecture')}${icon('down')}</a>
           <a class="project-board" href="${board.href}">${t('项目进度','Project progress')}${icon('arrow')}</a>
+          ${id === 'workbench' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('查看源码','Source code')}${icon('external')}</a>` : ''}
           ${id === 'solis' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('产品主页','Product site')}${icon('external')}</a><a href="#pd300w-desk" data-jump>${t('试试 AI 桌充','Try desk concepts')}${icon('down')}</a>` : ''}
           ${id === 'toki' ? `<a href="${data.links[0][1]}" target="_blank" rel="noopener">${t('硬件与语音技术','Hardware & speech')}${icon('external')}</a>
             <a href="${tokiRepo}" target="_blank" rel="noopener">${t('项目源码','Source code')}${icon('external')}</a>

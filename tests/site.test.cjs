@@ -457,6 +457,7 @@ test('project links and PDF remain available without scripts', async t => {
   const links = await Promise.all(cards.map(card => card.getAttribute('href')));
   assert.equal(links.length,5);
   assert.ok(links.every(href=>href.startsWith('https://') || href.endsWith('.md')));
+  assert.equal(await page.getAttribute('.card[data-open=workbench]', 'href'), 'https://github.com/Jasonbroker/t3-hub');
   assert.ok(await page.locator('noscript a[href="https://github.com/tokenpartyhub/toki"]').isVisible());
   assert.ok(await page.locator('#download-folio').isVisible());
   assert.ok(await page.locator('#lab').isHidden());
@@ -583,7 +584,17 @@ test('project stories, component diagrams and both trace paths are navigable and
         assert.ok((await page.innerText('.step-detail b')).startsWith((i+1)+' / '+rows.length));
         assert.ok((await page.innerText('.step-detail p')).length > 30);
       }
-      assert.ok((await page.getAttribute('.source-link','href')).startsWith('https://'));
+      const source = await page.getAttribute('.source-link','href');
+      assert.ok(source.startsWith('https://'));
+      if (name==='workbench') {
+        const path = {
+          answer:'packages/client-runtime/src/hub/dialogue.ts#L93-L116',
+          switch:'apps/mobile/src/features/hub/useHubVoice.ts#L138-L170',
+        }[type];
+        assert.ok(path);
+        assert.match(source, /^https:\/\/github\.com\/Jasonbroker\/t3-hub\/blob\/[0-9a-f]{40}\/source\//);
+        assert.ok(source.endsWith('/source/' + path));
+      }
       if (name==='gateway') {
         assert.ok((await page.getAttribute('.proof-link','href')).endsWith('docs/gateway.md#english'));
         assert.match(await page.innerText('.sequence-status'),type==='failover' ? /2 mock provider calls/ : /0 mock provider calls/);
@@ -618,6 +629,29 @@ test('a phone visitor opening an engineering link can return to the start of the
     assert.ok(await page.locator('#project-title').evaluate(el=>el === document.activeElement));
     assert.ok(await page.locator('.to-overview').isHidden());
     assert.equal(await page.locator('.demo').getAttribute('data-name'),project);
+  }
+});
+
+test('project stories link to the Android extension and build guide in both languages', async t => {
+  const page = await pageFor(t, '?lang=zh#workbench', {viewport:{width:320,height:740},colorScheme:'dark'});
+  const repo = 'https://github.com/Jasonbroker/t3-hub';
+  const source = repo + '/tree/main/source';
+  for (const [lang, shortcut, build, notes] of [
+    ['zh','查看源码','构建与测试',''],
+    ['en','Source code','Build & test','#english'],
+  ]) {
+    if (lang === 'en') await page.goto(base + '?lang=en#workbench');
+    await page.waitForSelector('.demo[data-name=workbench]');
+    assert.match(await page.textContent('.card[data-open=workbench] + .evidence'), /MIT/);
+    assert.equal(await page.locator('.shortcuts').getByRole('link',{name:shortcut,exact:true}).getAttribute('href'),source);
+    assert.match(await page.innerText('.notes'),/T3 Code v0\.1\.18/);
+    const resources = page.locator('.resources');
+    assert.equal(await resources.locator('a').first().getAttribute('href'),source);
+    assert.equal(await resources.getByRole('link',{name:build,exact:true}).getAttribute('href'),repo + '/blob/main/BUILD.md');
+    const urls = await resources.locator('a').evaluateAll(links => links.map(link => link.href));
+    assert.ok(urls.includes('https://github.com/tokenpartyhub/tokenpartyhub.github.io/blob/main/docs/workbench.md' + notes));
+    assert.ok(urls.includes(repo + '/issues/1'));
+    assert.ok(await page.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
   }
 });
 
