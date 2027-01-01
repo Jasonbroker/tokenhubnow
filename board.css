@@ -74,7 +74,15 @@
   min-width:0;min-height:44px;border:1px solid var(--line);color:var(--ink);border-radius:12px;
   font:620 14px var(--body);background:var(--surface);padding:0 12px
 }
-.board-filters select {cursor:pointer}
+.board-filters select {
+  appearance:none;cursor:pointer;height:44px;padding-right:32px;
+  background-image:linear-gradient(45deg,transparent 48%,currentColor 49%,currentColor 68%,transparent 70%),
+    linear-gradient(-45deg,transparent 48%,currentColor 49%,currentColor 68%,transparent 70%);
+  background-size:6px 7px;background-position:right 17px top 54%,right 12px top 54%;background-repeat:no-repeat
+}
+@media(forced-colors:active) {
+  .board-filters select {appearance:auto;background-image:none;padding-right:0}
+}
 .board-project-select {display:none}
 .board-search {margin-left:auto;width:min(45%,300px);gap:9px;padding:0 14px;color:var(--quiet)}
 .board-search input {border:0;background:none;font-weight:500;min-width:0;width:100%;min-height:40px;padding:0;color:var(--ink)}
@@ -115,7 +123,7 @@
   .board {width:calc(100% - 80px)}
   .board-layout {gap:26px}
   .board-summary button {font-size:13px;padding-inline:14px}
-  .board-filters select {padding-inline:8px}
+  .board-filters select {padding-left:9px}
   .board-search {flex:1;padding-inline:10px}
 }
 @media(max-width:920px) {
@@ -156,7 +164,6 @@
   .board {width:calc(100% - 36px)}
   .board-summary button {padding:10px}
   .board-summary span {font-size:12px}
-  .board-filters select {padding-inline:7px}
   .board-sync {font-size:11px}
 }
 @media(max-width:359px) {

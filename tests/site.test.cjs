@@ -1014,9 +1014,11 @@ test('the project board shares public filters across languages, short screens an
     return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{items,total_count:items.length,incomplete_results:false}});
   });
   await page.tap('.gallery-heading a');
+  await page.waitForURL(base+'board/?lang=zh');
   const board = page.locator('.board:visible');
   const ready = async()=>board.locator('.board-items[aria-busy=false]').waitFor();
   await ready();
+  assert.equal(await board.count(),1);
   assert.equal(await page.getAttribute('#nav [aria-current]','data-tab'),'board');
   assert.equal(new URL(page.url()).search,'?lang=zh');
   assert.equal(calls,1);
@@ -1043,7 +1045,9 @@ test('the project board shares public filters across languages, short screens an
   await board.locator('input').fill('#67');
   assert.equal(await board.locator('.board-row').count(),1);
   await page.tap('#language');
+  await page.waitForURL(base+'board/?lang=en#project/pd/testing/bugs');
   await page.waitForSelector('html[lang=en] .board-items:visible[aria-busy=false]');
+  assert.equal(await board.count(),1);
   assert.equal(new URL(page.url()).hash,'#project/pd/testing/bugs');
   assert.equal(await board.locator('.board-phase').textContent(),'Testing');
   assert.equal(await board.locator('input').inputValue(),'');
@@ -1060,6 +1064,8 @@ test('the project board shares public filters across languages, short screens an
   assert.equal(calls,2);
   for (const width of [320,375,760,761,920,921,1050,1121,1450]) {
     await page.setViewportSize({width,height:750});
+    const touchHeights=await board.locator('.board-filters select:visible').evaluateAll(list=>list.map(n=>n.getBoundingClientRect().height));
+    assert.ok(touchHeights.length>=2 && touchHeights.every(height=>height>=44),String(width));
     const overflow=await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('.bar,.board-summary button,.board-filters,.board-row,.board-project-buttons button')]
       .filter(n=>n.clientWidth && n.scrollWidth>n.clientWidth+1).map(n=>n.className));
     assert.deepEqual(overflow,[],String(width));
